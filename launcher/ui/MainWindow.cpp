@@ -2001,8 +2001,8 @@ void MainWindow::updateInstancePanelStats()
     QList<QPair<QString, QString>> stats;
     QString version;
     QString loader = tr("Vanilla");
-    if (auto* minecraft = dynamic_cast<MinecraftInstance*>(m_selectedInstance.get())) {
-        if (auto* profile = minecraft->getPackProfile()) {
+    {
+        if (auto* profile = m_selectedInstance->getPackProfile()) {
             version = profile->getComponentVersion(QStringLiteral("net.minecraft"));
             const std::pair<const char*, QString> loaders[] = {
                 { "net.neoforged", QStringLiteral("NeoForge") },
