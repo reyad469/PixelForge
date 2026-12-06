@@ -80,8 +80,8 @@ runs:
       uses: azure/artifact-signing-action@v2.0.0
       with:
         endpoint: https://eus.codesigning.azure.net/
-        trusted-signing-account-name: PrismLauncher
-        certificate-profile-name: PrismLauncher
+        trusted-signing-account-name: PixelForge
+        certificate-profile-name: PixelForge
         files-folder: ${{ github.workspace }}\install\
         files-folder-filter: dll,exe
         files-folder-recurse: true
@@ -153,8 +153,8 @@ runs:
       uses: azure/artifact-signing-action@v2.0.0
       with:
         endpoint: https://eus.codesigning.azure.net/
-        trusted-signing-account-name: PrismLauncher
-        certificate-profile-name: PrismLauncher
+        trusted-signing-account-name: PixelForge
+        certificate-profile-name: PixelForge
 
         files: |
           ${{ github.workspace }}\PixelForge-Setup.exe

@@ -218,10 +218,13 @@ void NavButton::paintEvent(QPaintEvent*)
         fill = danger;
         textColor = color(Danger);
     } else {
-        QColor hoverFill(255, 255, 255, 13);
+        QColor hoverFill = color(Text);
+        hoverFill.setAlpha(14);
         QColor checkedFill = color(Primary);
         checkedFill.setAlpha(46);
-        fill = isChecked() ? checkedFill : mix(QColor(255, 255, 255, 0), hoverFill, m_hover);
+        QColor noFill = hoverFill;
+        noFill.setAlpha(0);
+        fill = isChecked() ? checkedFill : mix(noFill, hoverFill, m_hover);
         if (isChecked() || m_hover > 0.5 || m_variant == Variant::Account) {
             textColor = color(Text);
         }

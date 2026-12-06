@@ -649,6 +649,8 @@ Application::Application(int& argc, char** argv) : QApplication(argc, argv)
         m_settings->registerSetting("IconTheme", QString());
         m_settings->registerSetting("ApplicationTheme", QString());
         m_settings->registerSetting("BackgroundCat", QString("pf-anvil"));
+        // PixelForge: revision of the UI defaults applied to this installation (see showWizard checks)
+        m_settings->registerSetting("PixelForgeUiRevision", 0);
 
         // Remembered state
         m_settings->registerSetting("LastUsedGroupForNewInstance", QString());
@@ -1255,6 +1257,15 @@ bool Application::createSetupWizard()
     bool languageRequired = settings()->get("Language").toString().isEmpty();
     bool pasteInterventionRequired = settings()->get("PastebinURL") != "";
     bool validWidgets = m_themeManager->isValidApplicationTheme(settings()->get("ApplicationTheme").toString());
+    // PixelForge: move installations that still use the earlier default icons to the PixelForge icon theme, once
+    if (settings()->get("PixelForgeUiRevision").toInt() < 1) {
+        const QString iconTheme = settings()->get("IconTheme").toString();
+        if (iconTheme == QLatin1String("flat_white") && m_themeManager->isValidIconTheme(QStringLiteral("pixelforge"))) {
+            settings()->set("IconTheme", QStringLiteral("pixelforge"));
+            m_themeManager->setIconTheme(QStringLiteral("pixelforge"));
+        }
+        settings()->set("PixelForgeUiRevision", 1);
+    }
     bool validIcons = m_themeManager->isValidIconTheme(settings()->get("IconTheme").toString());
     bool login = !m_accounts->anyAccountIsValid() && (capabilities().testAnyFlags(Application::SupportsMSA));
     bool themeInterventionRequired = !validWidgets || !validIcons;
@@ -1263,8 +1274,8 @@ bool Application::createSetupWizard()
         // set default theme after going into theme wizard
         if (!validIcons) {
             QString defaultIconTheme;
-            // PixelForge: the default PixelForge theme is dark, so use the light icon set
-            defaultIconTheme = QStringLiteral("flat_white");
+            // PixelForge: new installations use the PixelForge line icons (drawn for the dark PixelForge theme)
+            defaultIconTheme = QStringLiteral("pixelforge");
 
             settings()->set("IconTheme", defaultIconTheme);
         }

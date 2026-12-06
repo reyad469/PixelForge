@@ -18,8 +18,10 @@
 
 #pragma once
 
+#include <QApplication>
 #include <QColor>
 #include <QLatin1StringView>
+#include <QPalette>
 
 // PixelForge design tokens: the single source of truth for colours, spacing, radii and type sizes.
 // The stylesheet (PixelForgeTheme) and the custom-painted widgets (Sidebar, NavButton) both read from here.
@@ -45,8 +47,68 @@ inline constexpr QLatin1StringView Danger{ "#F87171" };
 inline constexpr QLatin1StringView Success{ "#4ADE80" };
 inline constexpr QLatin1StringView Warning{ "#FBBF24" };
 
+//! Whether the PixelForge application theme is active. With another theme, color() maps the tokens to the
+//! application palette so the custom-painted widgets (sidebar, cards, panels) follow that theme.
+inline bool& pixelForgeThemeActiveFlag()
+{
+    static bool active = true;
+    return active;
+}
+inline void setPixelForgeThemeActive(bool active)
+{
+    pixelForgeThemeActiveFlag() = active;
+}
+
 inline QColor color(QLatin1StringView hex)
 {
+    if (pixelForgeThemeActiveFlag()) {
+        return QColor::fromString(hex);
+    }
+    const QPalette palette = QApplication::palette();
+    const bool dark = palette.color(QPalette::Window).lightness() < 128;
+    const auto shade = [dark](const QColor& c, int amount) { return dark ? c.lighter(100 + amount) : c.darker(100 + amount); };
+    if (hex == Background) {
+        return palette.color(QPalette::Window);
+    }
+    if (hex == SidebarBackground) {
+        return dark ? palette.color(QPalette::Window).darker(115) : palette.color(QPalette::Window).darker(104);
+    }
+    if (hex == Surface || hex == Input) {
+        return palette.color(QPalette::Base);
+    }
+    if (hex == SurfaceElevated) {
+        return shade(palette.color(QPalette::Base), 12);
+    }
+    if (hex == SurfaceHover) {
+        return shade(palette.color(QPalette::Base), 24);
+    }
+    if (hex == Primary) {
+        return palette.color(QPalette::Highlight);
+    }
+    if (hex == PrimaryHover) {
+        return palette.color(QPalette::Highlight).lighter(112);
+    }
+    if (hex == PrimaryPressed) {
+        return palette.color(QPalette::Highlight).darker(112);
+    }
+    if (hex == Secondary) {
+        return palette.color(QPalette::Link);
+    }
+    if (hex == Text) {
+        return palette.color(QPalette::WindowText);
+    }
+    if (hex == TextMuted) {
+        return palette.color(QPalette::PlaceholderText);
+    }
+    if (hex == TextFaint) {
+        return palette.color(QPalette::Disabled, QPalette::WindowText);
+    }
+    if (hex == Border) {
+        return shade(palette.color(QPalette::Window), 30);
+    }
+    if (hex == BorderStrong) {
+        return shade(palette.color(QPalette::Window), 50);
+    }
     return QColor::fromString(hex);
 }
 

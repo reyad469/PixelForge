@@ -55,7 +55,9 @@ class PageViewDelegate : public QStyledItemDelegate {
             painter->fillRect(QRectF(box.left(), box.top() + box.height() * 0.28, 3, box.height() * 0.44), color(Primary));
         } else if (hovered) {
             painter->setPen(Qt::NoPen);
-            painter->setBrush(QColor(255, 255, 255, 13));
+            QColor hoverFill = color(Text);
+            hoverFill.setAlpha(14);
+            painter->setBrush(hoverFill);
             painter->drawRoundedRect(box, RadiusMedium, RadiusMedium);
         }
         const int iconSize = 18;

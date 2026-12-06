@@ -148,8 +148,9 @@ void ListViewDelegate::paint(QPainter* painter, const QStyleOptionViewItem& opti
     const QRect art = cardArtRect(opt.rect);
     {
         QLinearGradient gradient(art.topLeft(), art.bottomLeft());
-        gradient.setColorAt(0.0, QColor(0x2A, 0x20, 0x45));
-        gradient.setColorAt(1.0, QColor(0x16, 0x13, 0x22));
+        const bool tokens = PixelForge::Tokens::pixelForgeThemeActiveFlag();
+        gradient.setColorAt(0.0, tokens ? QColor(0x2A, 0x20, 0x45) : color(SurfaceHover));
+        gradient.setColorAt(1.0, tokens ? QColor(0x16, 0x13, 0x22) : color(SurfaceElevated));
         painter->setPen(Qt::NoPen);
         painter->setBrush(gradient);
         painter->drawRoundedRect(art, RadiusMedium, RadiusMedium);

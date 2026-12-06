@@ -1216,6 +1216,7 @@ qt_add_resources(LAUNCHER_RESOURCES
     resources/breeze_light/breeze_light.qrc
     resources/flat/flat.qrc
     resources/flat_white/flat_white.qrc
+    resources/pixelforge_icons/pixelforge_icons.qrc
     resources/documents/documents.qrc
     resources/shaders/shaders.qrc
     resources/pixelforge/pixelforge_ui.qrc

@@ -39,10 +39,7 @@ Sidebar::Sidebar(QWidget* parent) : QWidget(parent)
     setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Expanding);
     setFixedWidth(SidebarWidth);
 
-    // Local stylesheet: the sidebar keeps the PixelForge look whatever application theme is selected
-    setStyleSheet(QStringLiteral("QLabel#pfBrandName { color: %1; font-size: 13pt; font-weight: 700; }"
-                                 "QLabel#pfSection { color: %2; font-size: 8pt; font-weight: 600; padding: 12px 12px 4px 12px; }")
-                      .arg(QString(Text), QString(TextFaint)));
+    updateLabelStyle();
 
     m_layout = new QVBoxLayout(this);
     m_layout->setContentsMargins(Space3, Space4, Space3, Space3);
@@ -150,6 +147,24 @@ void Sidebar::updateCompactFromWindow()
 {
     if (m_watchedWindow) {
         setCompact(m_watchedWindow->width() < Tokens::SidebarCompactBelow);
+    }
+}
+
+void Sidebar::updateLabelStyle()
+{
+    // Label colours follow the design tokens, which follow the active theme's palette (see Tokens::color)
+    setStyleSheet(QStringLiteral("QLabel#pfBrandName { color: %1; font-size: 13pt; font-weight: 700; }"
+                                 "QLabel#pfSection { color: %2; font-size: 8pt; font-weight: 600; padding: 12px 12px 4px 12px; }")
+                      .arg(Tokens::color(Tokens::Text).name(), Tokens::color(Tokens::TextFaint).name()));
+}
+
+void Sidebar::changeEvent(QEvent* event)
+{
+    QWidget::changeEvent(event);
+    if (event->type() == QEvent::PaletteChange && !m_updatingStyle) {
+        m_updatingStyle = true;
+        updateLabelStyle();
+        m_updatingStyle = false;
     }
 }
 

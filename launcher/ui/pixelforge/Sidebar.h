@@ -50,10 +50,12 @@ class Sidebar : public QWidget {
     void paintEvent(QPaintEvent* event) override;
     bool eventFilter(QObject* watched, QEvent* event) override;
     void showEvent(QShowEvent* event) override;
+    void changeEvent(QEvent* event) override;
 
    private:
     NavButton* addButton(QAction* action);
     void updateCompactFromWindow();
+    void updateLabelStyle();
 
     QVBoxLayout* m_layout = nullptr;
     QWidget* m_brand = nullptr;
@@ -62,6 +64,7 @@ class Sidebar : public QWidget {
     QList<QLabel*> m_sections;
     QWidget* m_watchedWindow = nullptr;
     bool m_compact = false;
+    bool m_updatingStyle = false;
 };
 
 }  // namespace PixelForge

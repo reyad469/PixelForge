@@ -31,6 +31,7 @@
 #include "ui/themes/CustomTheme.h"
 #include "ui/themes/DarkTheme.h"
 #include "ui/pixelforge/PixelForgeTheme.h"
+#include "ui/pixelforge/Tokens.h"
 #include "ui/themes/SystemTheme.h"
 
 #include "Application.h"
@@ -271,6 +272,9 @@ void ThemeManager::setApplicationTheme(const QString& name, bool initial)
     if (themeIter != m_themes.end()) {
         auto& theme = themeIter->second;
         themeDebugLog() << "applying theme" << theme->name();
+        // PixelForge custom-painted widgets use the design tokens with the PixelForge theme, and follow the
+        // palette of any other theme
+        PixelForge::Tokens::setPixelForgeThemeActive(name == QLatin1String(PixelForgeTheme::ThemeId));
         theme->apply(initial);
         setTitlebarColorOfAllWindowsOnMac(qApp->palette().window().color());
 
