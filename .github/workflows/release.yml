@@ -46,9 +46,7 @@ jobs:
           mv ${{ github.workspace }}/PixelForge-source PixelForge-${{ env.VERSION }}
           tar --exclude='.git' -czf PixelForge-${{ env.VERSION }}.tar.gz PixelForge-${{ env.VERSION }}
 
-          # Artifact directories are still named PrismLauncher-* by the packaging
-          # action until the Phase 02 rename; release assets use PixelForge names.
-          for d in PrismLauncher-Windows-MSVC*; do
+          for d in PixelForge-Windows-MSVC*; do
             cd "${d}" || continue
             INST="$(echo -n ${d} | grep -o Setup || true)"
             PORT="$(echo -n ${d} | grep -o Portable || true)"

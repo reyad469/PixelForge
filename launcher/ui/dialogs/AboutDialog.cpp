@@ -54,7 +54,8 @@ QString getCreditsHtml()
     QString fileContent = QString::fromUtf8(dataFile.readAll());
     dataFile.close();
 
-    return fileContent.arg(QObject::tr("%1 Developers").arg(BuildConfig.LAUNCHER_DISPLAYNAME), QObject::tr("MultiMC Developers"),
+    // PixelForge: the credits list Prism Launcher's developers, so name that project explicitly
+    return fileContent.arg(QObject::tr("Prism Launcher Developers"), QObject::tr("MultiMC Developers"),
                            QObject::tr("With special thanks to"));
 }
 
@@ -118,6 +119,14 @@ AboutDialog::AboutDialog(QWidget* parent) : QDialog(parent), ui(new Ui::AboutDia
     ui->urlLabel->setText(urlText.arg(BuildConfig.LAUNCHER_GIT));
 
     ui->copyLabel->setText(BuildConfig.LAUNCHER_COPYRIGHT);
+
+    // PixelForge: required disclosure that this is an independent fork
+    ui->aboutLabel->setText(
+        tr("<html><head/><body><p>A Minecraft launcher for managing multiple Minecraft installations at once.</p>"
+           "<p>%1 is an independent, unofficial fork of <a href=\"https://github.com/PrismLauncher/PrismLauncher\">Prism Launcher</a>. "
+           "It is not affiliated with or endorsed by the Prism Launcher project, Mojang Studios or Microsoft.</p></body></html>")
+            .arg(launcherName));
+    ui->aboutLabel->setOpenExternalLinks(true);
 
     connect(ui->closeButton, &QPushButton::clicked, this, &AboutDialog::close);
 
