@@ -1,39 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>ResourcePage</class>
- <widget class="QWidget" name="ResourcePage">
-  <property name="geometry">
-   <rect>
-    <x>0</x>
-    <y>0</y>
-    <width>837</width>
-    <height>685</height>
-   </rect>
-  </property>
-  <layout class="QVBoxLayout" name="verticalLayout">
-   <item>
-    <layout class="QHBoxLayout" name="horizontalLayout">
-     <item>
-      <widget class="QPushButton" name="resourceFilterButton">
-       <property name="text">
-        <string>Filter options</string>
-       </property>
-      </widget>
+<class>ResourcePage</class>
+<widget class="QWidget" name="ResourcePage">
+<layout class="QVBoxLayout" name="verticalLayout">
+<property name="spacing"><number>10</number></property>
+<property name="leftMargin"><number>0</number></property>
+<property name="topMargin"><number>0</number></property>
+<property name="rightMargin"><number>0</number></property>
+<property name="bottomMargin"><number>0</number></property>
+<item><layout class="QHBoxLayout" name="horizontalLayout" stretch="1,0,0">
+<property name="spacing"><number>8</number></property>
+<item><widget class="QLineEdit" name="searchEdit"><property name="placeholderText"><string>Search</string></property></widget>
      </item>
-     <item>
-      <widget class="QLineEdit" name="searchEdit"/>
+<item><widget class="QComboBox" name="sortByBox"><property name="minimumSize"><size><width>160</width><height>0</height></size></property></widget>
      </item>
-    </layout>
-   </item>
-   <item>
-    <widget class="QSplitter" name="splitter">
+<item><widget class="QPushButton" name="resourceFilterButton"><property name="text"><string>Filters</string></property>
+       </widget>
+     </item>
+</layout></item>
+<item><widget class="QSplitter" name="splitter">
      <property name="orientation">
       <enum>Qt::Horizontal</enum>
      </property>
      <property name="childrenCollapsible">
       <bool>false</bool>
      </property>
-     <widget class="QWidget" name="filterWidget" native="true"/>
+     <widget class="QWidget" name="filterWidget" native="true" />
      <widget class="QListView" name="packView">
       <property name="horizontalScrollBarPolicy">
        <enum>Qt::ScrollBarAlwaysOff</enum>
@@ -61,31 +53,24 @@
      </widget>
     </widget>
    </item>
-   <item>
-    <layout class="QGridLayout" name="gridLayout_4" columnstretch="0,0,0">
-     <item row="0" column="2">
-      <widget class="QComboBox" name="versionSelectionBox"/>
+<item><widget class="QFrame" name="pfBrowserFooter">
+<layout class="QGridLayout" name="gridLayout_4" columnstretch="0,1,0">
+<property name="spacing"><number>10</number></property>
+<property name="leftMargin"><number>12</number></property>
+<property name="topMargin"><number>10</number></property>
+<property name="rightMargin"><number>12</number></property>
+<property name="bottomMargin"><number>10</number></property>
+<item row="0" column="0"><widget class="QLabel" name="label"><property name="text"><string>Version</string></property><property name="alignment"><set>Qt::AlignLeft|Qt::AlignVCenter</set></property>
+       </widget>
      </item>
-     <item row="0" column="1">
-      <widget class="QLabel" name="label">
-       <property name="text">
-        <string>Version selected:</string>
-       </property>
-       <property name="alignment">
-        <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
-       </property>
-      </widget>
+<item row="0" column="1"><widget class="QComboBox" name="versionSelectionBox" />
      </item>
-     <item row="0" column="0">
-      <widget class="QComboBox" name="sortByBox"/>
+<item row="0" column="2"><widget class="QPushButton" name="resourceSelectionButton" />
      </item>
-     <item row="1" column="2">
-      <widget class="QPushButton" name="resourceSelectionButton"/>
-     </item>
-    </layout>
-   </item>
-  </layout>
- </widget>
+</layout>
+</widget></item>
+</layout>
+</widget>
  <customwidgets>
   <customwidget>
    <class>ProjectDescriptionPage</class>

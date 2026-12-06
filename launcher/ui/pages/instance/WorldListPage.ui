@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <ui version="4.0">
  <class>WorldListPage</class>
  <widget class="QMainWindow" name="WorldListPage">
@@ -11,7 +11,10 @@
    </rect>
   </property>
   <widget class="QWidget" name="centralwidget">
-   <layout class="QHBoxLayout" name="horizontalLayout">
+   <layout class="QVBoxLayout" name="horizontalLayout">
+    <property name="spacing">
+     <number>10</number>
+    </property>
     <property name="leftMargin">
      <number>0</number>
     </property>
@@ -25,7 +28,23 @@
      <number>0</number>
     </property>
     <item>
+     <widget class="QLabel" name="worldsHint">
+      <property name="text">
+       <string>Drop world folders or .zip files here to add them. Back up a world before opening it in a newer Minecraft version.</string>
+      </property>
+      <property name="wordWrap">
+       <bool>true</bool>
+      </property>
+      <property name="pfRole" stdset="0">
+       <string notr="true">muted</string>
+      </property>
+     </widget>
+    </item>
+    <item>
      <widget class="QTreeView" name="worldTreeView">
+      <property name="alternatingRowColors">
+       <bool>false</bool>
+      </property>
       <property name="sizePolicy">
        <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
         <horstretch>0</horstretch>
@@ -37,9 +56,6 @@
       </property>
       <property name="dragDropMode">
        <enum>QAbstractItemView::DragDrop</enum>
-      </property>
-      <property name="alternatingRowColors">
-       <bool>true</bool>
       </property>
       <property name="selectionMode">
        <enum>QAbstractItemView::SelectionMode::ExtendedSelection</enum>
@@ -85,19 +101,19 @@
    <attribute name="toolBarBreak">
     <bool>false</bool>
    </attribute>
-   <addaction name="actionAdd"/>
-   <addaction name="separator"/>
-   <addaction name="actionJoin"/>
-   <addaction name="actionRename"/>
-   <addaction name="actionCopy"/>
-   <addaction name="actionRemove"/>
-   <addaction name="actionData_Packs"/>
-   <addaction name="actionWorldTools"/>
-   <addaction name="actionReset_Icon"/>
-   <addaction name="separator"/>
-   <addaction name="actionCopy_Seed"/>
-   <addaction name="actionRefresh"/>
-   <addaction name="actionView_Folder"/>
+   <addaction name="actionAdd" />
+   <addaction name="separator" />
+   <addaction name="actionJoin" />
+   <addaction name="actionRename" />
+   <addaction name="actionCopy" />
+   <addaction name="actionRemove" />
+   <addaction name="actionData_Packs" />
+   <addaction name="actionWorldTools" />
+   <addaction name="actionReset_Icon" />
+   <addaction name="separator" />
+   <addaction name="actionCopy_Seed" />
+   <addaction name="actionRefresh" />
+   <addaction name="actionView_Folder" />
   </widget>
   <action name="actionAdd">
    <property name="text">
@@ -171,6 +187,6 @@
    <header>ui/widgets/WideBar.h</header>
   </customwidget>
  </customwidgets>
- <resources/>
- <connections/>
+ <resources />
+ <connections />
 </ui>

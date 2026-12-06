@@ -1,58 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>AtlOptionalModDialog</class>
- <widget class="QDialog" name="AtlOptionalModDialog">
-  <property name="geometry">
-   <rect>
-    <x>0</x>
-    <y>0</y>
-    <width>550</width>
-    <height>310</height>
-   </rect>
+<class>AtlOptionalModDialog</class>
+<widget class="QDialog" name="AtlOptionalModDialog">
+<property name="windowTitle"><string>Select Mods To Install</string>
   </property>
-  <property name="windowTitle">
-   <string>Select Mods To Install</string>
-  </property>
-  <layout class="QGridLayout" name="gridLayout_2">
-   <item row="1" column="3">
-    <widget class="QPushButton" name="installButton">
-     <property name="text">
-      <string>Install</string>
-     </property>
-     <property name="default">
-      <bool>true</bool>
-     </property>
-    </widget>
-   </item>
-   <item row="1" column="0">
-    <widget class="QPushButton" name="shareCodeButton">
-     <property name="enabled">
-      <bool>true</bool>
-     </property>
-     <property name="text">
-      <string>Use Share Code</string>
-     </property>
-    </widget>
-   </item>
-   <item row="1" column="1">
-    <widget class="QPushButton" name="selectRecommendedButton">
-     <property name="text">
-      <string>Select Recommended</string>
-     </property>
-    </widget>
-   </item>
-   <item row="1" column="2">
-    <widget class="QPushButton" name="clearAllButton">
-     <property name="text">
-      <string>Clear All</string>
-     </property>
-    </widget>
-   </item>
-   <item row="0" column="0" colspan="4">
-    <widget class="QTreeView" name="treeView">
-     <property name="alternatingRowColors">
-      <bool>true</bool>
-     </property>
+<property name="minimumSize"><size><width>640</width><height>480</height></size></property>
+<layout class="QGridLayout" name="gridLayout_2">
+<property name="spacing"><number>12</number></property>
+<property name="leftMargin"><number>24</number></property>
+<property name="topMargin"><number>22</number></property>
+<property name="rightMargin"><number>24</number></property>
+<property name="bottomMargin"><number>18</number></property>
+<item row="0" column="0"><widget class="QLabel" name="heroTitle">
+<property name="text"><string>Optional mods</string></property>
+<property name="pfRole" stdset="0"><string notr="true">dialogTitle</string></property>
+</widget></item>
+<item row="1" column="0"><widget class="QLabel" name="heroHint">
+<property name="text"><string>This modpack offers optional mods. Pick the ones you want, or load a selection someone shared with you.</string></property>
+<property name="wordWrap"><bool>true</bool></property>
+<property name="pfRole" stdset="0"><string notr="true">muted</string></property>
+</widget></item>
+<item row="2" column="0"><widget class="QTreeView" name="treeView"><property name="alternatingRowColors"><bool>false</bool></property>
      <property name="verticalScrollMode">
       <enum>QAbstractItemView::ScrollMode::ScrollPerPixel</enum>
      </property>
@@ -67,8 +35,33 @@
      </attribute>
     </widget>
    </item>
-  </layout>
- </widget>
+<item row="3" column="0"><layout class="QHBoxLayout" name="atlButtons">
+<property name="spacing"><number>8</number></property>
+<item><widget class="QPushButton" name="selectRecommendedButton"><property name="text"><string>Select recommended</string></property>
+     </widget>
+   </item>
+<item><widget class="QPushButton" name="clearAllButton"><property name="text"><string>Clear all</string></property>
+     </widget>
+   </item>
+<item><widget class="QPushButton" name="shareCodeButton"><property name="text"><string>Use share code</string></property>
+     <property name="enabled">
+      <bool>true</bool>
+     </property>
+     </widget>
+   </item>
+<item><spacer name="atlSpacer"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+<item><widget class="QPushButton" name="installButton">
+     <property name="text">
+      <string>Install</string>
+     </property>
+     <property name="default">
+      <bool>true</bool>
+     </property>
+    </widget>
+   </item>
+</layout></item>
+</layout>
+</widget>
  <resources/>
  <connections/>
 </ui>

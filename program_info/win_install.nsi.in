@@ -14,6 +14,16 @@ RequestExecutionLevel user
 OutFile "../@Launcher_CommonName@-Setup.exe"
 
 !define MUI_ICON "../@Launcher_Branding_ICO@"
+!define MUI_UNICON "../@Launcher_Branding_ICO@"
+
+; PixelForge installer artwork (regenerate with tools/pixelforge/generate_installer_art.py)
+!define MUI_WELCOMEFINISHPAGE_BITMAP "../program_info/pixelforge-installer-welcome.bmp"
+!define MUI_UNWELCOMEFINISHPAGE_BITMAP "../program_info/pixelforge-installer-welcome.bmp"
+!define MUI_HEADERIMAGE
+!define MUI_HEADERIMAGE_RIGHT
+!define MUI_HEADERIMAGE_BITMAP "../program_info/pixelforge-installer-header.bmp"
+!define MUI_HEADERIMAGE_UNBITMAP "../program_info/pixelforge-installer-header.bmp"
+BrandingText "@Launcher_DisplayName@"
 
 !define UNINST_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\@Launcher_CommonName@"
 

@@ -1,56 +1,48 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>ProfileSelectDialog</class>
- <widget class="QDialog" name="ProfileSelectDialog">
-  <property name="geometry">
-   <rect>
-    <x>0</x>
-    <y>0</y>
-    <width>465</width>
-    <height>300</height>
-   </rect>
+<class>ProfileSelectDialog</class>
+<widget class="QDialog" name="ProfileSelectDialog">
+<property name="windowTitle"><string>Select an Account</string>
   </property>
-  <property name="windowTitle">
-   <string>Select an Account</string>
-  </property>
-  <layout class="QVBoxLayout" name="verticalLayout">
-   <item>
-    <widget class="QLabel" name="msgLabel">
+<property name="minimumSize"><size><width>460</width><height>420</height></size></property>
+<layout class="QVBoxLayout" name="verticalLayout">
+<property name="spacing"><number>14</number></property>
+<property name="leftMargin"><number>24</number></property>
+<property name="topMargin"><number>22</number></property>
+<property name="rightMargin"><number>24</number></property>
+<property name="bottomMargin"><number>18</number></property>
+<item><widget class="QLabel" name="heroTitle">
+<property name="text"><string>Choose an account</string></property>
+<property name="pfRole" stdset="0"><string notr="true">dialogTitle</string></property>
+</widget></item>
+<item><widget class="QLabel" name="msgLabel"><property name="pfRole" stdset="0"><string notr="true">muted</string></property><property name="wordWrap"><bool>true</bool></property>
      <property name="text">
       <string>Select a profile.</string>
      </property>
     </widget>
    </item>
-   <item>
-    <widget class="QListView" name="view"/>
+<item><widget class="QListView" name="view" />
    </item>
-   <item>
-    <layout class="QHBoxLayout" name="horizontalLayout">
-     <item>
-      <widget class="QCheckBox" name="globalDefaultCheck">
-       <property name="text">
-        <string>Use as default?</string>
-       </property>
-      </widget>
+<item><widget class="QGroupBox" name="defaultsCard">
+<property name="title"><string>Remember my choice</string></property>
+<layout class="QVBoxLayout" name="horizontalLayout">
+<property name="spacing"><number>6</number></property>
+<item><widget class="QCheckBox" name="globalDefaultCheck"><property name="text"><string>Use this account by default</string></property>
+       </widget>
      </item>
-     <item>
-      <widget class="QCheckBox" name="instDefaultCheck">
-       <property name="text">
-        <string>Use as default for this instance only?</string>
-       </property>
-      </widget>
+<item><widget class="QCheckBox" name="instDefaultCheck"><property name="text"><string>Use this account by default for this instance only</string></property>
+       </widget>
      </item>
-    </layout>
-   </item>
-   <item>
-    <widget class="QDialogButtonBox" name="buttonBox">
+</layout>
+</widget></item>
+<item><widget class="QDialogButtonBox" name="buttonBox">
      <property name="standardButtons">
       <set>QDialogButtonBox::StandardButton::Cancel|QDialogButtonBox::StandardButton::Ok</set>
      </property>
     </widget>
    </item>
-  </layout>
- </widget>
+</layout>
+</widget>
  <resources/>
  <connections/>
 </ui>

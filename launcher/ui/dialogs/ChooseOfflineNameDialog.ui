@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>ChooseOfflineNameDialog</class>
- <widget class="QDialog" name="ChooseOfflineNameDialog">
-  <property name="geometry">
-   <rect>
-    <x>0</x>
-    <y>0</y>
-    <width>400</width>
-    <height>158</height>
-   </rect>
+<class>ChooseOfflineNameDialog</class>
+<widget class="QDialog" name="ChooseOfflineNameDialog">
+<property name="windowTitle"><string>Choose Offline Name</string>
   </property>
-  <property name="windowTitle">
-   <string>Choose Offline Name</string>
-  </property>
-  <layout class="QVBoxLayout" name="verticalLayout">
-   <item>
-    <widget class="QLabel" name="label">
+<property name="minimumSize"><size><width>440</width><height>0</height></size></property>
+<layout class="QVBoxLayout" name="verticalLayout">
+<property name="spacing"><number>14</number></property>
+<property name="leftMargin"><number>24</number></property>
+<property name="topMargin"><number>22</number></property>
+<property name="rightMargin"><number>24</number></property>
+<property name="bottomMargin"><number>18</number></property>
+<item><widget class="QLabel" name="heroTitle">
+<property name="text"><string>Offline account</string></property>
+<property name="pfRole" stdset="0"><string notr="true">dialogTitle</string></property>
+</widget></item>
+<item><widget class="QLabel" name="label"><property name="pfRole" stdset="0"><string notr="true">muted</string></property><property name="wordWrap"><bool>true</bool></property>
      <property name="sizePolicy">
       <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
        <horstretch>0</horstretch>
@@ -27,15 +27,13 @@
      </property>
     </widget>
    </item>
-   <item>
-    <widget class="QLineEdit" name="usernameTextBox">
+<item><widget class="QLineEdit" name="usernameTextBox"><property name="minimumSize"><size><width>0</width><height>36</height></size></property>
      <property name="placeholderText">
       <string>Username</string>
      </property>
     </widget>
    </item>
-   <item>
-    <widget class="QCheckBox" name="allowInvalidUsernames">
+<item><widget class="QCheckBox" name="allowInvalidUsernames">
      <property name="toolTip">
       <string>A username is valid only if it is from 3 to 16 characters in length, uses English letters, numbers, and underscores. An invalid username may prevent joining servers and singleplayer worlds.</string>
      </property>
@@ -44,15 +42,15 @@
      </property>
     </widget>
    </item>
-   <item>
-    <widget class="QDialogButtonBox" name="buttonBox">
+<item><spacer name="verticalSpacer"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>20</height></size></property></spacer></item>
+<item><widget class="QDialogButtonBox" name="buttonBox">
      <property name="standardButtons">
       <set>QDialogButtonBox::StandardButton::Cancel|QDialogButtonBox::StandardButton::Ok</set>
      </property>
     </widget>
    </item>
-  </layout>
- </widget>
+</layout>
+</widget>
  <resources/>
  <connections/>
 </ui>

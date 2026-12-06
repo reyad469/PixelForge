@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <ui version="4.0">
  <class>ExternalResourcesPage</class>
  <widget class="QMainWindow" name="ExternalResourcesPage">
@@ -12,6 +12,9 @@
   </property>
   <widget class="QWidget" name="centralwidget">
    <layout class="QGridLayout" name="gridLayout">
+    <property name="spacing">
+     <number>10</number>
+    </property>
     <property name="leftMargin">
      <number>0</number>
     </property>
@@ -24,18 +27,44 @@
     <property name="bottomMargin">
      <number>0</number>
     </property>
-    <item row="3" column="1" colspan="2">
-     <widget class="InfoFrame" name="frame">
-      <property name="sizePolicy">
-       <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
-        <horstretch>0</horstretch>
-        <verstretch>0</verstretch>
-       </sizepolicy>
+    <item row="0" column="0">
+     <layout class="QHBoxLayout" name="filterRow" stretch="1,0">
+      <property name="spacing">
+       <number>12</number>
       </property>
-     </widget>
+      <item>
+       <widget class="QLineEdit" name="filterEdit">
+        <property name="placeholderText">
+         <string>Search installed</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="counts">
+        <property name="pfRole" stdset="0">
+         <string notr="true">muted</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignRight|Qt::AlignVCenter</set>
+        </property>
+        <property name="minimumSize">
+         <size>
+          <width>100</width>
+          <height>0</height>
+         </size>
+        </property>
+        <property name="text">
+         <string notr="true">0 installed, 0 enabled</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
     </item>
-    <item row="2" column="1" colspan="2">
+    <item row="1" column="0">
      <widget class="QTreeView" name="treeView">
+      <property name="alternatingRowColors">
+       <bool>false</bool>
+      </property>
       <property name="sizePolicy">
        <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
         <horstretch>0</horstretch>
@@ -47,9 +76,6 @@
       </property>
       <property name="dragDropMode">
        <enum>QAbstractItemView::DragDropMode::DropOnly</enum>
-      </property>
-      <property name="alternatingRowColors">
-       <bool>true</bool>
       </property>
       <property name="selectionMode">
        <enum>QAbstractItemView::SelectionMode::ExtendedSelection</enum>
@@ -71,23 +97,13 @@
       </attribute>
      </widget>
     </item>
-    <item row="1" column="1">
-     <widget class="QLabel" name="counts">
-      <property name="minimumSize">
-       <size>
-        <width>100</width>
-        <height>0</height>
-       </size>
-      </property>
-      <property name="text">
-       <string notr="true">0 installed, 0 enabled</string>
-      </property>
-     </widget>
-    </item>
-    <item row="4" column="1">
-     <widget class="QLineEdit" name="filterEdit">
-      <property name="placeholderText">
-       <string>Search</string>
+    <item row="2" column="0">
+     <widget class="InfoFrame" name="frame">
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
       </property>
      </widget>
     </item>
@@ -109,14 +125,14 @@
    <attribute name="toolBarBreak">
     <bool>false</bool>
    </attribute>
-   <addaction name="actionAddItem"/>
-   <addaction name="separator"/>
-   <addaction name="actionRemoveItem"/>
-   <addaction name="actionEnableItem"/>
-   <addaction name="actionDisableItem"/>
-   <addaction name="separator"/>
-   <addaction name="actionViewHomepage"/>
-   <addaction name="actionViewFolder"/>
+   <addaction name="actionAddItem" />
+   <addaction name="separator" />
+   <addaction name="actionRemoveItem" />
+   <addaction name="actionEnableItem" />
+   <addaction name="actionDisableItem" />
+   <addaction name="separator" />
+   <addaction name="actionViewHomepage" />
+   <addaction name="actionViewFolder" />
   </widget>
   <action name="actionAddItem">
    <property name="text">
@@ -282,6 +298,6 @@
  <tabstops>
   <tabstop>treeView</tabstop>
  </tabstops>
- <resources/>
- <connections/>
+ <resources />
+ <connections />
 </ui>

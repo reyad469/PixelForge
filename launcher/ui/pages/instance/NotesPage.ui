@@ -1,27 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>NotesPage</class>
- <widget class="QWidget" name="NotesPage">
-  <property name="geometry">
-   <rect>
-    <x>0</x>
-    <y>0</y>
-    <width>731</width>
-    <height>538</height>
-   </rect>
-  </property>
-  <layout class="QVBoxLayout" name="verticalLayout">
-   <property name="leftMargin">
-    <number>0</number>
-   </property>
-   <property name="topMargin">
-    <number>0</number>
-   </property>
-   <property name="bottomMargin">
-    <number>0</number>
-   </property>
-   <item>
-    <widget class="QTextEdit" name="noteEditor">
+<class>NotesPage</class>
+<widget class="QWidget" name="NotesPage">
+<layout class="QVBoxLayout" name="verticalLayout">
+<property name="spacing"><number>10</number></property>
+<property name="leftMargin"><number>0</number></property>
+<property name="topMargin"><number>0</number></property>
+<property name="rightMargin"><number>0</number></property>
+<property name="bottomMargin"><number>0</number></property>
+<item><widget class="QLabel" name="notesHint">
+<property name="text"><string>Notes are saved with this instance and are only visible to you.</string></property>
+<property name="wordWrap"><bool>true</bool></property>
+<property name="pfRole" stdset="0"><string notr="true">muted</string></property>
+</widget></item>
+<item><widget class="QTextEdit" name="noteEditor"><property name="placeholderText"><string>Write anything: server addresses, seeds, mod settings, to-dos...</string></property>
      <property name="tabChangesFocus">
       <bool>true</bool>
      </property>
@@ -33,8 +25,8 @@
      </property>
     </widget>
    </item>
-  </layout>
- </widget>
+</layout>
+</widget>
  <tabstops>
   <tabstop>noteEditor</tabstop>
  </tabstops>

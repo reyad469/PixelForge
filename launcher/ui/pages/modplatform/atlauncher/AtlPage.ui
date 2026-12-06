@@ -1,51 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>AtlPage</class>
- <widget class="QWidget" name="AtlPage">
-  <property name="geometry">
-   <rect>
-    <x>0</x>
-    <y>0</y>
-    <width>837</width>
-    <height>685</height>
-   </rect>
-  </property>
-  <layout class="QVBoxLayout" name="verticalLayout">
-   <item>
-    <widget class="QLabel" name="label_2">
-     <property name="font">
-      <font>
-       <italic>true</italic>
-      </font>
-     </property>
+<class>AtlPage</class>
+<widget class="QWidget" name="AtlPage">
+<layout class="QVBoxLayout" name="verticalLayout">
+<property name="spacing"><number>10</number></property>
+<property name="leftMargin"><number>0</number></property>
+<property name="topMargin"><number>0</number></property>
+<property name="rightMargin"><number>0</number></property>
+<property name="bottomMargin"><number>0</number></property>
+<item><widget class="QFrame" name="pfNoticeCard">
+<layout class="QVBoxLayout" name="noticeLayout">
+<property name="leftMargin"><number>16</number></property>
+<property name="topMargin"><number>10</number></property>
+<property name="rightMargin"><number>16</number></property>
+<property name="bottomMargin"><number>10</number></property>
+<item><widget class="QLabel" name="label_2"><property name="alignment"><set>Qt::AlignLeft|Qt::AlignVCenter</set></property>
+     
      <property name="text">
       <string>Warning: This is still a work in progress. If you run into issues with the imported modpack, it may be a bug.</string>
-     </property>
-     <property name="alignment">
-      <set>Qt::AlignCenter</set>
      </property>
      <property name="wordWrap">
       <bool>true</bool>
      </property>
     </widget>
    </item>
-   <item>
-    <widget class="QLineEdit" name="searchEdit">
-     <property name="placeholderText">
-      <string>Search and filter...</string>
-     </property>
+</layout>
+</widget></item>
+<item><layout class="QHBoxLayout" name="searchRow" stretch="1,0">
+<property name="spacing"><number>8</number></property>
+<item><widget class="QLineEdit" name="searchEdit"><property name="placeholderText"><string>Search modpacks</string></property>
      <property name="clearButtonEnabled">
       <bool>true</bool>
      </property>
     </widget>
    </item>
-   <item>
-    <layout class="QHBoxLayout" name="horizontalLayout">
-     <item>
-      <widget class="QTreeView" name="packView">
-       <property name="alternatingRowColors">
-        <bool>true</bool>
-       </property>
+<item><widget class="QComboBox" name="sortByBox"><property name="minimumSize"><size><width>160</width><height>0</height></size></property></widget>
+     </item>
+</layout></item>
+<item><layout class="QHBoxLayout" name="horizontalLayout" stretch="1,1">
+<property name="spacing"><number>10</number></property>
+<item><widget class="QTreeView" name="packView"><property name="alternatingRowColors"><bool>false</bool></property>
        <property name="iconSize">
         <size>
          <width>96</width>
@@ -57,8 +51,7 @@
        </property>
       </widget>
      </item>
-     <item>
-      <widget class="QTextBrowser" name="packDescription">
+<item><widget class="QTextBrowser" name="packDescription">
        <property name="openExternalLinks">
         <bool>true</bool>
        </property>
@@ -67,30 +60,23 @@
        </property>
       </widget>
      </item>
-    </layout>
-   </item>
-   <item>
-    <layout class="QHBoxLayout" name="horizontalLayout_2">
-     <item>
-      <widget class="QComboBox" name="sortByBox"/>
+</layout></item>
+<item><widget class="QFrame" name="pfBrowserFooter">
+<layout class="QHBoxLayout" name="footerLayout">
+<property name="spacing"><number>10</number></property>
+<property name="leftMargin"><number>12</number></property>
+<property name="topMargin"><number>10</number></property>
+<property name="rightMargin"><number>12</number></property>
+<property name="bottomMargin"><number>10</number></property>
+<item><widget class="QLabel" name="label"><property name="text"><string>Version</string></property><property name="alignment"><set>Qt::AlignLeft|Qt::AlignVCenter</set></property>
+       </widget>
      </item>
-     <item>
-      <widget class="QLabel" name="label">
-       <property name="text">
-        <string>Version selected:</string>
-       </property>
-       <property name="alignment">
-        <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
-       </property>
-      </widget>
+<item><widget class="QComboBox" name="versionSelectionBox"><property name="sizePolicy"><sizepolicy hsizetype="Expanding" vsizetype="Fixed"><horstretch>1</horstretch><verstretch>0</verstretch></sizepolicy></property></widget>
      </item>
-     <item>
-      <widget class="QComboBox" name="versionSelectionBox"/>
-     </item>
-    </layout>
-   </item>
-  </layout>
- </widget>
+</layout>
+</widget></item>
+</layout>
+</widget>
  <tabstops>
   <tabstop>searchEdit</tabstop>
   <tabstop>packView</tabstop>

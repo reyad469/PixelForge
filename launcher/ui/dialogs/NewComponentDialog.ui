@@ -1,52 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>NewComponentDialog</class>
- <widget class="QDialog" name="NewComponentDialog">
-  <property name="windowModality">
-   <enum>Qt::ApplicationModal</enum>
+<class>NewComponentDialog</class>
+<widget class="QDialog" name="NewComponentDialog">
+<property name="windowTitle"><string>Add Empty Component</string>
   </property>
-  <property name="geometry">
-   <rect>
-    <x>0</x>
-    <y>0</y>
-    <width>345</width>
-    <height>146</height>
-   </rect>
-  </property>
-  <property name="windowTitle">
-   <string>Add Empty Component</string>
-  </property>
-  <property name="windowIcon">
-   <iconset>
+<property name="windowIcon"><iconset>
     <normaloff>:/icons/toolbar/copy</normaloff>:/icons/toolbar/copy</iconset>
   </property>
-  <property name="modal">
-   <bool>true</bool>
+<property name="modal"><bool>true</bool>
   </property>
-  <layout class="QVBoxLayout" name="verticalLayout">
-   <item>
-    <widget class="QLineEdit" name="nameTextBox">
+<property name="minimumSize"><size><width>440</width><height>0</height></size></property>
+<layout class="QVBoxLayout" name="verticalLayout">
+<property name="spacing"><number>14</number></property>
+<property name="leftMargin"><number>24</number></property>
+<property name="topMargin"><number>22</number></property>
+<property name="rightMargin"><number>24</number></property>
+<property name="bottomMargin"><number>18</number></property>
+<item><widget class="QLabel" name="heroTitle">
+<property name="text"><string>Add a custom component</string></property>
+<property name="pfRole" stdset="0"><string notr="true">dialogTitle</string></property>
+</widget></item>
+<item><widget class="QLabel" name="heroHint">
+<property name="text"><string>Components are the pieces of an instance, such as Minecraft itself or a mod loader. Give the new one a display name and a unique ID.</string></property>
+<property name="wordWrap"><bool>true</bool></property>
+<property name="pfRole" stdset="0"><string notr="true">muted</string></property>
+</widget></item>
+<item><widget class="QGroupBox" name="componentCard">
+<property name="title"><string>Component</string></property>
+<layout class="QGridLayout" name="componentGrid" columnstretch="0,1">
+<property name="spacing"><number>10</number></property>
+<item row="0" column="0"><widget class="QLabel" name="nameLabel">
+<property name="text"><string>&amp;Name</string></property>
+<property name="buddy"><cstring>nameTextBox</cstring></property>
+</widget></item>
+<item row="0" column="1"><widget class="QLineEdit" name="nameTextBox">
      <property name="placeholderText">
       <string>Name</string>
      </property>
     </widget>
    </item>
-   <item>
-    <widget class="QLineEdit" name="uidTextBox">
-     <property name="placeholderText">
-      <string>uid</string>
-     </property>
-    </widget>
+<item row="1" column="0"><widget class="QLabel" name="uidLabel">
+<property name="text"><string>&amp;ID</string></property>
+<property name="buddy"><cstring>uidTextBox</cstring></property>
+</widget></item>
+<item row="1" column="1"><widget class="QLineEdit" name="uidTextBox"><property name="placeholderText"><string notr="true">org.example.component</string></property>
+     </widget>
    </item>
-   <item>
-    <widget class="Line" name="line">
-     <property name="orientation">
-      <enum>Qt::Horizontal</enum>
-     </property>
-    </widget>
-   </item>
-   <item>
-    <widget class="QDialogButtonBox" name="buttonBox">
+</layout>
+</widget></item>
+<item><spacer name="verticalSpacer"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>20</height></size></property></spacer></item>
+<item><widget class="QDialogButtonBox" name="buttonBox">
      <property name="orientation">
       <enum>Qt::Horizontal</enum>
      </property>
@@ -55,8 +58,8 @@
      </property>
     </widget>
    </item>
-  </layout>
- </widget>
+</layout>
+</widget>
  <tabstops>
   <tabstop>nameTextBox</tabstop>
   <tabstop>uidTextBox</tabstop>

@@ -1,45 +1,50 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>UntrustedModsDialog</class>
- <widget class="QDialog" name="UntrustedModsDialog">
-  <property name="geometry">
-   <rect>
-    <x>0</x>
-    <y>0</y>
-    <width>635</width>
-    <height>269</height>
-   </rect>
+<class>UntrustedModsDialog</class>
+<widget class="QDialog" name="UntrustedModsDialog">
+<property name="windowTitle"><string>Easy There!</string>
   </property>
-  <property name="windowTitle">
-   <string>Easy There!</string>
-  </property>
-  <layout class="QVBoxLayout" name="verticalLayout">
-   <item>
-    <widget class="QLabel" name="labelAbove">
+<property name="minimumSize"><size><width>560</width><height>460</height></size></property>
+<layout class="QVBoxLayout" name="verticalLayout">
+<property name="spacing"><number>14</number></property>
+<property name="leftMargin"><number>24</number></property>
+<property name="topMargin"><number>22</number></property>
+<property name="rightMargin"><number>24</number></property>
+<property name="bottomMargin"><number>18</number></property>
+<item><widget class="QLabel" name="heroTitle">
+<property name="text"><string>Unverified downloads</string></property>
+<property name="pfRole" stdset="0"><string notr="true">dialogTitle</string></property>
+</widget></item>
+<item><widget class="QLabel" name="labelAbove"><property name="wordWrap"><bool>true</bool></property>
      <property name="text">
       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The modpack you are installing includes mods which are not hosted on Modrinth or CurseForge:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
      </property>
     </widget>
    </item>
-   <item>
-    <widget class="QListWidget" name="modList"/>
+<item><widget class="QListWidget" name="modList" />
    </item>
-   <item>
-    <widget class="QLabel" name="labelBelow">
+<item><widget class="QFrame" name="pfNoticeCard">
+<layout class="QVBoxLayout" name="warningLayout">
+<property name="spacing"><number>6</number></property>
+<property name="leftMargin"><number>18</number></property>
+<property name="topMargin"><number>12</number></property>
+<property name="rightMargin"><number>16</number></property>
+<property name="bottomMargin"><number>12</number></property>
+<item><widget class="QLabel" name="labelBelow"><property name="wordWrap"><bool>true</bool></property>
      <property name="text">
       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;Malicious mods are often distributed through links sent on platforms such as Discord.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;We strongly recommend only importing modpacks from trusted sources.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
      </property>
     </widget>
    </item>
-   <item>
-    <widget class="QCheckBox" name="confirmCheckbox">
+</layout>
+</widget></item>
+<item><widget class="QCheckBox" name="confirmCheckbox">
      <property name="text">
       <string>I trust this modpack and wish to proceed regardless</string>
      </property>
     </widget>
    </item>
-   <item>
-    <widget class="QDialogButtonBox" name="buttonBox">
+<item><widget class="QDialogButtonBox" name="buttonBox">
      <property name="orientation">
       <enum>Qt::Horizontal</enum>
      </property>
@@ -48,8 +53,8 @@
      </property>
     </widget>
    </item>
-  </layout>
- </widget>
+</layout>
+</widget>
  <resources/>
  <connections>
   <connection>

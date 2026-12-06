@@ -711,6 +711,25 @@ QLabel[pfRole="warning"] {
     border-radius: 10px;
 }
 
+/* ---------- Console bars (instance log, other logs) and browser footers ---------- */
+#pfConsoleBar, #pfConsoleFooter, #pfBrowserFooter {
+    background: @surface@;
+    border: 1px solid @border@;
+    border-radius: 10px;
+}
+#pfConsoleBar QLabel, #pfConsoleFooter QLabel, #pfBrowserFooter QLabel {
+    background: transparent;
+}
+#pfConsoleBar QLineEdit {
+    background: @input@ url(theme:search.svg) no-repeat;
+    background-position: left center;
+    background-origin: content;
+    padding-left: 26px;
+}
+#pfNewInstanceHeader {
+    background: @bg@;
+}
+
 /* ---------- Instance details: stat tiles ---------- */
 #pfInstanceStats {
     background: @surface@;

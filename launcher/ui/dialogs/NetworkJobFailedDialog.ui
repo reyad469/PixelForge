@@ -1,24 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>NetworkJobFailedDialog</class>
- <widget class="QDialog" name="NetworkJobFailedDialog">
-  <property name="geometry">
-   <rect>
-    <x>0</x>
-    <y>0</y>
-    <width>450</width>
-    <height>350</height>
-   </rect>
+<class>NetworkJobFailedDialog</class>
+<widget class="QDialog" name="NetworkJobFailedDialog">
+<property name="windowTitle"><string>Network error</string>
   </property>
-  <property name="windowTitle">
-   <string>Network error</string>
+<property name="windowIcon"><iconset theme="QIcon::ThemeIcon::DialogWarning" />
   </property>
-  <property name="windowIcon">
-   <iconset theme="QIcon::ThemeIcon::DialogWarning"/>
-  </property>
-  <layout class="QVBoxLayout" name="verticalLayout">
-   <item>
-    <widget class="QLabel" name="failLabel">
+<property name="minimumSize"><size><width>640</width><height>440</height></size></property>
+<layout class="QVBoxLayout" name="verticalLayout">
+<property name="spacing"><number>14</number></property>
+<property name="leftMargin"><number>24</number></property>
+<property name="topMargin"><number>22</number></property>
+<property name="rightMargin"><number>24</number></property>
+<property name="bottomMargin"><number>18</number></property>
+<item><widget class="QFrame" name="pfNoticeCard">
+<layout class="QVBoxLayout" name="failNoticeLayout">
+<property name="spacing"><number>6</number></property>
+<property name="leftMargin"><number>18</number></property>
+<property name="topMargin"><number>12</number></property>
+<property name="rightMargin"><number>16</number></property>
+<property name="bottomMargin"><number>12</number></property>
+<item><widget class="QLabel" name="failLabel"><property name="wordWrap"><bool>true</bool></property>
      <property name="sizePolicy">
       <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
        <horstretch>0</horstretch>
@@ -30,8 +32,7 @@
      </property>
     </widget>
    </item>
-   <item>
-    <widget class="QLabel" name="requestCountLabel">
+<item><widget class="QLabel" name="requestCountLabel"><property name="pfRole" stdset="0"><string notr="true">muted</string></property>
      <property name="sizePolicy">
       <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
        <horstretch>0</horstretch>
@@ -43,13 +44,15 @@
      </property>
     </widget>
    </item>
-   <item>
-    <widget class="QTreeWidget" name="detailsTable">
+</layout>
+</widget></item>
+<item><widget class="QLabel" name="detailsHeading">
+<property name="text"><string>FAILED REQUESTS</string></property>
+<property name="pfRole" stdset="0"><string notr="true">section</string></property>
+</widget></item>
+<item><widget class="QTreeWidget" name="detailsTable"><property name="alternatingRowColors"><bool>false</bool></property>
      <property name="editTriggers">
       <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
-     </property>
-     <property name="alternatingRowColors">
-      <bool>true</bool>
      </property>
      <property name="verticalScrollMode">
       <enum>QAbstractItemView::ScrollMode::ScrollPerPixel</enum>
@@ -72,8 +75,7 @@
      </column>
     </widget>
    </item>
-   <item>
-    <widget class="QLabel" name="userActionLabel">
+<item><widget class="QLabel" name="userActionLabel">
      <property name="sizePolicy">
       <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
        <horstretch>0</horstretch>
@@ -85,15 +87,14 @@
      </property>
     </widget>
    </item>
-   <item>
-    <widget class="QDialogButtonBox" name="dialogButtonBox">
+<item><widget class="QDialogButtonBox" name="dialogButtonBox">
      <property name="standardButtons">
       <set>QDialogButtonBox::StandardButton::Abort|QDialogButtonBox::StandardButton::Retry</set>
      </property>
     </widget>
    </item>
-  </layout>
- </widget>
+</layout>
+</widget>
  <resources/>
  <connections/>
 </ui>

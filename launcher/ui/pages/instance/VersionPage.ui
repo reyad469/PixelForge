@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <ui version="4.0">
  <class>VersionPage</class>
  <widget class="QMainWindow" name="VersionPage">
@@ -26,13 +26,23 @@
     </property>
     <item>
      <layout class="QVBoxLayout" name="verticalLayout">
+      <property name="spacing">
+       <number>10</number>
+      </property>
+      <item>
+       <widget class="QLineEdit" name="filterEdit">
+        <property name="placeholderText">
+         <string>Search components</string>
+        </property>
+       </widget>
+      </item>
       <item>
        <widget class="QTreeView" name="packageView">
+        <property name="alternatingRowColors">
+         <bool>false</bool>
+        </property>
         <property name="horizontalScrollBarPolicy">
          <enum>Qt::ScrollBarPolicy::ScrollBarAlwaysOff</enum>
-        </property>
-        <property name="alternatingRowColors">
-         <bool>true</bool>
         </property>
         <property name="verticalScrollMode">
          <enum>QAbstractItemView::ScrollMode::ScrollPerPixel</enum>
@@ -52,13 +62,6 @@
         <attribute name="headerStretchLastSection">
          <bool>false</bool>
         </attribute>
-       </widget>
-      </item>
-      <item>
-       <widget class="QLineEdit" name="filterEdit">
-        <property name="placeholderText">
-         <string>Search</string>
-        </property>
        </widget>
       </item>
       <item>
@@ -94,26 +97,26 @@
    <attribute name="toolBarBreak">
     <bool>false</bool>
    </attribute>
-   <addaction name="actionChange_version"/>
-   <addaction name="actionMove_up"/>
-   <addaction name="actionMove_down"/>
-   <addaction name="actionRemove"/>
-   <addaction name="separator"/>
-   <addaction name="actionCustomize"/>
-   <addaction name="actionEdit"/>
-   <addaction name="actionRevert"/>
-   <addaction name="separator"/>
-   <addaction name="actionInstall_Loader"/>
-   <addaction name="actionAdd_to_Minecraft_jar"/>
-   <addaction name="actionReplace_Minecraft_jar"/>
-   <addaction name="actionAdd_Agents"/>
-   <addaction name="actionAdd_Empty"/>
-   <addaction name="actionImport_Components"/>
-   <addaction name="separator"/>
-   <addaction name="actionMinecraftFolder"/>
-   <addaction name="actionLibrariesFolder"/>
-   <addaction name="actionReload"/>
-   <addaction name="actionDownload_All"/>
+   <addaction name="actionChange_version" />
+   <addaction name="actionMove_up" />
+   <addaction name="actionMove_down" />
+   <addaction name="actionRemove" />
+   <addaction name="separator" />
+   <addaction name="actionCustomize" />
+   <addaction name="actionEdit" />
+   <addaction name="actionRevert" />
+   <addaction name="separator" />
+   <addaction name="actionInstall_Loader" />
+   <addaction name="actionAdd_to_Minecraft_jar" />
+   <addaction name="actionReplace_Minecraft_jar" />
+   <addaction name="actionAdd_Agents" />
+   <addaction name="actionAdd_Empty" />
+   <addaction name="actionImport_Components" />
+   <addaction name="separator" />
+   <addaction name="actionMinecraftFolder" />
+   <addaction name="actionLibrariesFolder" />
+   <addaction name="actionReload" />
+   <addaction name="actionDownload_All" />
   </widget>
   <action name="actionChange_version">
    <property name="text">
@@ -268,6 +271,6 @@
    <header>ui/widgets/WideBar.h</header>
   </customwidget>
  </customwidgets>
- <resources/>
- <connections/>
+ <resources />
+ <connections />
 </ui>

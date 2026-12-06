@@ -1,71 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>ManagedPackPage</class>
- <widget class="QWidget" name="ManagedPackPage">
-  <property name="geometry">
-   <rect>
-    <x>0</x>
-    <y>0</y>
-    <width>731</width>
-    <height>538</height>
-   </rect>
-  </property>
-  <layout class="QGridLayout" name="gridLayout">
-   <property name="leftMargin">
-    <number>0</number>
-   </property>
-   <property name="topMargin">
-    <number>0</number>
-   </property>
-   <property name="rightMargin">
-    <number>6</number>
-   </property>
-   <property name="bottomMargin">
-    <number>0</number>
-   </property>
-   <item row="0" column="0">
-    <layout class="QVBoxLayout" name="verticalLayout_2">
-     <item>
-      <widget class="QGroupBox" name="packInformationBox">
-       <property name="sizePolicy">
-        <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-         <horstretch>0</horstretch>
-         <verstretch>0</verstretch>
-        </sizepolicy>
-       </property>
-       <property name="title">
-        <string>Pack Information</string>
-       </property>
-       <layout class="QFormLayout" name="formLayout_2">
-        <item row="0" column="0">
-         <layout class="QHBoxLayout" name="packNameLayout">
-          <item>
-           <widget class="QLabel" name="packNameLabel">
-            <property name="text">
-             <string>Pack Name:</string>
-            </property>
-           </widget>
-          </item>
-          <item>
-           <widget class="QLabel" name="packName">
+<class>ManagedPackPage</class>
+<widget class="QWidget" name="ManagedPackPage">
+<layout class="QGridLayout" name="gridLayout">
+<property name="spacing"><number>10</number></property>
+<property name="leftMargin"><number>0</number></property>
+<property name="topMargin"><number>0</number></property>
+<property name="rightMargin"><number>0</number></property>
+<property name="bottomMargin"><number>0</number></property>
+<item row="0" column="0"><layout class="QVBoxLayout" name="verticalLayout_2" stretch="0,0,1">
+<property name="spacing"><number>14</number></property>
+<item><widget class="QFrame" name="pfDialogHero">
+<layout class="QVBoxLayout" name="verticalLayout_hero">
+<property name="spacing"><number>6</number></property>
+<property name="leftMargin"><number>18</number></property>
+<property name="topMargin"><number>16</number></property>
+<property name="rightMargin"><number>18</number></property>
+<property name="bottomMargin"><number>16</number></property>
+<item><widget class="QLabel" name="packHeading">
+<property name="text"><string>MODPACK</string></property>
+<property name="pfRole" stdset="0"><string notr="true">section</string></property>
+</widget></item>
+<item><widget class="QLabel" name="packName"><property name="pfRole" stdset="0"><string notr="true">dialogTitle</string></property><property name="wordWrap"><bool>true</bool></property>
             <property name="text">
              <string notr="true">placeholder</string>
             </property>
            </widget>
           </item>
-         </layout>
-        </item>
-        <item row="1" column="0">
-         <layout class="QHBoxLayout" name="packVersionLayout">
-          <item>
-           <widget class="QLabel" name="packVersionLabel">
-            <property name="text">
-             <string>Current version:</string>
-            </property>
-           </widget>
+<item><layout class="QGridLayout" name="formLayout_2" columnstretch="0,1">
+<property name="spacing"><number>8</number></property>
+<item row="0" column="0"><widget class="QLabel" name="packVersionLabel"><property name="text"><string>Installed version</string></property><property name="pfRole" stdset="0"><string notr="true">muted</string></property>
+            </widget>
           </item>
-          <item>
-           <widget class="QLabel" name="packVersion">
+<item row="0" column="1"><widget class="QLabel" name="packVersion">
             <property name="cursor">
              <cursorShape>IBeamCursor</cursorShape>
             </property>
@@ -77,19 +44,10 @@
             </property>
            </widget>
           </item>
-         </layout>
-        </item>
-        <item row="2" column="0">
-         <layout class="QHBoxLayout" name="packOriginLayout">
-          <item>
-           <widget class="QLabel" name="packOriginLabel">
-            <property name="text">
-             <string>Provider information:</string>
-            </property>
-           </widget>
+<item row="1" column="0"><widget class="QLabel" name="packOriginLabel"><property name="text"><string>Source</string></property><property name="pfRole" stdset="0"><string notr="true">muted</string></property>
+            </widget>
           </item>
-          <item>
-           <widget class="QLabel" name="packOrigin">
+<item row="1" column="1"><widget class="QLabel" name="packOrigin">
             <property name="cursor">
              <cursorShape>IBeamCursor</cursorShape>
             </property>
@@ -107,41 +65,29 @@
             </property>
            </widget>
           </item>
-         </layout>
-        </item>
-       </layout>
-      </widget>
-     </item>
-     <item>
-      <widget class="Line" name="line">
-       <property name="orientation">
-        <enum>Qt::Horizontal</enum>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <layout class="QHBoxLayout" name="horizontalLayout">
-       <item>
-        <widget class="QLabel" name="updateToVersionLabel">
+</layout></item>
+</layout>
+</widget></item>
+<item><widget class="QGroupBox" name="packInformationBox">
+<property name="title"><string>Update</string></property>
+<layout class="QVBoxLayout" name="verticalLayout_upd">
+<property name="spacing"><number>10</number></property>
+<item><layout class="QHBoxLayout" name="horizontalLayout" stretch="0,1,1,0">
+<property name="spacing"><number>8</number></property>
+<item><widget class="QLabel" name="updateToVersionLabel"><property name="text"><string>Update to</string></property>
          <property name="sizePolicy">
           <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
            <horstretch>0</horstretch>
            <verstretch>0</verstretch>
           </sizepolicy>
          </property>
-         <property name="text">
-          <string>Update to version:</string>
-         </property>
-        </widget>
+         </widget>
        </item>
-       <item>
-        <widget class="QComboBox" name="versionsComboBox"/>
+<item><widget class="QComboBox" name="versionsComboBox" />
        </item>
-       <item>
-        <widget class="QLineEdit" name="urlLine"/>
+<item><widget class="QLineEdit" name="urlLine"><property name="placeholderText"><string>Modpack URL</string></property></widget>
        </item>
-       <item>
-        <widget class="QPushButton" name="updateButton">
+<item><widget class="QPushButton" name="updateButton">
          <property name="enabled">
           <bool>false</bool>
          </property>
@@ -156,44 +102,42 @@
          </property>
         </widget>
        </item>
-       <item>
-        <widget class="QPushButton" name="updateFromFileButton">
+</layout></item>
+<item><layout class="QHBoxLayout" name="updateAltRow">
+<property name="spacing"><number>8</number></property>
+<item><widget class="QLabel" name="updateAltHint">
+<property name="text"><string>Or update from a downloaded file or link:</string></property>
+<property name="wordWrap"><bool>true</bool></property>
+<property name="pfRole" stdset="0"><string notr="true">muted</string></property>
+</widget></item>
+<item><spacer name="altSpacer"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+<item><widget class="QPushButton" name="updateFromFileButton"><property name="text"><string>From file...</string></property>
          <property name="sizePolicy">
           <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
            <horstretch>0</horstretch>
            <verstretch>0</verstretch>
           </sizepolicy>
          </property>
-         <property name="text">
-          <string>Update From File</string>
-         </property>
-        </widget>
+         </widget>
        </item>
-       <item>
-        <widget class="QPushButton" name="updateFromUrlButton">
+<item><widget class="QPushButton" name="updateFromUrlButton"><property name="text"><string>From URL...</string></property>
          <property name="sizePolicy">
           <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
            <horstretch>0</horstretch>
            <verstretch>0</verstretch>
           </sizepolicy>
          </property>
-         <property name="text">
-          <string>Update From URL</string>
-         </property>
-        </widget>
+         </widget>
        </item>
-      </layout>
-     </item>
-     <item>
-      <widget class="QGroupBox" name="changelogBox">
+</layout></item>
+</layout>
+</widget></item>
+<item><widget class="QGroupBox" name="changelogBox"><property name="title"><string>Changelog</string></property>
        <property name="sizePolicy">
         <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
          <horstretch>0</horstretch>
          <verstretch>0</verstretch>
         </sizepolicy>
-       </property>
-       <property name="title">
-        <string>Changelog</string>
        </property>
        <layout class="QVBoxLayout" name="verticalLayout_3">
         <item>
@@ -209,17 +153,15 @@
        </layout>
       </widget>
      </item>
-    </layout>
+</layout></item>
+<item row="1" column="0"><layout class="QHBoxLayout" name="reloadRow">
+<item><spacer name="reloadSpacer"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+<item><widget class="QPushButton" name="reloadButton"><property name="text"><string>Reload</string></property>
+     </widget>
    </item>
-   <item row="1" column="0">
-    <widget class="QPushButton" name="reloadButton">
-     <property name="text">
-      <string>Reload page</string>
-     </property>
-    </widget>
-   </item>
-  </layout>
- </widget>
+</layout></item>
+</layout>
+</widget>
  <customwidgets>
   <customwidget>
    <class>ProjectDescriptionPage</class>

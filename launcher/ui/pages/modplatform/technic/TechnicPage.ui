@@ -1,30 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>TechnicPage</class>
- <widget class="QWidget" name="TechnicPage">
-  <property name="geometry">
-   <rect>
-    <x>0</x>
-    <y>0</y>
-    <width>546</width>
-    <height>405</height>
-   </rect>
-  </property>
-  <layout class="QVBoxLayout" name="verticalLayout">
-   <item>
-    <widget class="QLineEdit" name="searchEdit">
-     <property name="placeholderText">
-      <string>Search and filter...</string>
-     </property>
-    </widget>
+<class>TechnicPage</class>
+<widget class="QWidget" name="TechnicPage">
+<layout class="QVBoxLayout" name="verticalLayout">
+<property name="spacing"><number>10</number></property>
+<property name="leftMargin"><number>0</number></property>
+<property name="topMargin"><number>0</number></property>
+<property name="rightMargin"><number>0</number></property>
+<property name="bottomMargin"><number>0</number></property>
+<item><layout class="QHBoxLayout" name="searchRow">
+<item><widget class="QLineEdit" name="searchEdit"><property name="placeholderText"><string>Search modpacks</string></property>
+     </widget>
    </item>
-   <item>
-    <layout class="QHBoxLayout" name="horizontalLayout">
-     <item>
-      <widget class="QListView" name="packView">
-       <property name="alternatingRowColors">
-        <bool>true</bool>
-       </property>
+</layout></item>
+<item><layout class="QHBoxLayout" name="horizontalLayout" stretch="1,1">
+<property name="spacing"><number>10</number></property>
+<item><widget class="QListView" name="packView"><property name="alternatingRowColors"><bool>false</bool></property>
        <property name="iconSize">
         <size>
          <width>48</width>
@@ -36,50 +27,29 @@
        </property>
       </widget>
      </item>
-     <item>
-      <widget class="QTextBrowser" name="packDescription">
+<item><widget class="QTextBrowser" name="packDescription">
        <property name="openExternalLinks">
         <bool>true</bool>
        </property>
       </widget>
      </item>
-    </layout>
-   </item>
-   <item>
-    <layout class="QHBoxLayout" name="horizontalLayout_2">
-     <item>
-      <spacer name="horizontalSpacer">
-       <property name="orientation">
-        <enum>Qt::Horizontal</enum>
-       </property>
-       <property name="sizeType">
-        <enum>QSizePolicy::Preferred</enum>
-       </property>
-       <property name="sizeHint" stdset="0">
-        <size>
-         <width>1</width>
-         <height>1</height>
-        </size>
-       </property>
-      </spacer>
+</layout></item>
+<item><widget class="QFrame" name="pfBrowserFooter">
+<layout class="QHBoxLayout" name="footerLayout">
+<property name="spacing"><number>10</number></property>
+<property name="leftMargin"><number>12</number></property>
+<property name="topMargin"><number>10</number></property>
+<property name="rightMargin"><number>12</number></property>
+<property name="bottomMargin"><number>10</number></property>
+<item><widget class="QLabel" name="label"><property name="text"><string>Version</string></property><property name="alignment"><set>Qt::AlignLeft|Qt::AlignVCenter</set></property>
+       </widget>
      </item>
-     <item>
-      <widget class="QLabel" name="label">
-       <property name="text">
-        <string>Version selected:</string>
-       </property>
-       <property name="alignment">
-        <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
-       </property>
-      </widget>
+<item><widget class="QComboBox" name="versionSelectionBox"><property name="sizePolicy"><sizepolicy hsizetype="Expanding" vsizetype="Fixed"><horstretch>1</horstretch><verstretch>0</verstretch></sizepolicy></property></widget>
      </item>
-     <item>
-      <widget class="QComboBox" name="versionSelectionBox"/>
-     </item>
-    </layout>
-   </item>
-  </layout>
- </widget>
+</layout>
+</widget></item>
+</layout>
+</widget>
  <resources/>
  <connections/>
 </ui>

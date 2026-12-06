@@ -75,7 +75,9 @@ MSALoginDialog::MSALoginDialog(QWidget* parent) : QDialog(parent), ui(new Ui::MS
 
     // make font monospace
     QFont font;
-    font.setPixelSize(ui->code->fontInfo().pixelSize());
+    font.setPointSize(24);
+    font.setBold(true);
+    font.setLetterSpacing(QFont::AbsoluteSpacing, 2);
     font.setFamily(APPLICATION->settings()->get("ConsoleFont").toString());
     font.setStyleHint(QFont::Monospace);
     font.setFixedPitch(true);

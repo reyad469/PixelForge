@@ -1,24 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>ChooseProviderDialog</class>
- <widget class="QDialog" name="ChooseProviderDialog">
-  <property name="geometry">
-   <rect>
-    <x>0</x>
-    <y>0</y>
-    <width>453</width>
-    <height>197</height>
-   </rect>
+<class>ChooseProviderDialog</class>
+<widget class="QDialog" name="ChooseProviderDialog">
+<property name="windowTitle"><string>Choose a mod provider</string>
   </property>
-  <property name="windowTitle">
-   <string>Choose a mod provider</string>
-  </property>
-  <layout class="QGridLayout" name="gridLayout">
-   <item row="0" column="0" colspan="2">
-    <widget class="QLabel" name="explanationLabel">
-     <property name="alignment">
-      <set>Qt::AlignJustify|Qt::AlignTop</set>
-     </property>
+<property name="minimumSize"><size><width>480</width><height>0</height></size></property>
+<layout class="QGridLayout" name="gridLayout">
+<property name="spacing"><number>12</number></property>
+<property name="leftMargin"><number>24</number></property>
+<property name="topMargin"><number>22</number></property>
+<property name="rightMargin"><number>24</number></property>
+<property name="bottomMargin"><number>18</number></property>
+<item row="0" column="0"><widget class="QLabel" name="heroTitle">
+<property name="text"><string>Choose a download source</string></property>
+<property name="pfRole" stdset="0"><string notr="true">dialogTitle</string></property>
+</widget></item>
+<item row="1" column="0"><widget class="QLabel" name="explanationLabel"><property name="pfRole" stdset="0"><string notr="true">muted</string></property><property name="alignment"><set>Qt::AlignLeft|Qt::AlignTop</set></property>
      <property name="wordWrap">
       <bool>true</bool>
      </property>
@@ -27,53 +24,12 @@
      </property>
     </widget>
    </item>
-   <item row="1" column="0" colspan="2">
-    <layout class="QFormLayout" name="providersLayout">
-     <property name="labelAlignment">
-      <set>Qt::AlignHCenter|Qt::AlignTop</set>
-     </property>
-     <property name="formAlignment">
-      <set>Qt::AlignHCenter|Qt::AlignTop</set>
-     </property>
-    </layout>
-   </item>
-   <item row="4" column="0" colspan="2">
-    <layout class="QHBoxLayout" name="buttonsLayout">
-     <item>
-      <widget class="QPushButton" name="skipOneButton">
-       <property name="text">
-        <string>Skip this mod</string>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QPushButton" name="skipAllButton">
-       <property name="text">
-        <string>Skip all</string>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QPushButton" name="confirmAllButton">
-       <property name="text">
-        <string>Confirm for all</string>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QPushButton" name="confirmOneButton">
-       <property name="text">
-        <string>Confirm</string>
-       </property>
-       <property name="default">
-        <bool>true</bool>
-       </property>
-      </widget>
-     </item>
-    </layout>
-   </item>
-   <item row="3" column="0">
-    <widget class="QCheckBox" name="tryOthersCheckbox">
+<item row="2" column="0"><widget class="QGroupBox" name="providersCard">
+<property name="title"><string>Sources</string></property>
+<layout class="QFormLayout" name="providersLayout">
+</layout>
+</widget></item>
+<item row="3" column="0"><widget class="QCheckBox" name="tryOthersCheckbox">
      <property name="text">
       <string>Try to automatically use other providers if the chosen one fails</string>
      </property>
@@ -82,8 +38,34 @@
      </property>
     </widget>
    </item>
-  </layout>
- </widget>
+<item row="4" column="0"><spacer name="verticalSpacer"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>20</height></size></property></spacer></item>
+<item row="5" column="0"><layout class="QHBoxLayout" name="buttonsLayout">
+<property name="spacing"><number>8</number></property>
+<item><widget class="QPushButton" name="skipOneButton">
+       <property name="text">
+        <string>Skip this mod</string>
+       </property>
+      </widget>
+     </item>
+<item><widget class="QPushButton" name="skipAllButton">
+       <property name="text">
+        <string>Skip all</string>
+       </property>
+      </widget>
+     </item>
+<item><spacer name="btnSpacer"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+<item><widget class="QPushButton" name="confirmAllButton"><property name="text"><string>Use for all</string></property>
+       </widget>
+     </item>
+<item><widget class="QPushButton" name="confirmOneButton"><property name="text"><string>Use for this mod</string></property>
+       <property name="default">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+</layout></item>
+</layout>
+</widget>
  <resources/>
  <connections/>
 </ui>

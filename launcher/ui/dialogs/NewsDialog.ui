@@ -1,28 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>NewsDialog</class>
- <widget class="QDialog" name="NewsDialog">
-  <property name="geometry">
-   <rect>
-    <x>0</x>
-    <y>0</y>
-    <width>800</width>
-    <height>500</height>
-   </rect>
+<class>NewsDialog</class>
+<widget class="QDialog" name="NewsDialog">
+<property name="windowTitle"><string>News</string>
   </property>
-  <property name="windowTitle">
-   <string>News</string>
-  </property>
-  <property name="sizeGripEnabled">
-   <bool>true</bool>
-  </property>
-  <layout class="QVBoxLayout" name="verticalLayout">
-   <item>
-    <layout class="QHBoxLayout" name="horizontalLayout">
-     <item>
-      <layout class="QVBoxLayout" name="leftVerticalLayout">
-       <item>
-        <widget class="QListWidget" name="articleListWidget">
+<property name="minimumSize"><size><width>820</width><height>560</height></size></property>
+<layout class="QVBoxLayout" name="verticalLayout">
+<property name="spacing"><number>0</number></property>
+<property name="leftMargin"><number>0</number></property>
+<property name="topMargin"><number>0</number></property>
+<property name="rightMargin"><number>0</number></property>
+<property name="bottomMargin"><number>0</number></property>
+<item><layout class="QHBoxLayout" name="horizontalLayout" stretch="0,1">
+<property name="spacing"><number>0</number></property>
+<item><widget class="QFrame" name="pfPreviewPanel">
+<property name="minimumSize"><size><width>240</width><height>0</height></size></property>
+<property name="maximumSize"><size><width>300</width><height>16777215</height></size></property>
+<layout class="QVBoxLayout" name="leftVerticalLayout">
+<property name="spacing"><number>8</number></property>
+<property name="leftMargin"><number>14</number></property>
+<property name="topMargin"><number>18</number></property>
+<property name="rightMargin"><number>14</number></property>
+<property name="bottomMargin"><number>14</number></property>
+<item><widget class="QLabel" name="newsHeading">
+<property name="text"><string>NEWS</string></property>
+<property name="pfRole" stdset="0"><string notr="true">section</string></property>
+</widget></item>
+<item><widget class="QListWidget" name="articleListWidget"><property name="frameShape"><enum>QFrame::NoFrame</enum></property>
          <property name="sizePolicy">
           <sizepolicy hsizetype="Minimum" vsizetype="Expanding">
            <horstretch>0</horstretch>
@@ -31,25 +35,24 @@
          </property>
         </widget>
        </item>
-      </layout>
-     </item>
-     <item>
-      <layout class="QVBoxLayout" name="rightVerticalLayout">
-       <item>
-        <widget class="QLabel" name="articleTitleLabel">
+</layout>
+</widget></item>
+<item><layout class="QVBoxLayout" name="rightVerticalLayout">
+<property name="spacing"><number>12</number></property>
+<property name="leftMargin"><number>24</number></property>
+<property name="topMargin"><number>22</number></property>
+<property name="rightMargin"><number>24</number></property>
+<property name="bottomMargin"><number>0</number></property>
+<item><widget class="QLabel" name="articleTitleLabel"><property name="alignment"><set>Qt::AlignLeft|Qt::AlignVCenter</set></property><property name="pfRole" stdset="0"><string notr="true">dialogTitle</string></property><property name="wordWrap"><bool>true</bool></property>
          <property name="text">
           <string notr="true">Placeholder</string>
-         </property>
-         <property name="alignment">
-          <set>Qt::AlignCenter</set>
          </property>
          <property name="openExternalLinks">
           <bool>true</bool>
          </property>
         </widget>
        </item>
-       <item>
-        <widget class="ProjectDescriptionPage" name="currentArticleContentBrowser">
+<item><widget class="ProjectDescriptionPage" name="currentArticleContentBrowser">
          <property name="textInteractionFlags">
           <set>Qt::LinksAccessibleByKeyboard|Qt::LinksAccessibleByMouse|Qt::TextBrowserInteraction|Qt::TextSelectableByKeyboard|Qt::TextSelectableByMouse</set>
          </property>
@@ -61,14 +64,22 @@
          </property>
         </widget>
        </item>
-      </layout>
+</layout></item>
+</layout></item>
+<item><layout class="QHBoxLayout" name="gridLayout">
+<property name="spacing"><number>8</number></property>
+<property name="leftMargin"><number>24</number></property>
+<property name="topMargin"><number>12</number></property>
+<property name="rightMargin"><number>24</number></property>
+<property name="bottomMargin"><number>18</number></property>
+<item><widget class="QPushButton" name="toggleListButton">
+       <property name="text">
+        <string>Hide article list</string>
+       </property>
+      </widget>
      </item>
-    </layout>
-   </item>
-   <item>
-    <layout class="QGridLayout" name="gridLayout">
-     <item row="0" column="1">
-      <widget class="QPushButton" name="closeButton">
+<item><spacer name="newsSpacer"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+<item><widget class="QPushButton" name="closeButton"><property name="default"><bool>true</bool></property>
        <property name="sizePolicy">
         <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
          <horstretch>10</horstretch>
@@ -80,17 +91,9 @@
        </property>
       </widget>
      </item>
-     <item row="0" column="0">
-      <widget class="QPushButton" name="toggleListButton">
-       <property name="text">
-        <string>Hide article list</string>
-       </property>
-      </widget>
-     </item>
-    </layout>
-   </item>
-  </layout>
- </widget>
+</layout></item>
+</layout>
+</widget>
  <customwidgets>
   <customwidget>
    <class>ProjectDescriptionPage</class>

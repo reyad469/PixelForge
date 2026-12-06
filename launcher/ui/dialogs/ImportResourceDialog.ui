@@ -1,38 +1,48 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>ImportResourceDialog</class>
- <widget class="QDialog" name="ImportResourceDialog">
-  <property name="geometry">
-   <rect>
-    <x>0</x>
-    <y>0</y>
-    <width>676</width>
-    <height>555</height>
-   </rect>
+<class>ImportResourceDialog</class>
+<widget class="QDialog" name="ImportResourceDialog">
+<property name="windowTitle"><string>Choose instance to import to</string>
   </property>
-  <property name="windowTitle">
-   <string>Choose instance to import to</string>
-  </property>
-  <layout class="QVBoxLayout" name="verticalLayout">
-   <item>
-    <widget class="QLabel" name="label">
+<property name="minimumSize"><size><width>520</width><height>460</height></size></property>
+<layout class="QVBoxLayout" name="verticalLayout">
+<property name="spacing"><number>14</number></property>
+<property name="leftMargin"><number>24</number></property>
+<property name="topMargin"><number>22</number></property>
+<property name="rightMargin"><number>24</number></property>
+<property name="bottomMargin"><number>18</number></property>
+<item><widget class="QLabel" name="heroTitle">
+<property name="text"><string>Import into an instance</string></property>
+<property name="pfRole" stdset="0"><string notr="true">dialogTitle</string></property>
+</widget></item>
+<item><widget class="QLabel" name="label"><property name="pfRole" stdset="0"><string notr="true">muted</string></property><property name="wordWrap"><bool>true</bool></property>
      <property name="text">
       <string>Choose the instance you would like to import this resource pack to.</string>
      </property>
     </widget>
    </item>
-   <item>
-    <widget class="QLabel" name="label_file_path">
+<item><widget class="QFrame" name="pfImportCard">
+<layout class="QHBoxLayout" name="fileRow" stretch="0,1">
+<property name="spacing"><number>10</number></property>
+<property name="leftMargin"><number>12</number></property>
+<property name="topMargin"><number>10</number></property>
+<property name="rightMargin"><number>12</number></property>
+<property name="bottomMargin"><number>10</number></property>
+<item><widget class="QLabel" name="fileHeading">
+<property name="text"><string>FILE</string></property>
+<property name="pfRole" stdset="0"><string notr="true">section</string></property>
+</widget></item>
+<item><widget class="QLabel" name="label_file_path"><property name="wordWrap"><bool>true</bool></property><property name="textInteractionFlags"><set>Qt::TextSelectableByMouse</set></property>
      <property name="text">
-      <string/>
+      <string />
      </property>
     </widget>
    </item>
-   <item>
-    <widget class="QListView" name="instanceView"/>
+</layout>
+</widget></item>
+<item><widget class="QListView" name="instanceView" />
    </item>
-   <item>
-    <widget class="QDialogButtonBox" name="buttonBox">
+<item><widget class="QDialogButtonBox" name="buttonBox">
      <property name="orientation">
       <enum>Qt::Horizontal</enum>
      </property>
@@ -41,8 +51,8 @@
      </property>
     </widget>
    </item>
-  </layout>
- </widget>
+</layout>
+</widget>
  <resources/>
  <connections>
   <connection>
