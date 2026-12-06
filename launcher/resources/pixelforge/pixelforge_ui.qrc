@@ -1,0 +1,8 @@
+<!DOCTYPE RCC>
+<RCC version="1.0">
+    <qresource prefix="/pixelforge">
+        <file>chevron-down.svg</file>
+        <file>chevron-up.svg</file>
+        <file>logo.svg</file>
+    </qresource>
+</RCC>

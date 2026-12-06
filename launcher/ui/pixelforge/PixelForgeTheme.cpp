@@ -1,0 +1,471 @@
+// SPDX-License-Identifier: GPL-3.0-only
+/*
+ *  PixelForge - Minecraft Launcher
+ *  Copyright (C) 2026 PixelForge Contributors
+ *
+ *  This program is free software: you can redistribute it and/or modify
+ *  it under the terms of the GNU General Public License as published by
+ *  the Free Software Foundation, version 3.
+ *
+ *  This program is distributed in the hope that it will be useful,
+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *  GNU General Public License for more details.
+ *
+ *  You should have received a copy of the GNU General Public License
+ *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+#include "PixelForgeTheme.h"
+
+#include <QObject>
+
+#include <utility>
+
+#include "Tokens.h"
+
+namespace {
+
+// Stylesheet template. @name@ placeholders are replaced with values from Tokens.h.
+// Custom-painted PixelForge widgets (sidebar, nav buttons) are not styled here.
+constexpr auto s_styleSheet = R"QSS(
+QMainWindow, QDialog, QWizard {
+    background: @bg@;
+}
+
+QToolTip {
+    background: @elevated@;
+    color: @text@;
+    border: 1px solid @borderStrong@;
+    border-radius: 6px;
+    padding: 6px 8px;
+}
+
+/* ---------- Menus ---------- */
+QMenuBar {
+    background: @sidebar@;
+    border-bottom: 1px solid @border@;
+}
+QMenuBar::item {
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: transparent;
+}
+QMenuBar::item:selected {
+    background: @hoverWash@;
+}
+QMenu {
+    background: @elevated@;
+    border: 1px solid @border@;
+    border-radius: 8px;
+    padding: 6px;
+}
+QMenu::item {
+    padding: 6px 24px 6px 30px;
+    border-radius: 6px;
+    color: @text@;
+}
+QMenu::item:selected {
+    background: @primarySoft@;
+}
+QMenu::item:disabled {
+    color: @textFaint@;
+}
+QMenu::icon {
+    padding-left: 8px;
+}
+QMenu::separator {
+    height: 1px;
+    background: @border@;
+    margin: 6px 4px;
+}
+
+/* ---------- Buttons ---------- */
+QPushButton {
+    background: @elevated@;
+    color: @text@;
+    border: 1px solid @border@;
+    border-radius: 6px;
+    padding: 6px 14px;
+    min-height: 18px;
+}
+QPushButton:hover {
+    background: @surfaceHover@;
+    border-color: @borderStrong@;
+}
+QPushButton:pressed {
+    background: @surface@;
+}
+QPushButton:checked {
+    background: @primarySoft@;
+    border-color: @primary@;
+}
+QPushButton:disabled {
+    background: @surface@;
+    color: @textFaint@;
+    border-color: @border@;
+}
+QPushButton:default, QPushButton[pfRole="primary"] {
+    background: @primary@;
+    border-color: @primary@;
+    color: #FFFFFF;
+}
+QPushButton:default:hover, QPushButton[pfRole="primary"]:hover {
+    background: @primaryHover@;
+    border-color: @primaryHover@;
+}
+QPushButton:default:pressed, QPushButton[pfRole="primary"]:pressed {
+    background: @primaryPressed@;
+}
+QPushButton:default:disabled, QPushButton[pfRole="primary"]:disabled {
+    background: @surface@;
+    border-color: @border@;
+    color: @textFaint@;
+}
+
+QToolButton {
+    background: transparent;
+    color: @text@;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 4px 6px;
+}
+QToolButton:hover {
+    background: @hoverWash@;
+}
+QToolButton:pressed, QToolButton:checked {
+    background: @primarySoft@;
+}
+QToolButton:disabled {
+    color: @textFaint@;
+}
+
+/* ---------- Inputs ---------- */
+QLineEdit, QPlainTextEdit, QTextEdit, QSpinBox, QDoubleSpinBox, QComboBox, QKeySequenceEdit {
+    background: @input@;
+    color: @text@;
+    border: 1px solid @border@;
+    border-radius: 6px;
+    padding: 5px 8px;
+    selection-background-color: @primary@;
+    selection-color: #FFFFFF;
+}
+QLineEdit:hover, QPlainTextEdit:hover, QTextEdit:hover, QSpinBox:hover, QDoubleSpinBox:hover, QComboBox:hover {
+    border-color: @borderStrong@;
+}
+QLineEdit:focus, QPlainTextEdit:focus, QTextEdit:focus, QSpinBox:focus, QDoubleSpinBox:focus, QComboBox:focus {
+    border-color: @primary@;
+}
+QLineEdit:disabled, QSpinBox:disabled, QDoubleSpinBox:disabled, QComboBox:disabled {
+    color: @textFaint@;
+    background: @surface@;
+}
+QTextBrowser {
+    background: @surface@;
+}
+QComboBox {
+    padding-right: 26px;
+}
+QComboBox::drop-down {
+    border: none;
+    width: 24px;
+}
+QComboBox::down-arrow {
+    image: url(theme:chevron-down.svg);
+    width: 12px;
+    height: 12px;
+}
+QComboBox QAbstractItemView {
+    background: @elevated@;
+    border: 1px solid @border@;
+    border-radius: 6px;
+    padding: 4px;
+    outline: 0;
+    selection-background-color: @primarySoft@;
+}
+QSpinBox, QDoubleSpinBox {
+    padding-right: 22px;
+}
+QSpinBox::up-button, QDoubleSpinBox::up-button, QSpinBox::down-button, QDoubleSpinBox::down-button {
+    border: none;
+    width: 20px;
+    background: transparent;
+}
+QSpinBox::up-arrow, QDoubleSpinBox::up-arrow {
+    image: url(theme:chevron-up.svg);
+    width: 10px;
+    height: 10px;
+}
+QSpinBox::down-arrow, QDoubleSpinBox::down-arrow {
+    image: url(theme:chevron-down.svg);
+    width: 10px;
+    height: 10px;
+}
+QCheckBox, QRadioButton {
+    spacing: 8px;
+}
+
+/* ---------- Item views ---------- */
+QListView, QTreeView, QTableView, QListWidget, QTreeWidget, QTableWidget, QColumnView {
+    background: @surface@;
+    alternate-background-color: #1C1A29;
+    border: 1px solid @border@;
+    border-radius: 8px;
+    outline: 0;
+}
+QListView::item, QTreeView::item, QTableView::item {
+    padding: 4px;
+}
+QListView::item:hover, QTreeView::item:hover, QTableView::item:hover {
+    background: @hoverWash@;
+}
+QListView::item:selected, QTreeView::item:selected, QTableView::item:selected {
+    background: @primarySoft@;
+    color: @text@;
+}
+QHeaderView {
+    background: transparent;
+}
+QHeaderView::section {
+    background: @surface@;
+    color: @textMuted@;
+    border: none;
+    border-bottom: 1px solid @border@;
+    padding: 6px 8px;
+}
+QTableCornerButton::section {
+    background: @surface@;
+    border: none;
+}
+
+/* The instance grid sits directly on the window background */
+InstanceView {
+    background: @bg@;
+    border: none;
+}
+
+/* ---------- Tabs ---------- */
+QTabWidget::pane {
+    border: 1px solid @border@;
+    border-radius: 8px;
+    top: -1px;
+    background: @surface@;
+}
+QTabBar::tab {
+    background: transparent;
+    color: @textMuted@;
+    padding: 8px 14px;
+    border: none;
+    border-bottom: 2px solid transparent;
+}
+QTabBar::tab:hover {
+    color: @text@;
+}
+QTabBar::tab:selected {
+    color: @text@;
+    border-bottom: 2px solid @primary@;
+}
+
+/* ---------- Containers ---------- */
+QGroupBox {
+    border: 1px solid @border@;
+    border-radius: 8px;
+    margin-top: 14px;
+    padding: 12px 8px 8px 8px;
+}
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 10px;
+    padding: 0 4px;
+    color: @secondary@;
+}
+QToolBar {
+    background: @sidebar@;
+    border: none;
+    spacing: 4px;
+    padding: 6px;
+}
+QToolBar::separator {
+    background: @border@;
+    width: 1px;
+    height: 1px;
+    margin: 4px;
+}
+QStatusBar {
+    background: @sidebar@;
+    color: @textMuted@;
+    border-top: 1px solid @border@;
+}
+QStatusBar::item {
+    border: none;
+}
+QSplitter::handle {
+    background: @border@;
+}
+
+/* ---------- Scroll bars ---------- */
+QScrollBar:vertical {
+    background: transparent;
+    width: 10px;
+    margin: 2px;
+}
+QScrollBar:horizontal {
+    background: transparent;
+    height: 10px;
+    margin: 2px;
+}
+QScrollBar::handle:vertical, QScrollBar::handle:horizontal {
+    background: @borderStrong@;
+    border-radius: 3px;
+}
+QScrollBar::handle:vertical {
+    min-height: 28px;
+}
+QScrollBar::handle:horizontal {
+    min-width: 28px;
+}
+QScrollBar::handle:vertical:hover, QScrollBar::handle:horizontal:hover {
+    background: #5A4F78;
+}
+QScrollBar::add-line, QScrollBar::sub-line {
+    width: 0px;
+    height: 0px;
+}
+QScrollBar::add-page, QScrollBar::sub-page {
+    background: none;
+}
+
+/* ---------- Progress and sliders ---------- */
+QProgressBar {
+    background: @input@;
+    border: 1px solid @border@;
+    border-radius: 6px;
+    text-align: center;
+    color: @text@;
+    min-height: 14px;
+}
+QProgressBar::chunk {
+    background: @primary@;
+    border-radius: 5px;
+}
+QSlider::groove:horizontal {
+    height: 4px;
+    background: @border@;
+    border-radius: 2px;
+}
+QSlider::sub-page:horizontal {
+    background: @primary@;
+    border-radius: 2px;
+}
+QSlider::handle:horizontal {
+    background: @text@;
+    border: 3px solid @primary@;
+    width: 10px;
+    height: 10px;
+    margin: -6px 0;
+    border-radius: 8px;
+}
+
+/* ---------- Text roles ---------- */
+QLabel[pfRole="muted"] {
+    color: @textMuted@;
+}
+QLabel[pfRole="title"] {
+    font-size: 15pt;
+    font-weight: 600;
+}
+)QSS";
+
+}  // namespace
+
+QString PixelForgeTheme::id()
+{
+    return QString::fromLatin1(ThemeId);
+}
+
+QString PixelForgeTheme::name()
+{
+    return QObject::tr("PixelForge");
+}
+
+QString PixelForgeTheme::tooltip()
+{
+    return QObject::tr("The PixelForge dark theme");
+}
+
+bool PixelForgeTheme::hasStyleSheet()
+{
+    return true;
+}
+
+QString PixelForgeTheme::appStyleSheet()
+{
+    using namespace PixelForge::Tokens;
+    QString qss = QString::fromUtf8(s_styleSheet);
+    const std::pair<const char*, QLatin1StringView> values[] = {
+        { "@bg@", Background },
+        { "@sidebar@", SidebarBackground },
+        { "@surface@", Surface },
+        { "@elevated@", SurfaceElevated },
+        { "@surfaceHover@", SurfaceHover },
+        { "@input@", Input },
+        { "@primary@", Primary },
+        { "@primaryHover@", PrimaryHover },
+        { "@primaryPressed@", PrimaryPressed },
+        { "@primarySoft@", PrimarySoft },
+        { "@secondary@", Secondary },
+        { "@text@", Text },
+        { "@textMuted@", TextMuted },
+        { "@textFaint@", TextFaint },
+        { "@border@", Border },
+        { "@borderStrong@", BorderStrong },
+        { "@hoverWash@", HoverWash },
+    };
+    for (const auto& [key, value] : values) {
+        qss.replace(QLatin1StringView(key), value);
+    }
+    return qss;
+}
+
+QPalette PixelForgeTheme::colorScheme()
+{
+    using namespace PixelForge::Tokens;
+    QPalette palette;
+    palette.setColor(QPalette::Window, color(Background));
+    palette.setColor(QPalette::WindowText, color(Text));
+    palette.setColor(QPalette::Base, color(Surface));
+    palette.setColor(QPalette::AlternateBase, QColor(0x1C, 0x1A, 0x29));
+    palette.setColor(QPalette::ToolTipBase, color(SurfaceElevated));
+    palette.setColor(QPalette::ToolTipText, color(Text));
+    palette.setColor(QPalette::PlaceholderText, color(TextFaint));
+    palette.setColor(QPalette::Text, color(Text));
+    palette.setColor(QPalette::Button, color(SurfaceElevated));
+    palette.setColor(QPalette::ButtonText, color(Text));
+    palette.setColor(QPalette::BrightText, color(Danger));
+    palette.setColor(QPalette::Light, color(BorderStrong));
+    palette.setColor(QPalette::Midlight, color(Border));
+    palette.setColor(QPalette::Mid, color(Border));
+    palette.setColor(QPalette::Dark, color(Sidebar));
+    palette.setColor(QPalette::Shadow, Qt::black);
+    palette.setColor(QPalette::Link, color(Secondary));
+    palette.setColor(QPalette::LinkVisited, color(Secondary));
+    palette.setColor(QPalette::Highlight, color(Primary));
+    palette.setColor(QPalette::HighlightedText, Qt::white);
+    palette.setColor(QPalette::Accent, color(Primary));
+    return fadeInactive(palette, fadeAmount(), fadeColor());
+}
+
+double PixelForgeTheme::fadeAmount()
+{
+    return 0.55;
+}
+
+QColor PixelForgeTheme::fadeColor()
+{
+    return PixelForge::Tokens::color(PixelForge::Tokens::Background);
+}
+
+QStringList PixelForgeTheme::searchPaths()
+{
+    return { QStringLiteral(":/pixelforge") };
+}

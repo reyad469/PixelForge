@@ -30,6 +30,7 @@
 #include "ui/themes/CatPack.h"
 #include "ui/themes/CustomTheme.h"
 #include "ui/themes/DarkTheme.h"
+#include "ui/pixelforge/PixelForgeTheme.h"
 #include "ui/themes/SystemTheme.h"
 
 #include "Application.h"
@@ -143,6 +144,8 @@ void ThemeManager::initializeWidgets()
 {
     themeDebugLog() << "<> Initializing Widget Themes";
     themeDebugLog() << "Loading Built-in Theme:" << addTheme(std::make_unique<SystemTheme>(m_defaultStyle, m_defaultPalette, true));
+    // PixelForge: the PixelForge theme is listed first and is the default for new installations
+    themeDebugLog() << "Loading Built-in Theme:" << addTheme(std::make_unique<PixelForgeTheme>());
     auto darkThemeId = addTheme(std::make_unique<DarkTheme>());
     themeDebugLog() << "Loading Built-in Theme:" << darkThemeId;
     themeDebugLog() << "Loading Built-in Theme:" << addTheme(std::make_unique<BrightTheme>());

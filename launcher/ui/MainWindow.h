@@ -59,6 +59,11 @@ class BaseProfilerFactory;
 class InstanceView;
 class KonamiCode;
 class InstanceTask;
+class QStackedWidget;
+
+namespace PixelForge {
+class Sidebar;
+}
 
 namespace Ui {
 class MainWindow;
@@ -247,6 +252,10 @@ class MainWindow : public QMainWindow {
     Ui::MainWindow* ui;
     // these are managed by Qt's memory management model!
     InstanceView* view = nullptr;
+    // PixelForge application shell (sidebar + page stack around the original central widget)
+    PixelForge::Sidebar* m_sidebar = nullptr;
+    QStackedWidget* m_pages = nullptr;
+    QAction* m_instancesPageAction = nullptr;
     InstanceProxyModel* proxymodel = nullptr;
     QToolButton* newsLabel = nullptr;
     QLabel* m_statusLeft = nullptr;

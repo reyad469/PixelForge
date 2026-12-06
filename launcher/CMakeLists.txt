@@ -867,6 +867,15 @@ SET(LAUNCHER_SOURCES
     ui/themes/CatPainter.cpp
     ui/themes/CatPainter.h
 
+    # GUI - PixelForge design system and shell
+    ui/pixelforge/Tokens.h
+    ui/pixelforge/PixelForgeTheme.cpp
+    ui/pixelforge/PixelForgeTheme.h
+    ui/pixelforge/NavButton.cpp
+    ui/pixelforge/NavButton.h
+    ui/pixelforge/Sidebar.cpp
+    ui/pixelforge/Sidebar.h
+
     # Processes
     LaunchMode.h
     LaunchController.h
@@ -1203,6 +1212,7 @@ qt_add_resources(LAUNCHER_RESOURCES
     resources/flat_white/flat_white.qrc
     resources/documents/documents.qrc
     resources/shaders/shaders.qrc
+    resources/pixelforge/pixelforge_ui.qrc
     "${CMAKE_CURRENT_BINARY_DIR}/../${Launcher_Branding_LogoQRC}"
 )
 

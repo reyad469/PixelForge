@@ -44,6 +44,7 @@
 
 #include "MainWindow.h"
 #include "ui/GuiUtil.h"
+#include "ui/pixelforge/Sidebar.h"
 #include "ui_MainWindow.h"
 
 #include <QDir>
@@ -68,6 +69,7 @@
 #include <QMessageBox>
 #include <QProgressDialog>
 #include <QShortcut>
+#include <QStackedWidget>
 #include <QStatusBar>
 #include <QTextEdit>
 #include <QToolBar>
@@ -424,9 +426,14 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), ui(new Ui::MainWi
     // auto accounts = APPLICATION->accounts();
 
     // load the news
-    {
+    if (!BuildConfig.NEWS_RSS_URL.isEmpty()) {
         m_newsChecker->reloadNews();
         updateNewsLabel();
+    } else {
+        // PixelForge has no news feed yet: hide the news bar instead of showing a permanent error
+        removeToolBar(ui->newsToolBar);
+        ui->newsToolBar->toggleViewAction()->setVisible(false);
+        ui->actionMoreNews->setVisible(false);
     }
 
     if (APPLICATION->updaterEnabled()) {
@@ -444,6 +451,53 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), ui(new Ui::MainWi
     }
 
     connect(ui->actionUndoTrashInstance, &QAction::triggered, this, &MainWindow::undoTrashInstance);
+
+    // PixelForge: application shell. The original central widget (instance view + instance toolbar area)
+    // becomes the first page of a stack, and the main toolbar's actions move into the navigation sidebar.
+    // The QActions themselves are unchanged, so menus, shortcuts and enabled states keep working.
+    {
+        auto* shell = new QWidget(this);
+        shell->setObjectName(QStringLiteral("pfShell"));
+        auto* shellLayout = new QHBoxLayout(shell);
+        shellLayout->setContentsMargins(0, 0, 0, 0);
+        shellLayout->setSpacing(0);
+
+        m_sidebar = new PixelForge::Sidebar(shell);
+        m_pages = new QStackedWidget(shell);
+        m_pages->setObjectName(QStringLiteral("pfPages"));
+        m_pages->addWidget(takeCentralWidget());
+        shellLayout->addWidget(m_sidebar);
+        shellLayout->addWidget(m_pages, 1);
+        setCentralWidget(shell);
+
+        m_instancesPageAction = new QAction(QIcon::fromTheme("minecraft"), tr("Instances"), this);
+        m_instancesPageAction->setCheckable(true);
+        m_instancesPageAction->setChecked(true);
+        connect(m_instancesPageAction, &QAction::triggered, this, [this] {
+            m_instancesPageAction->setChecked(true);
+            m_pages->setCurrentIndex(0);
+            view->setFocus();
+        });
+
+        auto* accountsAction = new QAction(QIcon::fromTheme("accounts"), tr("Accounts"), this);
+        accountsAction->setToolTip(tr("Manage your Minecraft accounts"));
+        connect(accountsAction, &QAction::triggered, this, &MainWindow::on_actionManageAccounts_triggered);
+
+        m_sidebar->addPrimary(ui->actionAddInstance);
+        m_sidebar->addSection(tr("LIBRARY"));
+        m_sidebar->addItem(m_instancesPageAction);
+        m_sidebar->addSection(tr("LAUNCHER"));
+        m_sidebar->addItem(accountsAction);
+        m_sidebar->addItem(ui->actionSettings);
+        m_sidebar->addItem(ui->actionFoldersButton);
+        m_sidebar->addItem(ui->actionHelpButton);
+        m_sidebar->addItem(ui->actionCheckUpdate);
+        m_sidebar->addStretch();
+        m_sidebar->addAccount(ui->actionAccountsButton);
+
+        // The sidebar replaces the main toolbar; take it out of the dock layout so restoreState() cannot show it again
+        removeToolBar(ui->mainToolBar);
+    }
 
     setSelectedInstanceById(APPLICATION->settings()->get("SelectedInstance").toString());
 
@@ -617,7 +671,8 @@ void MainWindow::showInstanceContextMenu(const QPoint& pos)
 void MainWindow::updateMainToolBar()
 {
     ui->menuBar->setVisible(APPLICATION->settings()->get("MenuBarInsteadOfToolBar").toBool());
-    ui->mainToolBar->setVisible(ui->menuBar->isNativeMenuBar() || !APPLICATION->settings()->get("MenuBarInsteadOfToolBar").toBool());
+    // PixelForge: the navigation sidebar replaces the main toolbar, so it stays hidden
+    ui->mainToolBar->setVisible(false);
 }
 
 void MainWindow::updateLaunchButton()
