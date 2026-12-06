@@ -18,9 +18,12 @@
 
 #pragma once
 
+#include <QList>
+#include <QPair>
 #include <QWidget>
 
 class QAction;
+class QGridLayout;
 class QLabel;
 class QStackedLayout;
 class QVBoxLayout;
@@ -47,11 +50,14 @@ class InstancePanel : public QWidget {
     void addDangerAction(QAction* action);
 
     void setDescription(const QString& text);
+    //! Label/value tiles under the hero card (version, loader, last played, play time)
+    void setStats(const QList<QPair<QString, QString>>& stats);
     //! Show the "nothing selected" state instead of the details
     void setHasInstance(bool hasInstance);
 
    protected:
     void paintEvent(QPaintEvent* event) override;
+    bool eventFilter(QObject* watched, QEvent* event) override;
 
    private:
     QStackedLayout* m_stack = nullptr;
@@ -59,6 +65,8 @@ class InstancePanel : public QWidget {
     QVBoxLayout* m_heroLayout = nullptr;
     QVBoxLayout* m_actions = nullptr;
     QLabel* m_description = nullptr;
+    QWidget* m_statsCard = nullptr;
+    QGridLayout* m_statsGrid = nullptr;
     QAction* m_launchAction = nullptr;
     bool m_dangerAdded = false;
 };

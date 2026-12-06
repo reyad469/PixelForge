@@ -8,6 +8,7 @@
 LoginWizardPage::LoginWizardPage(QWidget* parent) : BaseWizardPage(parent), ui(new Ui::LoginWizardPage)
 {
     ui->setupUi(this);
+    retranslate();
 }
 
 LoginWizardPage::~LoginWizardPage()
@@ -25,6 +26,8 @@ bool LoginWizardPage::validatePage()
 void LoginWizardPage::retranslate()
 {
     ui->retranslateUi(this);
+    setTitle(tr("Account"));
+    setSubTitle(tr("Sign in to play Minecraft"));
 }
 
 void LoginWizardPage::on_pushButton_clicked()

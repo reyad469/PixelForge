@@ -48,6 +48,9 @@
 #include <QSortFilterProxyModel>
 #include <QStackedLayout>
 #include <QStyledItemDelegate>
+#include <QCoreApplication>
+#include <QHash>
+#include <QSet>
 #include <QUrl>
 #include <QVBoxLayout>
 #include <utility>
@@ -78,6 +81,59 @@ class PageEntryFilterModel : public QSortFilterProxyModel {
     }
 };
 
+namespace {
+// PixelForge navigation: which category each page belongs to, and a one-line description shown under the page title.
+// Pages that are not listed simply have no category heading or description.
+struct PageInfo {
+    const char* category;
+    const char* description;
+};
+
+PageInfo pageInfo(const QString& id, bool newInstanceDialog)
+{
+    static const QHash<QString, PageInfo> pages = {
+        { "launcher-settings", { QT_TRANSLATE_NOOP("PageContainer", "General"), QT_TRANSLATE_NOOP("PageContainer", "Updates, folders, user interface and behaviour") } },
+        { "appearance-settings", { QT_TRANSLATE_NOOP("PageContainer", "General"), QT_TRANSLATE_NOOP("PageContainer", "Theme, icons and background art") } },
+        { "language-settings", { QT_TRANSLATE_NOOP("PageContainer", "General"), QT_TRANSLATE_NOOP("PageContainer", "Display language and translations") } },
+        { "minecraft-settings", { QT_TRANSLATE_NOOP("PageContainer", "Game"), QT_TRANSLATE_NOOP("PageContainer", "Game window, launch behaviour and game options") } },
+        { "java-settings", { QT_TRANSLATE_NOOP("PageContainer", "Game"), QT_TRANSLATE_NOOP("PageContainer", "Java installations, memory and JVM arguments") } },
+        { "accounts", { QT_TRANSLATE_NOOP("PageContainer", "Accounts"), QT_TRANSLATE_NOOP("PageContainer", "Microsoft accounts and offline profiles") } },
+        { "apis", { QT_TRANSLATE_NOOP("PageContainer", "Services"), QT_TRANSLATE_NOOP("PageContainer", "Download services, metadata and API keys") } },
+        { "proxy-settings", { QT_TRANSLATE_NOOP("PageContainer", "Services"), QT_TRANSLATE_NOOP("PageContainer", "Route launcher traffic through a proxy") } },
+        { "external-tools", { QT_TRANSLATE_NOOP("PageContainer", "Services"), QT_TRANSLATE_NOOP("PageContainer", "Profilers and external editors") } },
+        { "version", { QT_TRANSLATE_NOOP("PageContainer", "Setup"), QT_TRANSLATE_NOOP("PageContainer", "Minecraft version, mod loader and libraries") } },
+        { "managed_pack", { QT_TRANSLATE_NOOP("PageContainer", "Setup"), QT_TRANSLATE_NOOP("PageContainer", "Modpack details and updates") } },
+        { "settings", { QT_TRANSLATE_NOOP("PageContainer", "Setup"), QT_TRANSLATE_NOOP("PageContainer", "Settings that override the global defaults for this instance") } },
+        { "mods", { QT_TRANSLATE_NOOP("PageContainer", "Content"), QT_TRANSLATE_NOOP("PageContainer", "Mods installed in this instance") } },
+        { "coremods", { QT_TRANSLATE_NOOP("PageContainer", "Content"), QT_TRANSLATE_NOOP("PageContainer", "Core mods installed in this instance") } },
+        { "nilmods", { QT_TRANSLATE_NOOP("PageContainer", "Content"), QT_TRANSLATE_NOOP("PageContainer", "Nilmods installed in this instance") } },
+        { "resourcepacks", { QT_TRANSLATE_NOOP("PageContainer", "Content"), QT_TRANSLATE_NOOP("PageContainer", "Resource packs for this instance") } },
+        { "texturepacks", { QT_TRANSLATE_NOOP("PageContainer", "Content"), QT_TRANSLATE_NOOP("PageContainer", "Texture packs for this instance") } },
+        { "shaderpacks", { QT_TRANSLATE_NOOP("PageContainer", "Content"), QT_TRANSLATE_NOOP("PageContainer", "Shader packs for this instance") } },
+        { "datapacks", { QT_TRANSLATE_NOOP("PageContainer", "Content"), QT_TRANSLATE_NOOP("PageContainer", "Data packs for this world") } },
+        { "worlds", { QT_TRANSLATE_NOOP("PageContainer", "Worlds & Media"), QT_TRANSLATE_NOOP("PageContainer", "Single-player worlds") } },
+        { "servers", { QT_TRANSLATE_NOOP("PageContainer", "Worlds & Media"), QT_TRANSLATE_NOOP("PageContainer", "Saved multiplayer servers") } },
+        { "screenshots", { QT_TRANSLATE_NOOP("PageContainer", "Worlds & Media"), QT_TRANSLATE_NOOP("PageContainer", "Screenshots taken in this instance") } },
+        { "console", { QT_TRANSLATE_NOOP("PageContainer", "Diagnostics"), QT_TRANSLATE_NOOP("PageContainer", "Live game output") } },
+        { "logs", { QT_TRANSLATE_NOOP("PageContainer", "Diagnostics"), QT_TRANSLATE_NOOP("PageContainer", "Previous game logs and crash reports") } },
+        { "notes", { QT_TRANSLATE_NOOP("PageContainer", "Diagnostics"), QT_TRANSLATE_NOOP("PageContainer", "Your notes for this instance") } },
+        { "vanilla", { QT_TRANSLATE_NOOP("PageContainer", "Create"), QT_TRANSLATE_NOOP("PageContainer", "Choose a Minecraft version and a mod loader") } },
+        { "import", { QT_TRANSLATE_NOOP("PageContainer", "Create"), QT_TRANSLATE_NOOP("PageContainer", "Import an instance or modpack from a file or link") } },
+    };
+    static const QHash<QString, QString> sources = {
+        { "modrinth", "Modrinth" }, { "flame", "CurseForge" }, { "atl", "ATLauncher" }, { "ftb", "FTB" },
+        { "legacy_ftb", "FTB Legacy" }, { "import_ftb", "FTB App" }, { "technic", "Technic" },
+    };
+    if (auto it = pages.constFind(id); it != pages.constEnd()) {
+        return it.value();
+    }
+    if (sources.contains(id)) {
+        return { newInstanceDialog ? QT_TRANSLATE_NOOP("PageContainer", "Modpacks") : QT_TRANSLATE_NOOP("PageContainer", "Sources"), nullptr };
+    }
+    return { nullptr, nullptr };
+}
+}  // namespace
+
 PageContainer::PageContainer(BasePageProvider* pageProvider, QString defaultId, QWidget* parent)
     : QWidget(parent), m_proxyModel(new PageEntryFilterModel(this)), m_model(new PageModel(this))
 {
@@ -96,6 +152,27 @@ PageContainer::PageContainer(BasePageProvider* pageProvider, QString defaultId, 
         counter++;
     }
     m_model->setPages(pages);
+
+    // Navigation categories (only when the dialog has more than one category, otherwise headings are noise)
+    {
+        bool newInstanceDialog = false;
+        for (auto* page : pages) {
+            newInstanceDialog = newInstanceDialog || page->id() == QLatin1String("vanilla");
+        }
+        QHash<QString, QString> categories;
+        QSet<QString> distinct;
+        for (auto* page : pages) {
+            const PageInfo info = pageInfo(page->id(), newInstanceDialog);
+            if (info.category) {
+                const QString category = QCoreApplication::translate("PageContainer", info.category);
+                categories.insert(page->id(), category);
+                distinct.insert(category);
+            }
+        }
+        if (distinct.size() > 1) {
+            m_model->m_categories = categories;
+        }
+    }
 
     m_proxyModel->setSourceModel(m_model);
     m_proxyModel->setFilterCaseSensitivity(Qt::CaseInsensitive);
@@ -164,6 +241,9 @@ void PageContainer::createUI()
     m_pageList = new PageView;
     m_header = new QLabel();
     m_header->setProperty("pfRole", QStringLiteral("pageTitle"));
+    m_subtitle = new QLabel();
+    m_subtitle->setProperty("pfRole", QStringLiteral("muted"));
+    m_subtitle->setWordWrap(true);
 
     auto* nav = new QWidget(this);
     nav->setObjectName(QStringLiteral("pfPageNav"));
@@ -173,9 +253,11 @@ void PageContainer::createUI()
     navLayout->setSpacing(0);
     navLayout->addWidget(m_pageList);
 
-    auto* headerHLayout = new QHBoxLayout;
+    auto* headerHLayout = new QVBoxLayout;
+    headerHLayout->setSpacing(2);
     headerHLayout->addWidget(m_header);
-    headerHLayout->setContentsMargins(24, 18, 24, 10);
+    headerHLayout->addWidget(m_subtitle);
+    headerHLayout->setContentsMargins(24, 20, 24, 14);
 
     m_pageStack->setContentsMargins(24, 4, 24, 12);
     m_pageStack->addWidget(new QWidget(this));
@@ -252,6 +334,11 @@ void PageContainer::showPage(int row)
     if (m_currentPage) {
         m_pageStack->setCurrentIndex(m_currentPage->stackIndex);
         m_header->setText(m_currentPage->displayName());
+        {
+            const PageInfo info = pageInfo(m_currentPage->id(), false);
+            m_subtitle->setText(info.description ? QCoreApplication::translate("PageContainer", info.description) : QString());
+            m_subtitle->setVisible(info.description != nullptr);
+        }
         m_currentPage->opened();
     } else {
         m_pageStack->setCurrentIndex(0);

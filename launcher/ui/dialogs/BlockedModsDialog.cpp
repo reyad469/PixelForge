@@ -152,10 +152,10 @@ void BlockedModsDialog::update()
     for (auto& mod : m_mods) {
         if (mod.matched) {
             // &#x2714; -> html for HEAVY CHECK MARK : ✔
-            span = QString(tr("<span style=\"color:green\"> &#x2714; Found at %1 </span>")).arg(mod.localPath);
+            span = QString(tr("<span style=\"color:#4ADE80\"> &#x2714; Found at %1 </span>")).arg(mod.localPath);
         } else {
             // &#x2718; -> html for HEAVY BALLOT X : ✘
-            span = QString(tr("<span style=\"color:red\"> &#x2718; Not Found </span>"));
+            span = QString(tr("<span style=\"color:#F87171\"> &#x2718; Not Found </span>"));
         }
         text += QString(tr("%1: <a href='%2'>%2</a> <p>Hash: %3 %4</p> <br/>")).arg(mod.name, mod.websiteUrl, mod.hash, span);
     }

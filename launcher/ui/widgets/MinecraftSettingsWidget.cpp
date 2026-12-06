@@ -74,7 +74,7 @@ MinecraftSettingsWidget::MinecraftSettingsWidget(MinecraftInstance* instance, QW
         m_ui->showGameTimeWithoutDays->hide();
 
         m_ui->maximizedWarning->setText(
-            tr("<span style=\" font-weight:600; color:#f5c211;\">Warning</span><span style=\" color:#f5c211;\">: The maximized option is "
+            tr("<span style=\" font-weight:600; color:#FBBF24;\">Warning</span><span style=\" color:#FBBF24;\">: The maximized option is "
                "not fully supported on this Minecraft version.</span>"));
 
         m_ui->consoleSettingsBox->setCheckable(true);

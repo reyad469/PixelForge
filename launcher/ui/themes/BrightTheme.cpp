@@ -43,7 +43,7 @@ QString BrightTheme::id()
 
 QString BrightTheme::name()
 {
-    return QObject::tr("Bright");
+    return QObject::tr("Classic Light");
 }
 
 QPalette BrightTheme::colorScheme()
@@ -59,9 +59,11 @@ QPalette BrightTheme::colorScheme()
     brightPalette.setColor(QPalette::Button, QColor(249, 249, 249));
     brightPalette.setColor(QPalette::ButtonText, Qt::black);
     brightPalette.setColor(QPalette::BrightText, Qt::red);
-    brightPalette.setColor(QPalette::Link, QColor(37, 137, 164));
-    brightPalette.setColor(QPalette::Highlight, QColor(137, 207, 84));
-    brightPalette.setColor(QPalette::HighlightedText, Qt::black);
+    brightPalette.setColor(QPalette::Link, QColor(109, 40, 217));
+    // PixelForge: violet accent instead of the inherited green
+    brightPalette.setColor(QPalette::Highlight, QColor(124, 58, 237));
+    brightPalette.setColor(QPalette::HighlightedText, Qt::white);
+    brightPalette.setColor(QPalette::Accent, QColor(124, 58, 237));
     return fadeInactive(brightPalette, fadeAmount(), fadeColor());
 }
 

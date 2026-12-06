@@ -7,6 +7,7 @@
 AutoJavaWizardPage::AutoJavaWizardPage(QWidget* parent) : BaseWizardPage(parent), ui(new Ui::AutoJavaWizardPage)
 {
     ui->setupUi(this);
+    retranslate();
 }
 
 AutoJavaWizardPage::~AutoJavaWizardPage()
@@ -31,4 +32,6 @@ bool AutoJavaWizardPage::validatePage()
 void AutoJavaWizardPage::retranslate()
 {
     ui->retranslateUi(this);
+    setTitle(tr("Java"));
+    setSubTitle(tr("Let PixelForge handle Java for you"));
 }

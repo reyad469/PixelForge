@@ -84,6 +84,8 @@
 #include <memory>
 
 #include <BaseInstance.h>
+#include <QDateTime>
+#include <QLocale>
 #include <BuildConfig.h>
 #include <DesktopServices.h>
 #include <InstanceList.h>
@@ -597,6 +599,7 @@ void MainWindow::retranslateUi()
 {
     if (m_selectedInstance) {
         m_statusLeft->setText(m_selectedInstance->getStatusbarDescription());
+        updateInstancePanelStats();
     } else {
         m_statusLeft->setText(tr("No instance selected"));
         m_nameLabel->setText(tr("No Instance Selected"));
@@ -1908,7 +1911,7 @@ void MainWindow::instanceChanged(const QModelIndex& current, [[maybe_unused]] co
         m_nameLabel->setText(m_selectedInstance->name());
         m_statusLeft->setText(m_selectedInstance->getStatusbarDescription());
         if (m_instancePanel) {
-            m_instancePanel->setDescription(m_selectedInstance->getStatusbarDescription());
+            updateInstancePanelStats();
         }
         updateStatusCenter();
         updateInstanceToolIcon(m_selectedInstance->iconKey());
@@ -1990,6 +1993,45 @@ void MainWindow::checkInstancePathForProblems()
     }
 }
 
+void MainWindow::updateInstancePanelStats()
+{
+    if (!m_instancePanel || !m_selectedInstance) {
+        return;
+    }
+    QList<QPair<QString, QString>> stats;
+    QString version;
+    QString loader = tr("Vanilla");
+    if (auto* minecraft = dynamic_cast<MinecraftInstance*>(m_selectedInstance.get())) {
+        if (auto* profile = minecraft->getPackProfile()) {
+            version = profile->getComponentVersion(QStringLiteral("net.minecraft"));
+            const std::pair<const char*, QString> loaders[] = {
+                { "net.neoforged", QStringLiteral("NeoForge") },
+                { "net.minecraftforge", QStringLiteral("Forge") },
+                { "net.fabricmc.fabric-loader", QStringLiteral("Fabric") },
+                { "org.quiltmc.quilt-loader", QStringLiteral("Quilt") },
+                { "com.mumfrey.liteloader", QStringLiteral("LiteLoader") },
+            };
+            for (const auto& [uid, name] : loaders) {
+                const QString loaderVersion = profile->getComponentVersion(QString::fromLatin1(uid));
+                if (!loaderVersion.isEmpty()) {
+                    loader = QStringLiteral("%1 %2").arg(name, loaderVersion);
+                    break;
+                }
+            }
+        }
+    }
+    stats.append({ tr("Version"), version.isEmpty() ? tr("Unknown") : version });
+    stats.append({ tr("Loader"), loader });
+    const qint64 lastLaunch = m_selectedInstance->lastLaunch();
+    stats.append({ tr("Last played"), lastLaunch > 0 ? QLocale().toString(QDateTime::fromMSecsSinceEpoch(lastLaunch).date(), QLocale::ShortFormat)
+                                                     : tr("Never") });
+    const int64_t played = m_selectedInstance->totalTimePlayed();
+    stats.append({ tr("Play time"), played > 0 ? Time::prettifyDuration(played, APPLICATION->settings()->get("ShowGameTimeWithoutDays").toBool())
+                                               : tr("None yet") });
+    m_instancePanel->setStats(stats);
+    m_instancePanel->setDescription(m_selectedInstance->hasVersionBroken() ? tr("This instance's version files are broken.") : QString());
+}
+
 void MainWindow::updateStatusCenter()
 {
     m_statusCenter->setVisible(APPLICATION->settings()->get("ShowGlobalGameTime").toBool());
@@ -2000,6 +2042,7 @@ void MainWindow::updateStatusCenter()
             tr("Total playtime: %1")
                 .arg(Time::prettifyDuration(timePlayed, APPLICATION->settings()->get("ShowGameTimeWithoutDays").toBool())));
     }
+    updateInstancePanelStats();
 }
 // "Instance actions" are actions that require an instance to be selected (i.e. "new instance" is not here)
 // Actions that also require other conditions (e.g. a running instance) won't be changed.

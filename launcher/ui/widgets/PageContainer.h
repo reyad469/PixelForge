@@ -117,6 +117,7 @@ class PageContainer : public QWidget, public BasePageContainer {
     QStackedLayout* m_pageStack;
     QListView* m_pageList;
     QLabel* m_header;
+    QLabel* m_subtitle = nullptr;
     QGridLayout* m_layout;
     bool m_saveOnPageChange = false;
 };

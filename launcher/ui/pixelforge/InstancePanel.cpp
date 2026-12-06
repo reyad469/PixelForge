@@ -19,7 +19,9 @@
 #include "InstancePanel.h"
 
 #include <QAction>
+#include <QEvent>
 #include <QFrame>
+#include <QGridLayout>
 #include <QHBoxLayout>
 #include <QIcon>
 #include <QLabel>
@@ -36,6 +38,9 @@ namespace PixelForge {
 
 namespace {
 constexpr int PanelWidth = 300;
+constexpr int PanelNarrowWidth = 264;
+constexpr int HideBelow = 720;    // parent width under which the panel is hidden (the library gets the space)
+constexpr int NarrowBelow = 1000;  // parent width under which the panel is narrower
 constexpr int PlayHeight = 46;
 }  // namespace
 
@@ -45,6 +50,10 @@ InstancePanel::InstancePanel(QWidget* parent) : QWidget(parent)
     setObjectName(QStringLiteral("pfInstancePanel"));
     setFixedWidth(PanelWidth);
     setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Expanding);
+    if (parent) {
+        // Responsive: follow the width of the area the panel shares with the library
+        parent->installEventFilter(this);
+    }
 
     m_stack = new QStackedLayout(this);
     m_stack->setContentsMargins(0, 0, 0, 0);
@@ -95,6 +104,15 @@ InstancePanel::InstancePanel(QWidget* parent) : QWidget(parent)
     m_description->setTextInteractionFlags(Qt::TextSelectableByMouse);
     m_heroLayout->addWidget(m_description);
     detailsLayout->addWidget(hero);
+
+    m_statsCard = new QFrame(m_details);
+    m_statsCard->setObjectName(QStringLiteral("pfInstanceStats"));
+    m_statsGrid = new QGridLayout(m_statsCard);
+    m_statsGrid->setContentsMargins(Space3, Space3, Space3, Space3);
+    m_statsGrid->setHorizontalSpacing(Space3);
+    m_statsGrid->setVerticalSpacing(Space3);
+    m_statsCard->hide();
+    detailsLayout->addWidget(m_statsCard);
 
     m_actions = new QVBoxLayout;
     m_actions->setSpacing(2);
@@ -190,6 +208,41 @@ void InstancePanel::addDangerAction(QAction* action)
 void InstancePanel::setDescription(const QString& text)
 {
     m_description->setText(text);
+    m_description->setVisible(!text.isEmpty());
+}
+
+void InstancePanel::setStats(const QList<QPair<QString, QString>>& stats)
+{
+    while (auto* item = m_statsGrid->takeAt(0)) {
+        delete item->widget();
+        delete item;
+    }
+    for (int i = 0; i < stats.size(); ++i) {
+        auto* tile = new QWidget(m_statsCard);
+        auto* tileLayout = new QVBoxLayout(tile);
+        tileLayout->setContentsMargins(0, 0, 0, 0);
+        tileLayout->setSpacing(2);
+        auto* label = new QLabel(stats.at(i).first.toUpper(), tile);
+        label->setProperty("pfRole", QStringLiteral("section"));
+        auto* value = new QLabel(stats.at(i).second, tile);
+        value->setObjectName(QStringLiteral("pfStatValue"));
+        value->setWordWrap(true);
+        value->setTextInteractionFlags(Qt::TextSelectableByMouse);
+        tileLayout->addWidget(label);
+        tileLayout->addWidget(value);
+        m_statsGrid->addWidget(tile, i / 2, i % 2);
+    }
+    m_statsCard->setVisible(!stats.isEmpty());
+}
+
+bool InstancePanel::eventFilter(QObject* watched, QEvent* event)
+{
+    if (watched == parentWidget() && event->type() == QEvent::Resize) {
+        const int available = parentWidget()->width();
+        setFixedWidth(available < NarrowBelow ? PanelNarrowWidth : PanelWidth);
+        setVisible(available >= HideBelow);
+    }
+    return QWidget::eventFilter(watched, event);
 }
 
 void InstancePanel::setHasInstance(bool hasInstance)

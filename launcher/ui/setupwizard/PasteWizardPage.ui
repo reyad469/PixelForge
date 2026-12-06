@@ -1,21 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>PasteWizardPage</class>
- <widget class="QWidget" name="PasteWizardPage">
-  <property name="geometry">
-   <rect>
-    <x>0</x>
-    <y>0</y>
-    <width>400</width>
-    <height>300</height>
-   </rect>
-  </property>
-  <property name="windowTitle">
-   <string>Form</string>
-  </property>
-  <layout class="QVBoxLayout" name="verticalLayout">
-   <item>
-    <widget class="QLabel" name="label">
+<class>PasteWizardPage</class>
+<widget class="QWidget" name="PasteWizardPage">
+<layout class="QVBoxLayout" name="verticalLayout">
+<property name="spacing"><number>14</number></property>
+<property name="leftMargin"><number>0</number></property>
+<property name="topMargin"><number>8</number></property>
+<property name="rightMargin"><number>0</number></property>
+<property name="bottomMargin"><number>0</number></property>
+<item><widget class="QLabel" name="label"><property name="pfRole" stdset="0"><string notr="true">muted</string></property>
      <property name="text">
       <string>The default paste service has changed to mclo.gs, please choose what you want to do with your settings.</string>
      </property>
@@ -24,18 +17,14 @@
      </property>
     </widget>
    </item>
-   <item>
-    <widget class="Line" name="line">
-     <property name="orientation">
-      <enum>Qt::Horizontal</enum>
-     </property>
-    </widget>
-   </item>
-   <item>
-    <widget class="QRadioButton" name="defaultSettingsRadioButton">
-     <property name="text">
-      <string>Use new default service</string>
-     </property>
+<item><widget class="QFrame" name="pfChoiceCard_defaultSettingsRadioButton">
+<layout class="QVBoxLayout" name="choiceLayout_defaultSettingsRadioButton">
+<property name="spacing"><number>4</number></property>
+<property name="leftMargin"><number>14</number></property>
+<property name="topMargin"><number>12</number></property>
+<property name="rightMargin"><number>14</number></property>
+<property name="bottomMargin"><number>12</number></property>
+<item><widget class="QRadioButton" name="defaultSettingsRadioButton"><property name="text"><string>Use the new default service</string></property>
      <property name="checked">
       <bool>true</bool>
      </property>
@@ -44,11 +33,21 @@
      </attribute>
     </widget>
    </item>
-   <item>
-    <widget class="QRadioButton" name="previousSettingsRadioButton">
-     <property name="text">
-      <string>Keep previous settings</string>
-     </property>
+<item><widget class="QLabel" name="defaultHint">
+<property name="text"><string>Log uploads go to mclo.gs, which is built for Minecraft logs.</string></property>
+<property name="wordWrap"><bool>true</bool></property>
+<property name="pfRole" stdset="0"><string notr="true">muted</string></property>
+</widget></item>
+</layout>
+</widget></item>
+<item><widget class="QFrame" name="pfChoiceCard_previousSettingsRadioButton">
+<layout class="QVBoxLayout" name="choiceLayout_previousSettingsRadioButton">
+<property name="spacing"><number>4</number></property>
+<property name="leftMargin"><number>14</number></property>
+<property name="topMargin"><number>12</number></property>
+<property name="rightMargin"><number>14</number></property>
+<property name="bottomMargin"><number>12</number></property>
+<item><widget class="QRadioButton" name="previousSettingsRadioButton"><property name="text"><string>Keep my previous settings</string></property>
      <property name="checked">
       <bool>false</bool>
      </property>
@@ -57,21 +56,16 @@
      </attribute>
     </widget>
    </item>
-   <item>
-    <spacer name="verticalSpacer">
-     <property name="orientation">
-      <enum>Qt::Vertical</enum>
-     </property>
-     <property name="sizeHint" stdset="0">
-      <size>
-       <width>20</width>
-       <height>156</height>
-      </size>
-     </property>
-    </spacer>
-   </item>
-  </layout>
- </widget>
+<item><widget class="QLabel" name="previousHint">
+<property name="text"><string>Continue using the paste service you configured before.</string></property>
+<property name="wordWrap"><bool>true</bool></property>
+<property name="pfRole" stdset="0"><string notr="true">muted</string></property>
+</widget></item>
+</layout>
+</widget></item>
+<item><spacer name="verticalSpacer"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>20</height></size></property></spacer></item>
+</layout>
+</widget>
  <resources/>
  <connections/>
  <buttongroups>

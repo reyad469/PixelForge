@@ -1,140 +1,80 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>JavaPage</class>
- <widget class="QWidget" name="JavaPage">
-  <property name="geometry">
-   <rect>
-    <x>0</x>
-    <y>0</y>
-    <width>559</width>
-    <height>659</height>
-   </rect>
-  </property>
-  <property name="sizePolicy">
-   <sizepolicy hsizetype="MinimumExpanding" vsizetype="MinimumExpanding">
-    <horstretch>0</horstretch>
-    <verstretch>0</verstretch>
-   </sizepolicy>
-  </property>
-  <layout class="QVBoxLayout" name="verticalLayout">
-   <property name="leftMargin">
-    <number>0</number>
-   </property>
-   <property name="topMargin">
-    <number>0</number>
-   </property>
-   <property name="rightMargin">
-    <number>6</number>
-   </property>
-   <property name="bottomMargin">
-    <number>0</number>
-   </property>
-   <item>
-    <widget class="QTabWidget" name="tabWidget">
-     <property name="currentIndex">
-      <number>0</number>
-     </property>
-     <widget class="QWidget" name="general">
-      <attribute name="title">
-       <string>General</string>
-      </attribute>
-      <layout class="QVBoxLayout" name="verticalLayout_2">
-       <item>
-        <widget class="QScrollArea" name="generalScrollArea">
-         <property name="widgetResizable">
-          <bool>true</bool>
-         </property>
-         <widget class="QWidget" name="scrollAreaWidgetContents">
-          <property name="geometry">
-           <rect>
-            <x>0</x>
-            <y>0</y>
-            <width>535</width>
-            <height>612</height>
-           </rect>
-          </property>
-          <layout class="QVBoxLayout" name="verticalLayout_4">
-           <property name="leftMargin">
-            <number>0</number>
-           </property>
-           <property name="topMargin">
-            <number>0</number>
-           </property>
-           <property name="rightMargin">
-            <number>0</number>
-           </property>
-           <property name="bottomMargin">
-            <number>0</number>
-           </property>
-           <item>
-            <widget class="JavaSettingsWidget" name="javaSettings" native="true"/>
-           </item>
-          </layout>
-         </widget>
-        </widget>
-       </item>
-      </layout>
-     </widget>
-     <widget class="QWidget" name="management">
-      <attribute name="title">
-       <string>Installations</string>
-      </attribute>
-      <layout class="QVBoxLayout" name="verticalLayout_3">
-       <item>
-        <layout class="QHBoxLayout" name="horizontalLayout">
-         <item>
-          <widget class="QPushButton" name="downloadJavaButton">
-           <property name="text">
-            <string>Download</string>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <widget class="QPushButton" name="removeJavaButton">
-           <property name="text">
-            <string>Remove</string>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <spacer name="horizontalSpacer">
-           <property name="orientation">
-            <enum>Qt::Horizontal</enum>
-           </property>
-           <property name="sizeHint" stdset="0">
-            <size>
-             <width>40</width>
-             <height>20</height>
-            </size>
-           </property>
-          </spacer>
-         </item>
-         <item>
-          <widget class="QPushButton" name="refreshJavaButton">
-           <property name="text">
-            <string>Refresh</string>
-           </property>
-          </widget>
-         </item>
-        </layout>
-       </item>
-       <item>
-        <widget class="VersionSelectWidget" name="managedJavaList" native="true">
-         <property name="sizePolicy">
-          <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
-           <horstretch>0</horstretch>
-           <verstretch>0</verstretch>
-          </sizepolicy>
-         </property>
-        </widget>
-       </item>
-      </layout>
-     </widget>
-    </widget>
-   </item>
-  </layout>
- </widget>
- <customwidgets>
+<class>JavaPage</class>
+<widget class="QWidget" name="JavaPage">
+<layout class="QVBoxLayout" name="verticalLayout">
+<property name="leftMargin"><number>0</number></property>
+<property name="topMargin"><number>0</number></property>
+<property name="rightMargin"><number>0</number></property>
+<property name="bottomMargin"><number>0</number></property>
+<item><widget class="QTabWidget" name="tabWidget">
+<property name="currentIndex"><number>0</number></property>
+<widget class="QWidget" name="general">
+<attribute name="title"><string>Settings</string></attribute>
+<layout class="QVBoxLayout" name="verticalLayout_2">
+<property name="leftMargin"><number>0</number></property>
+<property name="topMargin"><number>0</number></property>
+<property name="rightMargin"><number>0</number></property>
+<property name="bottomMargin"><number>0</number></property>
+<item><widget class="QScrollArea" name="generalScrollArea">
+<property name="frameShape"><enum>QFrame::NoFrame</enum></property>
+<property name="widgetResizable"><bool>true</bool></property>
+<property name="horizontalScrollBarPolicy"><enum>Qt::ScrollBarAlwaysOff</enum></property>
+<widget class="QWidget" name="scrollAreaWidgetContents">
+<layout class="QVBoxLayout" name="verticalLayout_4">
+<property name="leftMargin"><number>0</number></property>
+<property name="topMargin"><number>6</number></property>
+<property name="rightMargin"><number>8</number></property>
+<property name="bottomMargin"><number>0</number></property>
+<item><widget class="JavaSettingsWidget" name="javaSettings" native="true">
+</widget></item>
+</layout>
+</widget>
+</widget></item>
+</layout>
+</widget>
+<widget class="QWidget" name="management">
+<attribute name="title"><string>Managed runtimes</string></attribute>
+<layout class="QVBoxLayout" name="verticalLayout_3">
+<property name="spacing"><number>12</number></property>
+<property name="leftMargin"><number>0</number></property>
+<property name="topMargin"><number>10</number></property>
+<property name="rightMargin"><number>0</number></property>
+<property name="bottomMargin"><number>0</number></property>
+<item><widget class="QFrame" name="pfNoticeCard">
+<layout class="QVBoxLayout" name="javaNoticeLayout">
+<property name="leftMargin"><number>18</number></property>
+<property name="topMargin"><number>12</number></property>
+<property name="rightMargin"><number>16</number></property>
+<property name="bottomMargin"><number>12</number></property>
+<item><widget class="QLabel" name="managedJavaHint">
+<property name="text"><string>Java runtimes downloaded by PixelForge. Instances can use them automatically when Java auto-detection is enabled.</string></property>
+<property name="wordWrap"><bool>true</bool></property>
+</widget></item>
+</layout>
+</widget></item>
+<item><widget class="VersionSelectWidget" name="managedJavaList" native="true">
+<property name="sizePolicy"><sizepolicy hsizetype="Preferred" vsizetype="Expanding"><horstretch>0</horstretch><verstretch>1</verstretch></sizepolicy></property>
+</widget></item>
+<item><layout class="QHBoxLayout" name="horizontalLayout">
+<property name="spacing"><number>8</number></property>
+<item><widget class="QPushButton" name="downloadJavaButton">
+<property name="text"><string>Download Java</string></property>
+</widget></item>
+<item><widget class="QPushButton" name="removeJavaButton">
+<property name="text"><string>Remove</string></property>
+</widget></item>
+<item><spacer name="horizontalSpacer"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+<item><widget class="QPushButton" name="refreshJavaButton">
+<property name="text"><string>Refresh</string></property>
+</widget></item>
+</layout></item>
+</layout>
+</widget>
+</widget></item>
+</layout>
+</widget>
+<customwidgets>
   <customwidget>
    <class>VersionSelectWidget</class>
    <extends>QWidget</extends>

@@ -9,8 +9,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>575</width>
-    <height>695</height>
+    <width>640</width>
+    <height>620</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -24,108 +24,137 @@
    <bool>true</bool>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
+   <property name="spacing">
+    <number>14</number>
+   </property>
+   <property name="leftMargin">
+    <number>24</number>
+   </property>
+   <property name="topMargin">
+    <number>22</number>
+   </property>
+   <property name="rightMargin">
+    <number>24</number>
+   </property>
+   <property name="bottomMargin">
+    <number>18</number>
+   </property>
    <item>
-    <layout class="QHBoxLayout" name="iconBtnLayout">
-     <item>
-      <spacer name="iconBtnLeftSpacer">
-       <property name="orientation">
-        <enum>Qt::Horizontal</enum>
-       </property>
-       <property name="sizeHint" stdset="0">
-        <size>
-         <width>60</width>
-         <height>20</height>
-        </size>
-       </property>
-      </spacer>
-     </item>
-     <item>
-      <widget class="QToolButton" name="iconButton">
-       <property name="icon">
-        <iconset>
-         <normaloff>:/icons/instances/grass</normaloff>:/icons/instances/grass</iconset>
-       </property>
-       <property name="iconSize">
-        <size>
-         <width>80</width>
-         <height>80</height>
-        </size>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <spacer name="iconBtnRightSpacer">
-       <property name="orientation">
-        <enum>Qt::Horizontal</enum>
-       </property>
-       <property name="sizeHint" stdset="0">
-        <size>
-         <width>60</width>
-         <height>20</height>
-        </size>
-       </property>
-      </spacer>
-     </item>
-    </layout>
-   </item>
-   <item>
-    <widget class="QLineEdit" name="instNameTextBox">
-     <property name="placeholderText">
-      <string>Name</string>
-     </property>
+    <widget class="QFrame" name="pfDialogHero">
+     <layout class="QHBoxLayout" name="heroLayout">
+      <property name="spacing">
+       <number>16</number>
+      </property>
+      <property name="leftMargin">
+       <number>16</number>
+      </property>
+      <property name="topMargin">
+       <number>16</number>
+      </property>
+      <property name="rightMargin">
+       <number>16</number>
+      </property>
+      <property name="bottomMargin">
+       <number>16</number>
+      </property>
+      <item>
+       <widget class="QToolButton" name="iconButton">
+        <property name="toolTip">
+         <string>Change icon</string>
+        </property>
+        <property name="icon">
+         <iconset>
+          <normaloff>:/icons/instances/grass</normaloff>:/icons/instances/grass</iconset>
+        </property>
+        <property name="iconSize">
+         <size>
+          <width>80</width>
+          <height>80</height>
+         </size>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <layout class="QVBoxLayout" name="heroFields">
+        <property name="spacing">
+         <number>8</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="heroTitle">
+          <property name="text">
+           <string>Copy instance</string>
+          </property>
+          <property name="pfRole" stdset="0">
+           <string notr="true">dialogTitle</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLineEdit" name="instNameTextBox">
+          <property name="placeholderText">
+           <string>Name</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="groupDropdownLayout">
+          <property name="spacing">
+           <number>10</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="labelVersion_3">
+            <property name="text">
+             <string>&amp;Group</string>
+            </property>
+            <property name="buddy">
+             <cstring>groupBox</cstring>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QComboBox" name="groupBox">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+            <property name="editable">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </item>
+     </layout>
     </widget>
-   </item>
-   <item>
-    <widget class="Line" name="line">
-     <property name="orientation">
-      <enum>Qt::Horizontal</enum>
-     </property>
-    </widget>
-   </item>
-   <item>
-    <layout class="QGridLayout" name="groupDropdownLayout">
-     <property name="verticalSpacing">
-      <number>6</number>
-     </property>
-     <item row="0" column="0">
-      <widget class="QLabel" name="labelVersion_3">
-       <property name="text">
-        <string>&amp;Group</string>
-       </property>
-       <property name="buddy">
-        <cstring>groupBox</cstring>
-       </property>
-      </widget>
-     </item>
-     <item row="0" column="1" colspan="2">
-      <widget class="QComboBox" name="groupBox">
-       <property name="sizePolicy">
-        <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
-         <horstretch>0</horstretch>
-         <verstretch>0</verstretch>
-        </sizepolicy>
-       </property>
-       <property name="editable">
-        <bool>true</bool>
-       </property>
-      </widget>
-     </item>
-    </layout>
    </item>
    <item>
     <widget class="QGroupBox" name="copyOptionsGroup">
      <property name="title">
-      <string>Instance Copy Options</string>
+      <string>What to copy</string>
      </property>
      <layout class="QGridLayout" name="copyOptionsLayout">
-      <item row="1" column="0">
-       <widget class="QCheckBox" name="keepPlaytimeCheckbox">
+      <item row="0" column="0" colspan="2">
+       <widget class="QCheckBox" name="selectAllCheckbox">
         <property name="text">
-         <string>Keep play time</string>
+         <string>Select all</string>
+        </property>
+        <property name="checked">
+         <bool>false</bool>
         </property>
        </widget>
       </item>
-      <item row="6" column="1">
+      <item row="1" column="0">
+       <widget class="QCheckBox" name="copySavesCheckbox">
+        <property name="text">
+         <string>Copy saves</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
        <widget class="QCheckBox" name="copyModsCheckbox">
         <property name="toolTip">
          <string>Disabling this will still keep the mod loader (ex: Fabric, Quilt, etc.) but erase the mods folder and their configs.</string>
@@ -135,23 +164,27 @@
         </property>
        </widget>
       </item>
-      <item row="6" column="0">
-       <widget class="QCheckBox" name="copyResPacksCheckbox">
-        <property name="enabled">
-         <bool>true</bool>
-        </property>
-        <property name="text">
-         <string>Copy resource packs</string>
-        </property>
-       </widget>
-      </item>
-      <item row="5" column="0">
+      <item row="2" column="0">
        <widget class="QCheckBox" name="copyGameOptionsCheckbox">
         <property name="toolTip">
          <string>Copy the in-game options like FOV, max framerate, etc.</string>
         </property>
         <property name="text">
          <string>Copy game options</string>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="1">
+       <widget class="QCheckBox" name="copyResPacksCheckbox">
+        <property name="text">
+         <string>Copy resource packs</string>
+        </property>
+       </widget>
+      </item>
+      <item row="3" column="0">
+       <widget class="QCheckBox" name="copyServersCheckbox">
+        <property name="text">
+         <string>Copy servers</string>
         </property>
        </widget>
       </item>
@@ -162,43 +195,17 @@
         </property>
        </widget>
       </item>
-      <item row="5" column="1">
-       <widget class="QCheckBox" name="copyServersCheckbox">
-        <property name="text">
-         <string>Copy servers</string>
-        </property>
-       </widget>
-      </item>
-      <item row="3" column="0">
-       <widget class="QCheckBox" name="copySavesCheckbox">
-        <property name="text">
-         <string>Copy saves</string>
-        </property>
-       </widget>
-      </item>
-      <item row="1" column="1">
+      <item row="4" column="0">
        <widget class="QCheckBox" name="copyScreenshotsCheckbox">
         <property name="text">
          <string>Copy screenshots</string>
         </property>
        </widget>
       </item>
-      <item row="7" column="1">
-       <widget class="QCheckBox" name="selectAllCheckbox">
-        <property name="sizePolicy">
-         <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
-          <horstretch>0</horstretch>
-          <verstretch>0</verstretch>
-         </sizepolicy>
-        </property>
-        <property name="layoutDirection">
-         <enum>Qt::LeftToRight</enum>
-        </property>
+      <item row="4" column="1">
+       <widget class="QCheckBox" name="keepPlaytimeCheckbox">
         <property name="text">
-         <string>Select all</string>
-        </property>
-        <property name="checked">
-         <bool>false</bool>
+         <string>Keep play time</string>
         </property>
        </widget>
       </item>
@@ -206,119 +213,87 @@
     </widget>
    </item>
    <item>
-    <widget class="Line" name="line_2">
-     <property name="orientation">
-      <enum>Qt::Horizontal</enum>
-     </property>
-    </widget>
-   </item>
-   <item>
     <widget class="QLabel" name="advancedOptionsLabel">
      <property name="text">
-      <string>Advanced Copy Options</string>
+      <string>ADVANCED</string>
      </property>
-     <property name="alignment">
-      <set>Qt::AlignCenter</set>
+     <property name="pfRole" stdset="0">
+      <string notr="true">section</string>
      </property>
     </widget>
    </item>
    <item>
-    <layout class="QVBoxLayout" name="copyModeLayout">
+    <layout class="QHBoxLayout" name="copyModeLayout">
+     <property name="spacing">
+      <number>12</number>
+     </property>
      <item>
       <widget class="QGroupBox" name="linkFilesGroup">
        <property name="toolTip">
         <string>Use symbolic or hard links instead of copying files.</string>
        </property>
        <property name="title">
-        <string>Symbolic and Hard Link Options</string>
-       </property>
-       <property name="flat">
-        <bool>false</bool>
-       </property>
-       <property name="checkable">
-        <bool>false</bool>
-       </property>
-       <property name="checked">
-        <bool>false</bool>
+        <string>Links</string>
        </property>
        <layout class="QVBoxLayout" name="linkOptionsLayout">
         <item>
-         <widget class="QLabel" name="linkOptionsLabel">
-          <property name="text">
-           <string>Links are supported on most filesystems except FAT</string>
+         <widget class="QCheckBox" name="symbolicLinksCheckbox">
+          <property name="toolTip">
+           <string>Use symbolic links instead of copying files.</string>
           </property>
-          <property name="alignment">
-           <set>Qt::AlignCenter</set>
+          <property name="text">
+           <string>Use symbolic links</string>
           </property>
          </widget>
         </item>
         <item>
-         <layout class="QGridLayout" name="linkOptionsGridLayout" rowstretch="0,0,0,0" columnstretch="0,0" rowminimumheight="0,0,0,0" columnminimumwidth="0,0">
-          <property name="leftMargin">
-           <number>6</number>
+         <widget class="QCheckBox" name="hardLinksCheckbox">
+          <property name="toolTip">
+           <string>Use hard links instead of copying files.</string>
           </property>
-          <property name="topMargin">
-           <number>6</number>
+          <property name="text">
+           <string>Use hard links</string>
           </property>
-          <property name="rightMargin">
-           <number>6</number>
+         </widget>
+        </item>
+        <item>
+         <widget class="QCheckBox" name="recursiveLinkCheckbox">
+          <property name="enabled">
+           <bool>false</bool>
           </property>
-          <property name="bottomMargin">
-           <number>6</number>
+          <property name="toolTip">
+           <string>Link each resource individually instead of linking whole folders at once</string>
           </property>
-          <item row="2" column="1">
-           <widget class="QCheckBox" name="recursiveLinkCheckbox">
-            <property name="enabled">
-             <bool>false</bool>
-            </property>
-            <property name="toolTip">
-             <string>Link each resource individually instead of linking whole folders at once</string>
-            </property>
-            <property name="text">
-             <string>Link files recursively</string>
-            </property>
-           </widget>
-          </item>
-          <item row="3" column="1">
-           <widget class="QCheckBox" name="dontLinkSavesCheckbox">
-            <property name="enabled">
-             <bool>false</bool>
-            </property>
-            <property name="toolTip">
-             <string>If &quot;copy saves&quot; is selected world save data will be copied instead of linked and thus not shared between instances.</string>
-            </property>
-            <property name="text">
-             <string>Don't link saves</string>
-            </property>
-            <property name="checked">
-             <bool>false</bool>
-            </property>
-           </widget>
-          </item>
-          <item row="3" column="0">
-           <widget class="QCheckBox" name="hardLinksCheckbox">
-            <property name="enabled">
-             <bool>true</bool>
-            </property>
-            <property name="toolTip">
-             <string>Use hard links instead of copying files.</string>
-            </property>
-            <property name="text">
-             <string>Use hard links</string>
-            </property>
-           </widget>
-          </item>
-          <item row="2" column="0">
-           <widget class="QCheckBox" name="symbolicLinksCheckbox">
-            <property name="toolTip">
-             <string>Use symbolic links instead of copying files.</string>
-            </property>
-            <property name="text">
-             <string>Use symbolic links</string>
-            </property>
-           </widget>
-          </item>
-         </layout>
+          <property name="text">
+           <string>Link files recursively</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QCheckBox" name="dontLinkSavesCheckbox">
+          <property name="enabled">
+           <bool>false</bool>
+          </property>
+          <property name="toolTip">
+           <string>If &quot;copy saves&quot; is selected world save data will be copied instead of linked and thus not shared between instances.</string>
+          </property>
+          <property name="text">
+           <string>Don't link saves</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="linkOptionsLabel">
+          <property name="text">
+           <string>Links work on most file systems except FAT.</string>
+          </property>
+          <property name="wordWrap">
+           <bool>true</bool>
+          </property>
+          <property name="pfRole" stdset="0">
+           <string notr="true">muted</string>
+          </property>
+         </widget>
         </item>
        </layout>
       </widget>
@@ -326,9 +301,9 @@
      <item>
       <widget class="QGroupBox" name="horizontalGroupBox">
        <property name="title">
-        <string>CoW (Copy-on-Write) Options</string>
+        <string>Copy-on-write</string>
        </property>
-       <layout class="QHBoxLayout" name="useCloneLayout">
+       <layout class="QVBoxLayout" name="useCloneLayout">
         <item>
          <widget class="QCheckBox" name="useCloneCheckbox">
           <property name="enabled">
@@ -343,41 +318,48 @@
          </widget>
         </item>
         <item>
-         <spacer name="CoWSpacer">
-          <property name="orientation">
-           <enum>Qt::Horizontal</enum>
-          </property>
-          <property name="sizeHint" stdset="0">
-           <size>
-            <width>40</width>
-            <height>20</height>
-           </size>
-          </property>
-         </spacer>
-        </item>
-        <item>
          <widget class="QLabel" name="cloneSupportedLabel">
-          <property name="sizePolicy">
-           <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
-            <horstretch>1</horstretch>
-            <verstretch>0</verstretch>
-           </sizepolicy>
-          </property>
           <property name="text">
            <string>Your filesystem and/or OS doesn't support reflinks</string>
           </property>
-          <property name="alignment">
-           <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+          <property name="wordWrap">
+           <bool>true</bool>
           </property>
-          <property name="margin">
-           <number>4</number>
+          <property name="pfRole" stdset="0">
+           <string notr="true">muted</string>
           </property>
          </widget>
+        </item>
+        <item>
+         <spacer name="CoWSpacer">
+          <property name="orientation">
+           <enum>Qt::Vertical</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>10</height>
+           </size>
+          </property>
+         </spacer>
         </item>
        </layout>
       </widget>
      </item>
     </layout>
+   </item>
+   <item>
+    <spacer name="bottomSpacer">
+     <property name="orientation">
+      <enum>Qt::Vertical</enum>
+     </property>
+     <property name="sizeHint" stdset="0">
+      <size>
+       <width>20</width>
+       <height>8</height>
+      </size>
+     </property>
+    </spacer>
    </item>
    <item>
     <widget class="QDialogButtonBox" name="buttonBox">
@@ -395,17 +377,18 @@
   <tabstop>iconButton</tabstop>
   <tabstop>instNameTextBox</tabstop>
   <tabstop>groupBox</tabstop>
-  <tabstop>keepPlaytimeCheckbox</tabstop>
-  <tabstop>copyScreenshotsCheckbox</tabstop>
+  <tabstop>selectAllCheckbox</tabstop>
   <tabstop>copySavesCheckbox</tabstop>
-  <tabstop>copyShaderPacksCheckbox</tabstop>
-  <tabstop>copyGameOptionsCheckbox</tabstop>
-  <tabstop>copyServersCheckbox</tabstop>
-  <tabstop>copyResPacksCheckbox</tabstop>
   <tabstop>copyModsCheckbox</tabstop>
+  <tabstop>copyGameOptionsCheckbox</tabstop>
+  <tabstop>copyResPacksCheckbox</tabstop>
+  <tabstop>copyServersCheckbox</tabstop>
+  <tabstop>copyShaderPacksCheckbox</tabstop>
+  <tabstop>copyScreenshotsCheckbox</tabstop>
+  <tabstop>keepPlaytimeCheckbox</tabstop>
   <tabstop>symbolicLinksCheckbox</tabstop>
-  <tabstop>recursiveLinkCheckbox</tabstop>
   <tabstop>hardLinksCheckbox</tabstop>
+  <tabstop>recursiveLinkCheckbox</tabstop>
   <tabstop>dontLinkSavesCheckbox</tabstop>
   <tabstop>useCloneCheckbox</tabstop>
  </tabstops>
@@ -416,32 +399,12 @@
    <signal>accepted()</signal>
    <receiver>CopyInstanceDialog</receiver>
    <slot>accept()</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>269</x>
-     <y>692</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>157</x>
-     <y>274</y>
-    </hint>
-   </hints>
   </connection>
   <connection>
    <sender>buttonBox</sender>
    <signal>rejected()</signal>
    <receiver>CopyInstanceDialog</receiver>
    <slot>reject()</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>337</x>
-     <y>692</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>286</x>
-     <y>274</y>
-    </hint>
-   </hints>
   </connection>
  </connections>
 </ui>

@@ -465,7 +465,7 @@ void JavaSettingsWidget::updateThresholds()
     unsigned int maxMem = m_ui->maxMemSpinBox->value();
     unsigned int minMem = m_ui->minMemSpinBox->value();
 
-    const QString warningColour(QStringLiteral("<span style='color:#f5c211'>%1</span>"));
+    const QString warningColour(QStringLiteral("<span style='color:#FBBF24'>%1</span>"));
 
     if (maxMem >= sysMiB) {
         m_ui->labelMaxMemNotice->setText(

@@ -1256,7 +1256,6 @@ bool Application::createSetupWizard()
                    !settings()->get("AutomaticJavaSwitch").toBool() && !settings()->get("UserAskedAboutAutomaticJavaDownload").toBool();
     bool languageRequired = settings()->get("Language").toString().isEmpty();
     bool pasteInterventionRequired = settings()->get("PastebinURL") != "";
-    bool validWidgets = m_themeManager->isValidApplicationTheme(settings()->get("ApplicationTheme").toString());
     // PixelForge: move installations that still use the earlier default icons to the PixelForge icon theme, once
     if (settings()->get("PixelForgeUiRevision").toInt() < 1) {
         const QString iconTheme = settings()->get("IconTheme").toString();
@@ -1266,6 +1265,21 @@ bool Application::createSetupWizard()
         }
         settings()->set("PixelForgeUiRevision", 1);
     }
+    // PixelForge: installations created by earlier builds can still use an inherited built-in theme (the classic
+    // green "Dark"/"Bright" themes or the system style, which follows the Windows accent colour). Move them to the
+    // PixelForge theme once. Custom themes the user installed are left alone.
+    if (settings()->get("PixelForgeUiRevision").toInt() < 2) {
+        const QString appTheme = settings()->get("ApplicationTheme").toString();
+        const bool inherited = appTheme.isEmpty() || appTheme == QLatin1String("dark") || appTheme == QLatin1String("bright") ||
+                               appTheme.compare(m_themeManager->defaultStyleId(), Qt::CaseInsensitive) == 0;
+        const QString pixelForge = QString::fromLatin1(PixelForgeTheme::ThemeId);
+        if (inherited && m_themeManager->isValidApplicationTheme(pixelForge)) {
+            settings()->set("ApplicationTheme", pixelForge);
+            m_themeManager->applyCurrentlySelectedTheme(true);
+        }
+        settings()->set("PixelForgeUiRevision", 2);
+    }
+    bool validWidgets = m_themeManager->isValidApplicationTheme(settings()->get("ApplicationTheme").toString());
     bool validIcons = m_themeManager->isValidIconTheme(settings()->get("IconTheme").toString());
     bool login = !m_accounts->anyAccountIsValid() && (capabilities().testAnyFlags(Application::SupportsMSA));
     bool themeInterventionRequired = !validWidgets || !validIcons;

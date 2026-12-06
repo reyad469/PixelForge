@@ -243,6 +243,7 @@ class MainWindow : public QMainWindow {
     void updateInstanceToolIcon(QString new_icon);
     void setSelectedInstanceById(const QString& id);
     void updateStatusCenter();
+    void updateInstancePanelStats();
     void setInstanceActionsEnabled(bool enabled);
 
     void runModalTask(Task* task);

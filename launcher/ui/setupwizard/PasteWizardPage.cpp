@@ -8,6 +8,7 @@
 PasteWizardPage::PasteWizardPage(QWidget* parent) : BaseWizardPage(parent), ui(new Ui::PasteWizardPage)
 {
     ui->setupUi(this);
+    retranslate();
 }
 
 PasteWizardPage::~PasteWizardPage()
@@ -37,4 +38,6 @@ bool PasteWizardPage::validatePage()
 void PasteWizardPage::retranslate()
 {
     ui->retranslateUi(this);
+    setTitle(tr("Log sharing"));
+    setSubTitle(tr("Choose where uploaded logs go"));
 }

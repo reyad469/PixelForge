@@ -39,6 +39,9 @@ class ThemeManager {
     ThemeManager();
     ~ThemeManager();
 
+    //! Id of the built-in theme that mirrors the operating system's style
+    QString defaultStyleId() const { return m_defaultStyle; }
+
     QList<IconTheme*> getValidIconThemes();
     QList<ITheme*> getValidApplicationThemes();
     bool isValidIconTheme(const QString& id);

@@ -50,6 +50,7 @@
 #include "ui/dialogs/MSALoginDialog.h"
 
 #include "Application.h"
+#include "ui/pixelforge/AccountCardDelegate.h"
 
 AccountListPage::AccountListPage(QWidget* parent) : QMainWindow(parent), ui(new Ui::AccountListPage)
 {
@@ -64,9 +65,21 @@ AccountListPage::AccountListPage(QWidget* parent) : QMainWindow(parent), ui(new 
 
     ui->listView->setModel(m_accounts);
     ui->listView->header()->setSectionResizeMode(AccountList::VListColumns::ProfileNameColumn, QHeaderView::Stretch);
-    ui->listView->header()->setSectionResizeMode(AccountList::VListColumns::TypeColumn, QHeaderView::ResizeToContents);
-    ui->listView->header()->setSectionResizeMode(AccountList::VListColumns::StatusColumn, QHeaderView::ResizeToContents);
     ui->listView->setSelectionMode(QAbstractItemView::SingleSelection);
+
+    // PixelForge: accounts are shown as cards. The type and status columns are painted inside the card.
+    ui->listView->setProperty("pfRole", QStringLiteral("accountList"));
+    ui->listView->setItemDelegateForColumn(AccountList::VListColumns::ProfileNameColumn, new PixelForge::AccountCardDelegate(ui->listView));
+    ui->listView->hideColumn(AccountList::VListColumns::TypeColumn);
+    ui->listView->hideColumn(AccountList::VListColumns::StatusColumn);
+    ui->listView->header()->hide();
+    ui->listView->setAlternatingRowColors(false);
+    ui->listView->setIndentation(0);
+    ui->listView->setRootIsDecorated(false);
+    ui->listView->setFrameShape(QFrame::NoFrame);
+    ui->listView->setMouseTracking(true);
+    ui->listView->setVerticalScrollMode(QAbstractItemView::ScrollPerPixel);
+    ui->listView->setFocusPolicy(Qt::StrongFocus);
 
     // Expand the account column
 

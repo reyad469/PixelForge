@@ -628,6 +628,152 @@ QProgressBar[pfRole="thin"] {
 }
 )QSS";
 
+// PixelForge dialog and screen styles (third literal for the same MSVC length limit)
+constexpr auto s_screenStyleSheet = R"QSS(
+/* ---------- Text roles used by redesigned dialogs ---------- */
+QLabel[pfRole="dialogTitle"] {
+    color: @text@;
+    font-size: 14pt;
+    font-weight: 700;
+}
+QLabel[pfRole="warning"] {
+    color: @warning@;
+}
+
+/* ---------- Notice cards: short explanations at the top of a page or dialog ---------- */
+#pfNoticeCard {
+    background: @primarySofter@;
+    border: 1px solid @border@;
+    border-left: 3px solid @primary@;
+    border-radius: 10px;
+}
+#pfNoticeCard QLabel {
+    background: transparent;
+    color: @text@;
+}
+
+/* ---------- Dialog hero: icon, name and identity of what the dialog acts on ---------- */
+#pfDialogHero {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #241B3D, stop:1 @surface@);
+    border: 1px solid @border@;
+    border-radius: 12px;
+}
+#pfDialogHero QLabel {
+    background: transparent;
+}
+#pfDialogHero QToolButton {
+    background: @hoverWash@;
+    border: 1px solid @border@;
+    border-radius: 12px;
+    padding: 6px;
+}
+#pfDialogHero QToolButton:hover {
+    border-color: @primary@;
+}
+
+/* ---------- About ---------- */
+#pfAboutHero {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #241B3D, stop:1 @sidebar@);
+    border-right: 1px solid @border@;
+}
+#pfAboutHero QLabel {
+    background: transparent;
+}
+#pfAboutHero QLabel#title {
+    color: @text@;
+    font-size: 20pt;
+    font-weight: 800;
+}
+#pfAboutHero QLabel#versionLabel {
+    color: @secondary@;
+    font-weight: 600;
+}
+#pfAboutHero QLabel#urlLabel {
+    color: @textMuted@;
+}
+#pfBuildCard {
+    background: @surface@;
+    border: 1px solid @border@;
+    border-radius: 10px;
+}
+#pfBuildCard QLabel {
+    color: @textMuted@;
+}
+
+/* ---------- Skins ---------- */
+#pfPreviewPanel {
+    background: @sidebar@;
+    border-right: 1px solid @border@;
+}
+#pfImportCard {
+    background: @surface@;
+    border: 1px solid @border@;
+    border-radius: 10px;
+}
+
+/* ---------- Instance details: stat tiles ---------- */
+#pfInstanceStats {
+    background: @surface@;
+    border: 1px solid @border@;
+    border-radius: 12px;
+}
+#pfInstanceStats QLabel {
+    background: transparent;
+}
+QLabel#pfStatValue {
+    color: @text@;
+    font-weight: 600;
+}
+
+/* ---------- Account cards (painted by AccountCardDelegate) ---------- */
+QTreeView[pfRole="accountList"] {
+    background: transparent;
+    border: none;
+}
+QTreeView[pfRole="accountList"]::item, QTreeView[pfRole="accountList"]::item:hover, QTreeView[pfRole="accountList"]::item:selected {
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+/* ---------- Setup wizard ---------- */
+QWizard {
+    background: @bg@;
+}
+QWizard QLabel#qt_wizard_title {
+    color: @text@;
+    font-size: 15pt;
+    font-weight: 700;
+}
+QWizard QLabel#qt_wizard_subtitle {
+    color: @textMuted@;
+}
+QFrame[objectName^="pfChoiceCard"] {
+    background: @surface@;
+    border: 1px solid @border@;
+    border-radius: 10px;
+}
+QFrame[objectName^="pfChoiceCard"]:hover {
+    border-color: @primary@;
+}
+QFrame[objectName^="pfChoiceCard"] QRadioButton {
+    font-weight: 600;
+}
+
+/* ---------- Command link buttons (instance settings: "open global settings") ---------- */
+QCommandLinkButton {
+    background: @surface@;
+    border: 1px solid @border@;
+    border-radius: 10px;
+    padding: 10px 14px;
+    color: @text@;
+}
+QCommandLinkButton:hover {
+    border-color: @primary@;
+    background: @elevated@;
+}
+)QSS";
+
 }  // namespace
 
 QString PixelForgeTheme::id()
@@ -653,7 +799,7 @@ bool PixelForgeTheme::hasStyleSheet()
 QString PixelForgeTheme::appStyleSheet()
 {
     using namespace PixelForge::Tokens;
-    QString qss = QString::fromUtf8(s_styleSheet) + QString::fromUtf8(s_componentStyleSheet);
+    QString qss = QString::fromUtf8(s_styleSheet) + QString::fromUtf8(s_componentStyleSheet) + QString::fromUtf8(s_screenStyleSheet);
     const std::pair<const char*, QLatin1StringView> values[] = {
         { "@bg@", Background },
         { "@sidebar@", SidebarBackground },
@@ -674,6 +820,8 @@ QString PixelForgeTheme::appStyleSheet()
         { "@hoverWash@", HoverWash },
         { "@danger@", Danger },
         { "@success@", Success },
+        { "@warning@", Warning },
+        { "@primarySofter@", PrimarySofter },
     };
     for (const auto& [key, value] : values) {
         qss.replace(QLatin1StringView(key), value);

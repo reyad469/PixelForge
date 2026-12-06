@@ -881,6 +881,8 @@ SET(LAUNCHER_SOURCES
     ui/pixelforge/InstancePanel.h
     ui/pixelforge/Polish.cpp
     ui/pixelforge/Polish.h
+    ui/pixelforge/AccountCardDelegate.cpp
+    ui/pixelforge/AccountCardDelegate.h
 
     # Processes
     LaunchMode.h
