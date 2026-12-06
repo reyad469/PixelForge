@@ -730,6 +730,40 @@ QLabel[pfRole="warning"] {
     background: @bg@;
 }
 
+/* ---------- Instance window header ---------- */
+#pfInstanceWindowHeader {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #241B3D, stop:1 @sidebar@);
+    border-bottom: 1px solid @border@;
+}
+#pfInstanceWindowHeader QLabel {
+    background: transparent;
+}
+QLabel#pfInstanceStatus {
+    color: @textMuted@;
+    background: @hoverWash@;
+    border-radius: 9px;
+    padding: 1px 10px;
+}
+QLabel#pfInstanceStatus[running="true"] {
+    color: @success@;
+    background: rgba(74, 222, 128, 0.14);
+}
+
+/* ---------- Project info panel (mods, resource packs) ---------- */
+InfoFrame {
+    background: @surface@;
+    border: 1px solid @border@;
+    border-radius: 12px;
+}
+InfoFrame QLabel, InfoFrame QScrollArea, InfoFrame #scrollAreaWidgetContents_2 {
+    background: transparent;
+}
+InfoFrame QLabel#nameLabel {
+    color: @text@;
+    font-size: 11pt;
+    font-weight: 600;
+}
+
 /* ---------- Instance details: stat tiles ---------- */
 #pfInstanceStats {
     background: @surface@;

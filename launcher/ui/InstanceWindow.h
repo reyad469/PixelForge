@@ -37,6 +37,8 @@
 #pragma once
 
 #include <QMainWindow>
+
+class QLabel;
 #include <QSystemTrayIcon>
 #include <QToolButton>
 
@@ -95,4 +97,5 @@ class InstanceWindow : public QMainWindow, public BasePageContainer {
     QToolButton* m_launchButton = nullptr;
     QPushButton* m_restartButton = nullptr;
     QPushButton* m_killButton = nullptr;
+    QLabel* m_statusChip = nullptr;
 };

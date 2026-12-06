@@ -22,6 +22,7 @@ class QTreeView;
 class QLabel;
 class Setting;
 class QCheckBox;
+class QGroupBox;
 
 class LanguageSelectionWidget : public QWidget {
     Q_OBJECT
@@ -41,4 +42,5 @@ class LanguageSelectionWidget : public QWidget {
     QTreeView* m_languageView = nullptr;
     QLabel* m_helpUsLabel = nullptr;
     QCheckBox* m_formatCheckbox = nullptr;
+    QGroupBox* m_formatsCard = nullptr;
 };

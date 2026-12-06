@@ -1,6 +1,8 @@
 #include "LanguageSelectionWidget.h"
 
 #include <QCheckBox>
+#include <QFrame>
+#include <QGroupBox>
 #include <QHeaderView>
 #include <QLabel>
 #include <QTreeView>
@@ -22,7 +24,7 @@ LanguageSelectionWidget::LanguageSelectionWidget(QWidget* parent)
 
     m_languageView->setObjectName(QStringLiteral("languageView"));
     m_languageView->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    m_languageView->setAlternatingRowColors(true);
+    m_languageView->setAlternatingRowColors(false);
     m_languageView->setRootIsDecorated(false);
     m_languageView->setItemsExpandable(false);
     m_languageView->setWordWrap(true);
@@ -30,17 +32,30 @@ LanguageSelectionWidget::LanguageSelectionWidget(QWidget* parent)
     m_languageView->header()->setStretchLastSection(false);
     m_verticalLayout->addWidget(m_languageView);
 
-    m_helpUsLabel->setObjectName(QStringLiteral("helpUsLabel"));
-    m_helpUsLabel->setTextInteractionFlags(Qt::LinksAccessibleByMouse);
-    m_helpUsLabel->setOpenExternalLinks(true);
-    m_helpUsLabel->setWordWrap(true);
-    m_verticalLayout->addWidget(m_helpUsLabel);
-
+    // PixelForge: regional formats as a card under the list, translation help as a notice card
+    m_formatsCard = new QGroupBox(this);
+    m_formatsCard->setObjectName(QStringLiteral("formatsCard"));
+    auto* formatsLayout = new QVBoxLayout(m_formatsCard);
+    m_formatCheckbox->setParent(m_formatsCard);
     m_formatCheckbox->setObjectName(QStringLiteral("formatCheckbox"));
     m_formatCheckbox->setCheckState(APPLICATION->settings()->get("UseSystemLocale").toBool() ? Qt::Checked : Qt::Unchecked);
     connect(m_formatCheckbox, &QCheckBox::checkStateChanged, this,
             [this]() { APPLICATION->translations()->setUseSystemLocale(m_formatCheckbox->isChecked()); });
-    m_verticalLayout->addWidget(m_formatCheckbox);
+    formatsLayout->addWidget(m_formatCheckbox);
+    m_verticalLayout->addWidget(m_formatsCard);
+
+    auto* helpCard = new QFrame(this);
+    helpCard->setObjectName(QStringLiteral("pfNoticeCard"));
+    auto* helpLayout = new QVBoxLayout(helpCard);
+    helpLayout->setContentsMargins(16, 10, 16, 10);
+    m_helpUsLabel->setParent(helpCard);
+    m_helpUsLabel->setObjectName(QStringLiteral("helpUsLabel"));
+    m_helpUsLabel->setTextInteractionFlags(Qt::LinksAccessibleByMouse);
+    m_helpUsLabel->setOpenExternalLinks(true);
+    m_helpUsLabel->setWordWrap(true);
+    helpLayout->addWidget(m_helpUsLabel);
+    m_verticalLayout->addWidget(helpCard);
+    m_verticalLayout->setSpacing(12);
 
     auto* translations = APPLICATION->translations();
     auto index = translations->selectedIndex();
@@ -66,7 +81,8 @@ void LanguageSelectionWidget::retranslate()
     QString text = tr("Don't see your language or the quality is poor?<br/><a href=\"%1\">Help us with translations!</a>")
                        .arg(BuildConfig.TRANSLATIONS_URL);
     m_helpUsLabel->setText(text);
-    m_formatCheckbox->setText(tr("Use system regional standards"));
+    m_formatCheckbox->setText(tr("Use my system's date, time and number formats"));
+    m_formatsCard->setTitle(tr("Regional formats"));
 }
 
 void LanguageSelectionWidget::languageRowChanged(const QModelIndex& current, const QModelIndex& previous)
