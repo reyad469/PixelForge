@@ -445,7 +445,7 @@ QPalette PixelForgeTheme::colorScheme()
     palette.setColor(QPalette::Light, color(BorderStrong));
     palette.setColor(QPalette::Midlight, color(Border));
     palette.setColor(QPalette::Mid, color(Border));
-    palette.setColor(QPalette::Dark, color(Sidebar));
+    palette.setColor(QPalette::Dark, color(SidebarBackground));
     palette.setColor(QPalette::Shadow, Qt::black);
     palette.setColor(QPalette::Link, color(Secondary));
     palette.setColor(QPalette::LinkVisited, color(Secondary));
