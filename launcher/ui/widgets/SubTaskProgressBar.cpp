@@ -29,6 +29,8 @@ unique_qobject_ptr<SubTaskProgressBar> SubTaskProgressBar::create(QWidget* paren
 SubTaskProgressBar::SubTaskProgressBar(QWidget* parent) : QWidget(parent), ui(new Ui::SubTaskProgressBar)
 {
     ui->setupUi(this);
+    // PixelForge: slim bars; the status labels carry the numbers
+    ui->progressBar->setTextVisible(false);
 }
 SubTaskProgressBar::~SubTaskProgressBar()
 {

@@ -879,6 +879,8 @@ SET(LAUNCHER_SOURCES
     ui/pixelforge/PageHeader.h
     ui/pixelforge/InstancePanel.cpp
     ui/pixelforge/InstancePanel.h
+    ui/pixelforge/Polish.cpp
+    ui/pixelforge/Polish.h
 
     # Processes
     LaunchMode.h

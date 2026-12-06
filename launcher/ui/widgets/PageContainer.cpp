@@ -54,6 +54,7 @@
 
 #include "settings/SettingsObject.h"
 
+#include "ui/pixelforge/Polish.h"
 #include "ui/widgets/IconLabel.h"
 
 #include "Application.h"
@@ -88,6 +89,7 @@ PageContainer::PageContainer(BasePageProvider* pageProvider, QString defaultId, 
     for (auto* page : pages) {
         auto* widget = dynamic_cast<QWidget*>(page);
         widget->setParent(this);
+        PixelForge::polishLayouts(widget);
         page->stackIndex = m_pageStack->addWidget(widget);
         page->listIndex = counter;
         page->setParentContainer(this);

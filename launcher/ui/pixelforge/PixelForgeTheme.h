@@ -37,4 +37,5 @@ class PixelForgeTheme : public FusionTheme {
     double fadeAmount() override;
     QColor fadeColor() override;
     QStringList searchPaths() override;
+    LogColors logColorScheme() override;
 };

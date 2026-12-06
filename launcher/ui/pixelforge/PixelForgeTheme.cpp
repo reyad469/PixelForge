@@ -524,7 +524,104 @@ LogView, QPlainTextEdit#text {
     selection-background-color: @primarySoft@;
 }
 
-/* ---------- Progress ---------- */
+/* ---------- Settings sections: group boxes become cards with a heading above ---------- */
+QGroupBox {
+    background: @surface@;
+    border: 1px solid @border@;
+    border-radius: 12px;
+    margin-top: 26px;
+    padding: 10px 6px 6px 6px;
+}
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    left: 2px;
+    top: 0px;
+    padding: 0 0 6px 0;
+    color: @text@;
+    font-weight: 600;
+}
+QGroupBox QGroupBox {
+    background: @elevated@;
+}
+
+/* ---------- Tabs: segmented pills ---------- */
+QTabWidget::pane {
+    border: none;
+    border-top: 1px solid @border@;
+    top: -1px;
+    background: transparent;
+}
+QTabBar::tab {
+    background: transparent;
+    color: @textMuted@;
+    border: none;
+    border-radius: 8px;
+    padding: 7px 14px;
+    margin: 0 4px 8px 0;
+}
+QTabBar::tab:hover {
+    background: @hoverWash@;
+    color: @text@;
+}
+QTabBar::tab:selected {
+    background: @primarySoft@;
+    color: @text@;
+    font-weight: 600;
+    border: none;
+}
+
+/* ---------- Version and account lists: taller, airier rows ---------- */
+VersionListView::item {
+    padding: 8px 6px;
+}
+VersionListView::item:selected {
+    background: @primarySoft@;
+    color: @text@;
+}
+#pfEmbeddedAccounts VersionListView, #pfAccountsPage VersionListView {
+    margin: 12px 20px 20px 20px;
+}
+
+/* ---------- Check marks inside lists (mod lists, version lists) ---------- */
+QAbstractItemView::indicator {
+    width: 16px;
+    height: 16px;
+    background: @input@;
+    border: 1px solid @borderStrong@;
+    border-radius: 4px;
+}
+QAbstractItemView::indicator:checked {
+    background: @primary@;
+    border-color: @primary@;
+    image: url(theme:check.svg);
+}
+
+/* ---------- Progress and downloads ---------- */
+QProgressBar::chunk {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 @primary@, stop:1 @secondary@);
+}
+QLabel#globalStatusLabel {
+    color: @text@;
+    font-size: 11pt;
+    font-weight: 600;
+}
+QLabel#globalStatusDetailsLabel, QLabel#statusDetailsLabel {
+    color: @textMuted@;
+}
+QLabel#statusLabel {
+    color: @textMuted@;
+}
+SubTaskProgressBar QProgressBar {
+    max-height: 6px;
+    min-height: 6px;
+    border: none;
+    border-radius: 3px;
+}
+QScrollArea#taskProgressScrollArea, QWidget#taskProgressContainer {
+    background: transparent;
+    border: none;
+}
 QProgressBar[pfRole="thin"] {
     max-height: 4px;
     border: none;
@@ -625,4 +722,19 @@ QColor PixelForgeTheme::fadeColor()
 QStringList PixelForgeTheme::searchPaths()
 {
     return { QStringLiteral(":/pixelforge") };
+}
+
+LogColors PixelForgeTheme::logColorScheme()
+{
+    // Console colours tuned for the PixelForge console background
+    using namespace PixelForge::Tokens;
+    LogColors colors;
+    colors.foreground[MessageLevel::Launcher] = color(Secondary);
+    colors.foreground[MessageLevel::Debug] = color(TextFaint);
+    colors.foreground[MessageLevel::Trace] = color(TextFaint);
+    colors.foreground[MessageLevel::Warning] = color(Warning);
+    colors.foreground[MessageLevel::Error] = color(Danger);
+    colors.foreground[MessageLevel::Fatal] = color(Danger);
+    colors.background[MessageLevel::Fatal] = QColor(0x3A, 0x12, 0x1A);
+    return colors;
 }

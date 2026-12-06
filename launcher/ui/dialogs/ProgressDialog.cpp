@@ -66,6 +66,9 @@ std::tuple<int, int> map_int_zero_max(T current, T range_max, T range_min)
 ProgressDialog::ProgressDialog(QWidget* parent) : QDialog(parent), ui(new Ui::ProgressDialog)
 {
     ui->setupUi(this);
+    // PixelForge: roomier layout; colours and bar styles come from the stylesheet
+    ui->verticalLayout->setContentsMargins(24, 22, 24, 20);
+    ui->verticalLayout->setSpacing(12);
     ui->taskProgressScrollArea->setHidden(true);
     this->setWindowFlags(this->windowFlags() & ~Qt::WindowContextHelpButtonHint);
     setAttribute(Qt::WidgetAttribute::WA_QuitOnClose, true);
