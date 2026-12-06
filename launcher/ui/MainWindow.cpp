@@ -44,7 +44,10 @@
 
 #include "MainWindow.h"
 #include "ui/GuiUtil.h"
+#include "ui/pixelforge/InstancePanel.h"
+#include "ui/pixelforge/PageHeader.h"
 #include "ui/pixelforge/Sidebar.h"
+#include "ui/pages/global/AccountListPage.h"
 #include "ui_MainWindow.h"
 
 #include <QDir>
@@ -70,6 +73,8 @@
 #include <QProgressDialog>
 #include <QShortcut>
 #include <QStackedWidget>
+#include <QLineEdit>
+#include <QVBoxLayout>
 #include <QStatusBar>
 #include <QTextEdit>
 #include <QToolBar>
@@ -452,42 +457,107 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), ui(new Ui::MainWi
 
     connect(ui->actionUndoTrashInstance, &QAction::triggered, this, &MainWindow::undoTrashInstance);
 
-    // PixelForge: application shell. The original central widget (instance view + instance toolbar area)
-    // becomes the first page of a stack, and the main toolbar's actions move into the navigation sidebar.
-    // The QActions themselves are unchanged, so menus, shortcuts and enabled states keep working.
+    // PixelForge: application shell. The sidebar replaces the main toolbar; the library page shows a header with
+    // search, the instance card grid and a detail panel that replaces the instance toolbar; the accounts page embeds
+    // the account manager. All of it is driven by the existing QActions, so menus, shortcuts and states keep working.
     {
+        using namespace PixelForge;
         auto* shell = new QWidget(this);
         shell->setObjectName(QStringLiteral("pfShell"));
         auto* shellLayout = new QHBoxLayout(shell);
         shellLayout->setContentsMargins(0, 0, 0, 0);
         shellLayout->setSpacing(0);
 
-        m_sidebar = new PixelForge::Sidebar(shell);
+        m_sidebar = new Sidebar(shell);
         m_pages = new QStackedWidget(shell);
         m_pages->setObjectName(QStringLiteral("pfPages"));
-        m_pages->addWidget(takeCentralWidget());
         shellLayout->addWidget(m_sidebar);
         shellLayout->addWidget(m_pages, 1);
+
+        // Library page
+        auto* library = new QWidget(m_pages);
+        library->setObjectName(QStringLiteral("pfLibraryPage"));
+        auto* libraryLayout = new QVBoxLayout(library);
+        libraryLayout->setContentsMargins(0, 0, 0, 0);
+        libraryLayout->setSpacing(0);
+
+        m_libraryHeader = new PageHeader(tr("Library"), QString(), library);
+        auto* search = new QLineEdit(m_libraryHeader);
+        search->setObjectName(QStringLiteral("pfSearchField"));
+        search->setPlaceholderText(tr("Search instances"));
+        search->setClearButtonEnabled(true);
+        search->setMinimumWidth(220);
+        search->setMaximumWidth(320);
+        connect(search, &QLineEdit::textChanged, this, [this](const QString& text) {
+            proxymodel->setFilterCaseSensitivity(Qt::CaseInsensitive);
+            proxymodel->setFilterFixedString(text);
+        });
+        m_libraryHeader->addTrailingWidget(search);
+        libraryLayout->addWidget(m_libraryHeader);
+
+        auto updateInstanceCount = [this] {
+            const int count = APPLICATION->instances()->rowCount(QModelIndex());
+            m_libraryHeader->setSubtitle(count == 0 ? tr("No instances yet") : tr("%n instance(s)", nullptr, count));
+        };
+        connect(APPLICATION->instances(), &QAbstractItemModel::rowsInserted, this, updateInstanceCount);
+        connect(APPLICATION->instances(), &QAbstractItemModel::rowsRemoved, this, updateInstanceCount);
+        connect(APPLICATION->instances(), &QAbstractItemModel::modelReset, this, updateInstanceCount);
+        updateInstanceCount();
+
+        // The original central widget holds the instance grid; the detail panel goes to its right
+        QWidget* instanceArea = takeCentralWidget();
+        ui->horizontalLayout->setContentsMargins(0, 0, 0, 0);
+        ui->horizontalLayout->setSpacing(0);
+        m_instancePanel = new InstancePanel(instanceArea);
+        m_changeIconButton->setIconSize(QSize(96, 96));
+        m_instancePanel->setHeaderWidgets(m_changeIconButton, m_nameLabel);
+        m_instancePanel->setLaunchAction(ui->actionLaunchInstance, ui->actionKillInstance);
+        m_instancePanel->addSection(tr("MANAGE"));
+        m_instancePanel->addPanelAction(ui->actionEditInstance);
+        m_instancePanel->addPanelAction(ui->actionViewSelectedInstFolder);
+        m_instancePanel->addPanelAction(ui->actionChangeInstGroup);
+        m_instancePanel->addPanelAction(ui->actionCopyInstance);
+        m_instancePanel->addPanelAction(ui->actionExportInstance);
+        m_instancePanel->addPanelAction(ui->actionCreateInstanceShortcut);
+        m_instancePanel->addDangerAction(ui->actionDeleteInstance);
+        ui->horizontalLayout->addWidget(m_instancePanel);
+        libraryLayout->addWidget(instanceArea, 1);
+        m_pages->addWidget(library);
+
+        // Accounts page: the account manager, embedded in the shell
+        auto* accountsPage = new QWidget(m_pages);
+        accountsPage->setObjectName(QStringLiteral("pfAccountsPage"));
+        auto* accountsLayout = new QVBoxLayout(accountsPage);
+        accountsLayout->setContentsMargins(0, 0, 0, 0);
+        accountsLayout->setSpacing(0);
+        accountsLayout->addWidget(new PageHeader(tr("Accounts"), tr("Microsoft accounts and offline profiles"), accountsPage));
+        auto* accountList = new AccountListPage(accountsPage);
+        accountList->setObjectName(QStringLiteral("pfEmbeddedAccounts"));
+        accountsLayout->addWidget(accountList, 1);
+        m_pages->addWidget(accountsPage);
+
         setCentralWidget(shell);
 
-        m_instancesPageAction = new QAction(QIcon::fromTheme("minecraft"), tr("Instances"), this);
+        // Navigation
+        auto* pageGroup = new QActionGroup(this);
+        pageGroup->setExclusive(true);
+        m_instancesPageAction = new QAction(QIcon::fromTheme("minecraft"), tr("Library"), pageGroup);
         m_instancesPageAction->setCheckable(true);
         m_instancesPageAction->setChecked(true);
         connect(m_instancesPageAction, &QAction::triggered, this, [this] {
-            m_instancesPageAction->setChecked(true);
             m_pages->setCurrentIndex(0);
             view->setFocus();
         });
-
-        auto* accountsAction = new QAction(QIcon::fromTheme("accounts"), tr("Accounts"), this);
-        accountsAction->setToolTip(tr("Manage your Minecraft accounts"));
-        connect(accountsAction, &QAction::triggered, this, &MainWindow::on_actionManageAccounts_triggered);
+        m_accountsPageAction = new QAction(QIcon::fromTheme("accounts"), tr("Accounts"), pageGroup);
+        m_accountsPageAction->setCheckable(true);
+        m_accountsPageAction->setToolTip(tr("Manage your Minecraft accounts"));
+        connect(m_accountsPageAction, &QAction::triggered, this, [this] { m_pages->setCurrentIndex(1); });
 
         m_sidebar->addPrimary(ui->actionAddInstance);
-        m_sidebar->addSection(tr("LIBRARY"));
+        m_sidebar->addSection(tr("PLAY"));
         m_sidebar->addItem(m_instancesPageAction);
+        m_sidebar->addItem(m_accountsPageAction);
         m_sidebar->addSection(tr("LAUNCHER"));
-        m_sidebar->addItem(accountsAction);
         m_sidebar->addItem(ui->actionSettings);
         m_sidebar->addItem(ui->actionFoldersButton);
         m_sidebar->addItem(ui->actionHelpButton);
@@ -495,8 +565,12 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), ui(new Ui::MainWi
         m_sidebar->addStretch();
         m_sidebar->addAccount(ui->actionAccountsButton);
 
-        // The sidebar replaces the main toolbar; take it out of the dock layout so restoreState() cannot show it again
+        // The sidebar and detail panel replace both toolbars; take them out of the dock layout so restoreState()
+        // cannot show them again
         removeToolBar(ui->mainToolBar);
+        removeToolBar(ui->instanceToolBar);
+        ui->instanceToolBar->toggleViewAction()->setVisible(false);
+        ui->actionLockToolbars->setVisible(false);
     }
 
     setSelectedInstanceById(APPLICATION->settings()->get("SelectedInstance").toString());
@@ -1833,6 +1907,9 @@ void MainWindow::instanceChanged(const QModelIndex& current, [[maybe_unused]] co
         ui->actionExportInstance->setEnabled(m_selectedInstance->canExport());
         m_nameLabel->setText(m_selectedInstance->name());
         m_statusLeft->setText(m_selectedInstance->getStatusbarDescription());
+        if (m_instancePanel) {
+            m_instancePanel->setDescription(m_selectedInstance->getStatusbarDescription());
+        }
         updateStatusCenter();
         updateInstanceToolIcon(m_selectedInstance->iconKey());
 
@@ -1935,6 +2012,9 @@ void MainWindow::setInstanceActionsEnabled(bool enabled)
     ui->actionDeleteInstance->setEnabled(enabled);
     ui->actionCopyInstance->setEnabled(enabled);
     ui->actionCreateInstanceShortcut->setEnabled(enabled);
+    if (m_instancePanel) {
+        m_instancePanel->setHasInstance(enabled);
+    }
 }
 
 void MainWindow::refreshCurrentInstance()

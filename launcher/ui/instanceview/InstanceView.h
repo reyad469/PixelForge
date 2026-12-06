@@ -36,6 +36,7 @@
 #pragma once
 
 #include <QCache>
+#include <QPersistentModelIndex>
 #include <QLineEdit>
 #include <QListView>
 #include <QScrollBar>
@@ -101,6 +102,7 @@ class InstanceView : public QAbstractItemView {
     void mouseMoveEvent(QMouseEvent* event) override;
     void mouseReleaseEvent(QMouseEvent* event) override;
     void mouseDoubleClickEvent(QMouseEvent* event) override;
+    void leaveEvent(QEvent* event) override;
     void paintEvent(QPaintEvent* event) override;
     void resizeEvent(QResizeEvent* event) override;
 
@@ -120,12 +122,14 @@ class InstanceView : public QAbstractItemView {
     visibilityFunction m_fVisibility;
 
     // geometry
-    int m_leftMargin = 5;
-    int m_rightMargin = 5;
-    int m_bottomMargin = 5;
-    int m_categoryMargin = 5;
-    int m_spacing = 5;
-    int m_itemWidth = 100;
+    // PixelForge card grid geometry
+    int m_leftMargin = 20;
+    int m_rightMargin = 20;
+    int m_bottomMargin = 20;
+    int m_categoryMargin = 8;
+    int m_spacing = 16;
+    int m_itemWidth = 176;
+    QPersistentModelIndex m_hoverIndex;
     int m_currentItemsPerRow = -1;
     int m_currentCursorColumn = -1;
     mutable QCache<int, QRect> m_geometryCache;

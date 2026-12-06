@@ -62,6 +62,8 @@ class InstanceTask;
 class QStackedWidget;
 
 namespace PixelForge {
+class InstancePanel;
+class PageHeader;
 class Sidebar;
 }
 
@@ -256,6 +258,9 @@ class MainWindow : public QMainWindow {
     PixelForge::Sidebar* m_sidebar = nullptr;
     QStackedWidget* m_pages = nullptr;
     QAction* m_instancesPageAction = nullptr;
+    QAction* m_accountsPageAction = nullptr;
+    PixelForge::InstancePanel* m_instancePanel = nullptr;
+    PixelForge::PageHeader* m_libraryHeader = nullptr;
     InstanceProxyModel* proxymodel = nullptr;
     QToolButton* newsLabel = nullptr;
     QLabel* m_statusLeft = nullptr;

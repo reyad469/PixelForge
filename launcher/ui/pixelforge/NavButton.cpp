@@ -91,6 +91,27 @@ void NavButton::setVariant(Variant variant)
     update();
 }
 
+void NavButton::setItemHeight(int height)
+{
+    m_itemHeight = height;
+    updateGeometry();
+    update();
+}
+
+void NavButton::setCentered(bool centered)
+{
+    m_centered = centered;
+    update();
+}
+
+int NavButton::itemHeight() const
+{
+    if (m_itemHeight > 0) {
+        return m_itemHeight;
+    }
+    return m_variant == Variant::Account ? AccountItemHeight : ItemHeight;
+}
+
 void NavButton::setCompact(bool compact)
 {
     if (m_compact == compact) {
@@ -104,7 +125,7 @@ void NavButton::setCompact(bool compact)
 
 QSize NavButton::sizeHint() const
 {
-    const int height = m_variant == Variant::Account ? AccountItemHeight : ItemHeight;
+    const int height = itemHeight();
     if (m_compact) {
         return { height, height };
     }
@@ -115,7 +136,7 @@ QSize NavButton::sizeHint() const
 
 QSize NavButton::minimumSizeHint() const
 {
-    const int height = m_variant == Variant::Account ? AccountItemHeight : ItemHeight;
+    const int height = itemHeight();
     return { height, height };
 }
 
@@ -142,7 +163,7 @@ void NavButton::onClicked()
     if (!m_action) {
         return;
     }
-    if (QMenu* menu = m_action->menu()) {
+    if (QMenu* menu = m_action->menu(); menu && m_menuOnClick) {
         // Open the action's menu to the right of the sidebar item
         const QPoint anchor = mapToGlobal(QPoint(width() + Tokens::Space1, 0));
         menu->popup(anchor);
@@ -191,6 +212,11 @@ void NavButton::paintEvent(QPaintEvent*)
             fill = color(PrimaryPressed);
         }
         textColor = Qt::white;
+    } else if (m_variant == Variant::Danger) {
+        QColor danger = color(Danger);
+        danger.setAlpha(static_cast<int>(20 + 40 * m_hover));
+        fill = danger;
+        textColor = color(Danger);
     } else {
         QColor hoverFill(255, 255, 255, 13);
         QColor checkedFill = color(Primary);
@@ -227,8 +253,18 @@ void NavButton::paintEvent(QPaintEvent*)
     // Icon
     const int iconSize = m_variant == Variant::Account ? AccountIconSize : IconSize;
     QRect iconRect(0, (height() - iconSize) / 2, iconSize, iconSize);
+    QFont labelFont = font();
+    if (m_variant != Variant::Normal || isChecked()) {
+        labelFont.setWeight(QFont::DemiBold);
+    }
+    if (m_centered && m_variant == Variant::Primary) {
+        labelFont.setPointSizeF(labelFont.pointSizeF() + 1.5);
+    }
     if (m_compact) {
         iconRect.moveLeft((width() - iconSize) / 2);
+    } else if (m_centered) {
+        const int contentWidth = iconSize + IconTextGap + QFontMetrics(labelFont).horizontalAdvance(text());
+        iconRect.moveLeft(qMax(PaddingX, (width() - contentWidth) / 2));
     } else {
         iconRect.moveLeft(PaddingX);
     }
@@ -238,10 +274,6 @@ void NavButton::paintEvent(QPaintEvent*)
 
     // Label
     if (!m_compact) {
-        QFont labelFont = font();
-        if (m_variant != Variant::Normal || isChecked()) {
-            labelFont.setWeight(QFont::DemiBold);
-        }
         painter.setFont(labelFont);
         painter.setPen(textColor);
         const int textLeft = iconRect.right() + 1 + IconTextGap;
@@ -250,7 +282,7 @@ void NavButton::paintEvent(QPaintEvent*)
         painter.drawText(textRect, Qt::AlignVCenter | Qt::AlignLeft, elided);
 
         // Menu hint
-        if (m_action && m_action->menu() && m_variant != Variant::Primary) {
+        if (m_action && m_action->menu() && m_menuOnClick && m_variant != Variant::Primary) {
             painter.setPen(QPen(color(TextFaint), 1.4, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
             const qreal cx = width() - PaddingX - 3.0;
             const qreal cy = height() / 2.0;

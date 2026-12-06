@@ -32,7 +32,7 @@ class NavButton : public QAbstractButton {
     Q_OBJECT
 
    public:
-    enum class Variant { Normal, Primary, Account };
+    enum class Variant { Normal, Primary, Account, Danger };
 
     explicit NavButton(QWidget* parent = nullptr);
 
@@ -41,6 +41,12 @@ class NavButton : public QAbstractButton {
     QAction* action() const { return m_action; }
 
     void setVariant(Variant variant);
+    //! When false, clicking always triggers the action, even if it has a menu (use a separate button for the menu)
+    void setMenuOnClick(bool menuOnClick) { m_menuOnClick = menuOnClick; }
+    //! Fixed height in px; 0 uses the variant default
+    void setItemHeight(int height);
+    //! Centre icon and label (used for large call-to-action buttons)
+    void setCentered(bool centered);
     void setCompact(bool compact);
     bool isCompact() const { return m_compact; }
 
@@ -55,11 +61,15 @@ class NavButton : public QAbstractButton {
    private:
     void syncFromAction();
     void onClicked();
+    int itemHeight() const;
     void animateHover(bool hovered);
 
     QPointer<QAction> m_action;
     Variant m_variant = Variant::Normal;
     bool m_compact = false;
+    bool m_menuOnClick = true;
+    bool m_centered = false;
+    int m_itemHeight = 0;
     qreal m_hover = 0.0;
     QVariantAnimation* m_hoverAnimation = nullptr;
 };

@@ -48,6 +48,7 @@
 #include "InstanceList.h"
 #include "InstanceView.h"
 #include "icons/IconList.h"
+#include "ui/pixelforge/Tokens.h"
 
 VisualGroup::VisualGroup(QString text, InstanceView* view) : view(view), text(std::move(text)), collapsed(false) {}
 
@@ -73,7 +74,7 @@ void VisualGroup::update()
             if (currentRow >= rows.size()) {
                 currentRow = rows.size() - 1;
             }
-            offsetFromTop += maxRowHeight + 5;
+            offsetFromTop += maxRowHeight + view->spacing();
             positionInRow = 0;
             maxRowHeight = 0;
         }
@@ -149,24 +150,25 @@ void VisualGroup::drawHeader(QPainter* painter, const QStyleOptionViewItem& opti
     bool hasIcon = !iconKey.isEmpty();
 
     QRect optRect = option.rect;
-    optRect.setTop(optRect.top() + 7);
+    optRect.setTop(optRect.top() + 13);
     QFont font(QApplication::font());
     font.setBold(true);
+    font.setCapitalization(QFont::AllUppercase);
+    font.setLetterSpacing(QFont::AbsoluteSpacing, 0.6);
     const QFontMetrics fontMetrics = QFontMetrics(font);
     painter->setFont(font);
 
     QPen pen;
     pen.setWidth(2);
-    QColor penColor = option.palette.text().color();
-    penColor.setAlphaF(0.6f);
+    QColor penColor = PixelForge::Tokens::color(PixelForge::Tokens::TextMuted);
     pen.setColor(penColor);
     painter->setPen(pen);
     painter->setRenderHint(QPainter::Antialiasing);
 
     // sizes and offsets, to keep things consistent below
-    const int arrowOffsetLeft = fontMetrics.height() / 2 + 7;
-    const int iconOffsetLeft = arrowOffsetLeft * 2;
-    const int textOffsetLeft = hasIcon ? iconOffsetLeft * 2 - fontMetrics.height() / 2 : iconOffsetLeft;
+    const int arrowOffsetLeft = optRect.left() + 6;
+    const int iconOffsetLeft = arrowOffsetLeft + fontMetrics.height();
+    const int textOffsetLeft = hasIcon ? iconOffsetLeft + static_cast<int>(fontMetrics.height() * 1.2) + 6 : iconOffsetLeft;
     const int centerHeight = optRect.top() + fontMetrics.height() / 2;
     const int iconSize = fontMetrics.height() * 1.2;
     const QString& textToDraw = text.isEmpty() ? QObject::tr("Ungrouped") : text;
@@ -220,12 +222,11 @@ void VisualGroup::drawHeader(QPainter* painter, const QStyleOptionViewItem& opti
 
     // BEGIN: horizontal line
     {
-        penColor.setAlphaF(0.05f);
+        penColor = PixelForge::Tokens::color(PixelForge::Tokens::Border);
         pen.setColor(penColor);
         painter->setPen(pen);
         // startPoint is left + arrow + text + space
-        const int startPoint = optRect.left() + fontMetrics.height() +
-                               fontMetrics.size(Qt::AlignLeft | Qt::AlignVCenter, textToDraw).width() + 20 + (hasIcon ? iconSize + 3 : 0);
+        const int startPoint = textOffsetLeft + fontMetrics.size(Qt::AlignLeft | Qt::AlignVCenter, textToDraw).width() + 12;
         painter->setRenderHint(QPainter::Antialiasing, false);
         QPolygon polygon;
         // for some reason the height (yPos) doesn't look centered, so we are adding 1 to the center height
@@ -248,7 +249,7 @@ int VisualGroup::headerHeight()
     QFontMetrics fontMetrics(font);
 
     const int height = fontMetrics.height() + 1 /* 1 pixel-width gradient */
-                       + 11 /* top and bottom separation */;
+                       + 23 /* top and bottom separation */;
     return height;
     /*
     int raw = view->viewport()->fontMetrics().height() + 4;

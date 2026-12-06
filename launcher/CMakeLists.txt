@@ -875,6 +875,10 @@ SET(LAUNCHER_SOURCES
     ui/pixelforge/NavButton.h
     ui/pixelforge/Sidebar.cpp
     ui/pixelforge/Sidebar.h
+    ui/pixelforge/PageHeader.cpp
+    ui/pixelforge/PageHeader.h
+    ui/pixelforge/InstancePanel.cpp
+    ui/pixelforge/InstancePanel.h
 
     # Processes
     LaunchMode.h

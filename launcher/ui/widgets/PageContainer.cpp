@@ -49,6 +49,7 @@
 #include <QStackedLayout>
 #include <QStyledItemDelegate>
 #include <QUrl>
+#include <QVBoxLayout>
 #include <utility>
 
 #include "settings/SettingsObject.h"
@@ -156,31 +157,34 @@ void PageContainer::refreshContainer()
 
 void PageContainer::createUI()
 {
+    // PixelForge layout: a navigation column on the left, then a header, the page and the buttons on the right
     m_pageStack = new QStackedLayout;
     m_pageList = new PageView;
     m_header = new QLabel();
+    m_header->setProperty("pfRole", QStringLiteral("pageTitle"));
 
-    QFont headerLabelFont = m_header->font();
-    headerLabelFont.setBold(true);
-    const int pointSize = headerLabelFont.pointSize();
-    if (pointSize > 0) {
-        headerLabelFont.setPointSize(pointSize + 2);
-    }
-    m_header->setFont(headerLabelFont);
+    auto* nav = new QWidget(this);
+    nav->setObjectName(QStringLiteral("pfPageNav"));
+    nav->setAttribute(Qt::WA_StyledBackground, true);
+    auto* navLayout = new QVBoxLayout(nav);
+    navLayout->setContentsMargins(0, 12, 0, 12);
+    navLayout->setSpacing(0);
+    navLayout->addWidget(m_pageList);
 
     auto* headerHLayout = new QHBoxLayout;
     headerHLayout->addWidget(m_header);
-    headerHLayout->setContentsMargins(0, 6, 0, 0);
+    headerHLayout->setContentsMargins(24, 18, 24, 10);
 
-    m_pageStack->setContentsMargins(0, 0, 0, 0);
+    m_pageStack->setContentsMargins(24, 4, 24, 12);
     m_pageStack->addWidget(new QWidget(this));
 
     m_layout = new QGridLayout;
     m_layout->addLayout(headerHLayout, 0, 1, 1, 1);
-    m_layout->addWidget(m_pageList, 0, 0, 3, 1);
+    m_layout->addWidget(nav, 0, 0, 3, 1);
     m_layout->addLayout(m_pageStack, 1, 1, 1, 1);
     m_layout->setColumnStretch(1, 4);
     m_layout->setContentsMargins(0, 0, 0, 0);
+    m_layout->setSpacing(0);
     setLayout(m_layout);
 }
 
@@ -195,14 +199,34 @@ void PageContainer::retranslate()
     }
 }
 
+namespace {
+// Footer bar for dialog buttons, separated from the page by a hairline (see "pfPageFooter" in the stylesheet)
+QWidget* makeFooter(QWidget* parent, QHBoxLayout*& layout)
+{
+    auto* footer = new QWidget(parent);
+    footer->setObjectName(QStringLiteral("pfPageFooter"));
+    footer->setAttribute(Qt::WA_StyledBackground, true);
+    layout = new QHBoxLayout(footer);
+    layout->setContentsMargins(24, 12, 24, 14);
+    return footer;
+}
+}  // namespace
+
 void PageContainer::addButtons(QWidget* buttons)
 {
-    m_layout->addWidget(buttons, 2, 1, 1, 2);
+    QHBoxLayout* layout = nullptr;
+    QWidget* footer = makeFooter(this, layout);
+    buttons->setContentsMargins(0, 0, 0, 0);
+    layout->addWidget(buttons);
+    m_layout->addWidget(footer, 2, 1, 1, 2);
 }
 
 void PageContainer::addButtons(QLayout* buttons)
 {
-    m_layout->addLayout(buttons, 2, 1, 1, 2);
+    QHBoxLayout* layout = nullptr;
+    QWidget* footer = makeFooter(this, layout);
+    layout->addLayout(buttons);
+    m_layout->addWidget(footer, 2, 1, 1, 2);
 }
 
 void PageContainer::useSidebarStyle(bool sidebar)

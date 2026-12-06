@@ -49,6 +49,7 @@
 #include <QtMath>
 
 #include "VisualGroup.h"
+#include "ui/pixelforge/Tokens.h"
 #include "ui/themes/CatPainter.h"
 #include "ui/themes/ThemeManager.h"
 
@@ -61,6 +62,8 @@ InstanceView::InstanceView(QWidget* parent) : QAbstractItemView(parent)
     setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
     setAcceptDrops(true);
     setAutoScroll(true);
+    setMouseTracking(true);
+    viewport()->setMouseTracking(true);
     setPaintCat(APPLICATION->settings()->get("TheCat").toBool());
     connect(verticalScrollBar(), &QScrollBar::valueChanged, viewport(), QOverload<>::of(&QWidget::update));
     connect(horizontalScrollBar(), &QScrollBar::valueChanged, viewport(), QOverload<>::of(&QWidget::update));
@@ -247,7 +250,7 @@ QString InstanceView::groupNameAt(const QPoint& point)
 
 int InstanceView::calculateItemsPerRow() const
 {
-    return qFloor((qreal)(contentWidth()) / (qreal)(itemWidth() + m_spacing));
+    return qMax(1, qFloor((qreal)(contentWidth() + m_spacing) / (qreal)(itemWidth() + m_spacing)));
 }
 
 int InstanceView::contentWidth() const
@@ -306,9 +309,27 @@ void InstanceView::mousePressEvent(QMouseEvent* event)
     }
 }
 
+void InstanceView::leaveEvent(QEvent* event)
+{
+    if (m_hoverIndex.isValid()) {
+        m_hoverIndex = QPersistentModelIndex();
+        viewport()->update();
+    }
+    QAbstractItemView::leaveEvent(event);
+}
+
 void InstanceView::mouseMoveEvent(QMouseEvent* event)
 {
     executeDelayedItemsLayout();
+
+    // Track the hovered card for the hover state
+    if (state() == NoState) {
+        const QPersistentModelIndex hovered(indexAt(event->pos()));
+        if (hovered != m_hoverIndex) {
+            m_hoverIndex = hovered;
+            viewport()->update();
+        }
+    }
 
     QPoint topLeft;
     QPoint visualPos = event->pos();
@@ -457,43 +478,38 @@ void InstanceView::paintEvent([[maybe_unused]] QPaintEvent* event)
     option.widget = this;
 
     if (model()->rowCount() == 0) {
+        // PixelForge empty state: a centred card with a short call to action
+        using namespace PixelForge::Tokens;
         painter.save();
-        QString emptyString = tr("Welcome!") + "\n" + tr("Click \"Add Instance\" to get started.");
-
-        // calculate the rect for the overlay
         painter.setRenderHint(QPainter::Antialiasing, true);
-        QFont font("sans", 20);
-        font.setBold(true);
-
-        QRect bounds = viewport()->geometry();
-        bounds.moveTop(0);
-        auto innerBounds = bounds;
-        innerBounds.adjust(10, 10, -10, -10);
-
-        QColor background = QApplication::palette().color(QPalette::WindowText);
-        QColor foreground = QApplication::palette().color(QPalette::Base);
-        foreground.setAlpha(190);
-        painter.setFont(font);
-        auto fontMetrics = painter.fontMetrics();
-        auto textRect = fontMetrics.boundingRect(innerBounds, Qt::AlignHCenter | Qt::TextWordWrap, emptyString);
-        textRect.moveCenter(bounds.center());
-
-        auto wrapRect = textRect;
-        wrapRect.adjust(-10, -10, 10, 10);
-
-        // check if we are allowed to draw in our area
-        if (!event->rect().intersects(wrapRect)) {
+        const QRect bounds = viewport()->rect();
+        const QSize cardSize(qMin(420, bounds.width() - 40), 190);
+        QRect cardRect(QPoint(0, 0), cardSize);
+        cardRect.moveCenter(bounds.center());
+        if (!event->rect().intersects(cardRect)) {
+            painter.restore();
             return;
         }
+        painter.setPen(QPen(color(Border), 1.0));
+        painter.setBrush(color(Surface));
+        painter.drawRoundedRect(QRectF(cardRect).adjusted(0.5, 0.5, -0.5, -0.5), RadiusLarge, RadiusLarge);
 
-        painter.setBrush(QBrush(background));
-        painter.setPen(foreground);
-        painter.drawRoundedRect(wrapRect, 5.0, 5.0);
+        const QRect logoRect(cardRect.center().x() - 24, cardRect.top() + 24, 48, 48);
+        QIcon(QStringLiteral(":/pixelforge/logo.svg")).paint(&painter, logoRect);
 
-        painter.setPen(foreground);
-        painter.setFont(font);
-        painter.drawText(textRect, Qt::AlignHCenter | Qt::TextWordWrap, emptyString);
+        QFont titleFont = font();
+        titleFont.setPointSizeF(titleFont.pointSizeF() + 4);
+        titleFont.setWeight(QFont::DemiBold);
+        painter.setFont(titleFont);
+        painter.setPen(color(Text));
+        const QRect titleRect(cardRect.left() + 20, logoRect.bottom() + 14, cardRect.width() - 40, QFontMetrics(titleFont).height());
+        painter.drawText(titleRect, Qt::AlignCenter, tr("Your library is empty"));
 
+        painter.setFont(font());
+        painter.setPen(color(TextMuted));
+        const QRect bodyRect(cardRect.left() + 20, titleRect.bottom() + 8, cardRect.width() - 40, cardRect.bottom() - titleRect.bottom() - 20);
+        painter.drawText(bodyRect, Qt::AlignHCenter | Qt::AlignTop | Qt::TextWordWrap,
+                         tr("Create a new instance or import a modpack with \"New Instance\" to get started."));
         painter.restore();
         return;
     }
@@ -527,6 +543,7 @@ void InstanceView::paintEvent([[maybe_unused]] QPaintEvent* event)
             option.state &= ~QStyle::State_Selected;
         }
         option.state |= (index == currentIndex()) ? QStyle::State_HasFocus : QStyle::State_None;
+        option.state.setFlag(QStyle::State_MouseOver, index == m_hoverIndex);
         if (!(flags & Qt::ItemIsEnabled)) {
             option.state &= ~QStyle::State_Enabled;
         }
@@ -711,7 +728,7 @@ QRect InstanceView::geometryRect(const QModelIndex& index) const
 
     QRect out;
     out.setTop(cat->verticalPosition() + cat->headerHeight() + 5 + cat->rowTopOf(index));
-    out.setLeft(m_spacing + x * (itemWidth() + m_spacing));
+    out.setLeft(m_leftMargin + x * (itemWidth() + m_spacing));
     out.setSize(itemDelegate()->sizeHint(option, index));
     m_geometryCache.insert(row, new QRect(out));
     return out;

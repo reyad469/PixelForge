@@ -376,6 +376,161 @@ QLabel[pfRole="title"] {
 }
 )QSS";
 
+// PixelForge component styles (kept separate from the base widget styles above; MSVC limits literal length)
+constexpr auto s_componentStyleSheet = R"QSS(
+/* ---------- Text roles ---------- */
+QLabel[pfRole="pageTitle"] {
+    color: @text@;
+    font-size: 16pt;
+    font-weight: 700;
+}
+QLabel[pfRole="section"] {
+    color: @textFaint@;
+    font-size: 8pt;
+    font-weight: 600;
+    padding: 4px 4px 2px 4px;
+}
+QLabel[pfRole="danger"] {
+    color: @danger@;
+}
+QLabel[pfRole="success"] {
+    color: @success@;
+}
+
+/* ---------- Check boxes and radio buttons ---------- */
+QCheckBox::indicator, QRadioButton::indicator, QGroupBox::indicator {
+    width: 16px;
+    height: 16px;
+    background: @input@;
+    border: 1px solid @borderStrong@;
+}
+QCheckBox::indicator, QGroupBox::indicator {
+    border-radius: 4px;
+}
+QRadioButton::indicator {
+    border-radius: 9px;
+}
+QCheckBox::indicator:hover, QRadioButton::indicator:hover, QGroupBox::indicator:hover {
+    border-color: @secondary@;
+}
+QCheckBox::indicator:checked, QGroupBox::indicator:checked {
+    background: @primary@;
+    border-color: @primary@;
+    image: url(theme:check.svg);
+}
+QCheckBox::indicator:indeterminate {
+    background: @primarySoft@;
+    border-color: @primary@;
+}
+QRadioButton::indicator:checked {
+    border: 5px solid @primary@;
+    background: @text@;
+}
+QCheckBox::indicator:disabled, QRadioButton::indicator:disabled {
+    background: @surface@;
+    border-color: @border@;
+}
+
+/* ---------- Shell: headers, panels and navigation ---------- */
+#pfPages, #pfLibraryPage, #pfAccountsPage, #pfPageHeader {
+    background: @bg@;
+}
+#pfSearchField {
+    background: @input@ url(theme:search.svg) no-repeat;
+    background-position: left center;
+    background-origin: content;
+    padding: 7px 10px 7px 30px;
+    border-radius: 17px;
+}
+#pfInstancePanelScroll, #pfInstancePanelBody {
+    background: transparent;
+}
+#pfHeroCard {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #2A2045, stop:1 @surface@);
+    border: 1px solid @border@;
+    border-radius: 12px;
+}
+#pfHeroCard QToolButton#changeIconButton {
+    background: transparent;
+    border: none;
+    padding: 4px;
+}
+#pfHeroCard QToolButton#changeIconButton:hover {
+    background: @hoverWash@;
+}
+#pfHeroCard QLabel, #pfHeroCard QLineEdit {
+    background: transparent;
+}
+EditableLabel#nameLabel QLabel {
+    color: @text@;
+    font-size: 13pt;
+    font-weight: 700;
+    qproperty-alignment: AlignCenter;
+}
+
+/* ---------- Paged dialogs: settings, instance editor, new instance ---------- */
+#pfPageNav {
+    background: @sidebar@;
+    border-right: 1px solid @border@;
+}
+#pfPageNavList, #pfPageNavList::item {
+    background: transparent;
+    border: none;
+}
+#pfPageFooter {
+    background: @sidebar@;
+    border-top: 1px solid @border@;
+}
+
+/* ---------- Command bars (page toolbars) ---------- */
+WideBar {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid @border@;
+    padding: 4px 8px 8px 8px;
+    spacing: 4px;
+}
+WideBar QToolButton {
+    padding: 6px 10px;
+    border-radius: 6px;
+    color: @text@;
+}
+WideBar QToolButton:hover {
+    background: @elevated@;
+}
+WideBar QToolButton::menu-button {
+    border: none;
+    width: 16px;
+}
+
+/* ---------- Dialogs and message boxes ---------- */
+QDialogButtonBox QPushButton {
+    min-width: 84px;
+}
+QMessageBox QLabel#qt_msgbox_label {
+    color: @text@;
+    font-size: 10pt;
+    font-weight: 600;
+}
+QMessageBox QLabel#qt_msgbox_informativelabel {
+    color: @textMuted@;
+}
+
+/* ---------- Logs and consoles ---------- */
+LogView, QPlainTextEdit#text {
+    background: #0E0C16;
+    border: 1px solid @border@;
+    border-radius: 8px;
+    selection-background-color: @primarySoft@;
+}
+
+/* ---------- Progress ---------- */
+QProgressBar[pfRole="thin"] {
+    max-height: 4px;
+    border: none;
+}
+)QSS";
+
 }  // namespace
 
 QString PixelForgeTheme::id()
@@ -401,7 +556,7 @@ bool PixelForgeTheme::hasStyleSheet()
 QString PixelForgeTheme::appStyleSheet()
 {
     using namespace PixelForge::Tokens;
-    QString qss = QString::fromUtf8(s_styleSheet);
+    QString qss = QString::fromUtf8(s_styleSheet) + QString::fromUtf8(s_componentStyleSheet);
     const std::pair<const char*, QLatin1StringView> values[] = {
         { "@bg@", Background },
         { "@sidebar@", SidebarBackground },
@@ -420,6 +575,8 @@ QString PixelForgeTheme::appStyleSheet()
         { "@border@", Border },
         { "@borderStrong@", BorderStrong },
         { "@hoverWash@", HoverWash },
+        { "@danger@", Danger },
+        { "@success@", Success },
     };
     for (const auto& [key, value] : values) {
         qss.replace(QLatin1StringView(key), value);

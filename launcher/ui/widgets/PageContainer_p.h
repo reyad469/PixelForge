@@ -17,20 +17,61 @@
 
 #include <QEvent>
 #include <QListView>
+#include <QIcon>
+#include <QPainter>
 #include <QScrollBar>
 #include <QStyledItemDelegate>
+
+#include "ui/pixelforge/Tokens.h"
 
 class BasePage;
 const int pageIconSize = 24;
 
+// PixelForge navigation item for paged dialogs (settings, instance editor, new instance...)
 class PageViewDelegate : public QStyledItemDelegate {
    public:
     PageViewDelegate(QObject* parent) : QStyledItemDelegate(parent) {}
-    QSize sizeHint(const QStyleOptionViewItem& option, const QModelIndex& index) const
+    QSize sizeHint(const QStyleOptionViewItem& option, const QModelIndex& index) const override
     {
         QSize size = QStyledItemDelegate::sizeHint(option, index);
-        size.setHeight(qMax(size.height(), 32));
+        size.setHeight(qMax(size.height(), 38));
+        size.setWidth(size.width() + 28);
         return size;
+    }
+    void paint(QPainter* painter, const QStyleOptionViewItem& option, const QModelIndex& index) const override
+    {
+        using namespace PixelForge::Tokens;
+        painter->save();
+        painter->setRenderHint(QPainter::Antialiasing);
+        const QRectF box = QRectF(option.rect).adjusted(6.5, 1.5, -6.5, -1.5);
+        const bool selected = option.state.testFlag(QStyle::State_Selected);
+        const bool hovered = option.state.testFlag(QStyle::State_MouseOver);
+        if (selected) {
+            QColor fill = color(Primary);
+            fill.setAlpha(46);
+            painter->setPen(Qt::NoPen);
+            painter->setBrush(fill);
+            painter->drawRoundedRect(box, RadiusMedium, RadiusMedium);
+            painter->fillRect(QRectF(box.left(), box.top() + box.height() * 0.28, 3, box.height() * 0.44), color(Primary));
+        } else if (hovered) {
+            painter->setPen(Qt::NoPen);
+            painter->setBrush(QColor(255, 255, 255, 13));
+            painter->drawRoundedRect(box, RadiusMedium, RadiusMedium);
+        }
+        const int iconSize = 18;
+        const QRect iconRect(static_cast<int>(box.left()) + 12, option.rect.center().y() - iconSize / 2 + 1, iconSize, iconSize);
+        const QIcon icon = index.data(Qt::DecorationRole).value<QIcon>();
+        icon.paint(painter, iconRect, Qt::AlignCenter, option.state.testFlag(QStyle::State_Enabled) ? QIcon::Normal : QIcon::Disabled);
+        QFont font = option.font;
+        if (selected) {
+            font.setWeight(QFont::DemiBold);
+        }
+        painter->setFont(font);
+        painter->setPen(selected || hovered ? color(Text) : color(TextMuted));
+        const QRect textRect(iconRect.right() + 11, option.rect.top(), static_cast<int>(box.right()) - iconRect.right() - 19, option.rect.height());
+        painter->drawText(textRect, Qt::AlignVCenter | Qt::AlignLeft,
+                          QFontMetrics(font).elidedText(index.data(Qt::DisplayRole).toString(), Qt::ElideRight, textRect.width()));
+        painter->restore();
     }
 };
 
@@ -89,11 +130,15 @@ class PageView : public QListView {
         setSizePolicy(QSizePolicy::MinimumExpanding, QSizePolicy::Expanding);
         setItemDelegate(new PageViewDelegate(this));
         setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+        setObjectName(QStringLiteral("pfPageNavList"));
+        setFrameShape(QFrame::NoFrame);
+        setMouseTracking(true);
+        viewport()->setAttribute(Qt::WA_Hover);
     }
 
     virtual QSize sizeHint() const
     {
-        int width = sizeHintForColumn(0) + frameWidth() * 2 + 5;
+        int width = qMax(196, sizeHintForColumn(0) + frameWidth() * 2 + 5);
         if (verticalScrollBar()->isVisible())
             width += verticalScrollBar()->width();
         return QSize(width, 100);
