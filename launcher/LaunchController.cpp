@@ -93,13 +93,18 @@ void LaunchController::decideAccount()
         m_accountToUse = accounts->at(instanceAccountIndex);
     }
 
-    if (!accounts->anyAccountIsValid()) {
-        // Tell the user they need to log in at least one account in order to play.
-        auto reply = CustomMessageBox::selectable(m_parentWidget, tr("No Accounts"),
-                                                  tr("In order to play Minecraft, you must have at least one Microsoft "
-                                                     "account which owns Minecraft logged in. "
-                                                     "Would you like to open the account manager to add an account now?"),
-                                                  QMessageBox::Information, QMessageBox::Yes | QMessageBox::No)
+    // PixelForge: offline accounts are usable without a Microsoft account (they launch the official Demo),
+    // so only prompt when there is no account at all.
+    if (accounts->count() == 0) {
+        // Tell the user they need to add an account in order to play.
+        const QString message = (APPLICATION->capabilities() & Application::SupportsMSA)
+                                     ? tr("To play the full game, sign in with a Microsoft account that owns Minecraft. "
+                                          "You can also add an offline account to play the Minecraft Demo.\n\n"
+                                          "Would you like to open the account manager to add an account now?")
+                                     : tr("Add an offline account to play the Minecraft Demo.\n\n"
+                                          "Would you like to open the account manager to add an account now?");
+        auto reply = CustomMessageBox::selectable(m_parentWidget, tr("No Accounts"), message, QMessageBox::Information,
+                                                  QMessageBox::Yes | QMessageBox::No)
                          ->exec();
 
         if (reply == QMessageBox::Yes) {
@@ -111,7 +116,7 @@ void LaunchController::decideAccount()
         }
     }
 
-    if (!m_accountToUse && accounts->anyAccountIsValid()) {
+    if (!m_accountToUse && accounts->count() > 0) {
         // If no default account is set, ask the user which one to use.
         ProfileSelectDialog selectDialog(tr("Which account would you like to use?"), ProfileSelectDialog::GlobalDefaultCheckbox,
                                          m_parentWidget);
@@ -213,9 +218,17 @@ bool LaunchController::askPlayDemo() const
 {
     QMessageBox box(m_parentWidget);
     box.setWindowTitle(tr("Play demo?"));
-    QString text = m_accountToUse
-                       ? tr("This account does not own Minecraft.\nYou need to purchase the game first to play the full version.")
-                       : tr("No account was selected for launch.");
+    QString text;
+    if (!m_accountToUse) {
+        text = tr("No account was selected for launch.");
+    } else if (m_accountToUse->accountType() == AccountType::Offline) {
+        // PixelForge: unlicensed offline accounts play the official Demo
+        text = tr("'%1' is an offline account and no Microsoft account with a verified Minecraft license is signed in.\n"
+                  "Minecraft will start in its official Demo mode. Purchase the game and sign in to play the full version.")
+                   .arg(m_accountToUse->profileName());
+    } else {
+        text = tr("This account does not own Minecraft.\nYou need to purchase the game first to play the full version.");
+    }
     text += tr("\n\nDo you want to play the demo?");
     box.setText(text);
     box.setIcon(QMessageBox::Warning);
@@ -291,6 +304,14 @@ void LaunchController::login()
 
     if (m_actualLaunchMode == LaunchMode::Demo) {
         if (m_wantedLaunchMode == LaunchMode::Demo || askPlayDemo()) {
+            // PixelForge: an offline account plays the Demo under its own display name and UUID
+            if (m_accountToUse && m_accountToUse->accountType() == AccountType::Offline) {
+                m_session = std::make_shared<AuthSession>();
+                m_session->MakeDemo(m_accountToUse->profileName(), m_accountToUse->profileId());
+                launchInstance();
+                return;
+            }
+
             bool ok = false;
             auto name = askOfflineName("Player", &ok);
             if (ok) {
@@ -406,7 +427,10 @@ void LaunchController::launchInstance()
         online_mode = m_actualLaunchMode == LaunchMode::Demo ? "demo" : "offline";
     }
 
-    m_launcher->prependStep(makeShared<TextPrint>(m_launcher, "Launched instance in " + online_mode + " mode\n", MessageLevel::Launcher));
+    // PixelForge: state the license status plainly in the game log
+    const QString licenseNote = m_actualLaunchMode == LaunchMode::Demo ? " (no verified Minecraft license)" : "";
+    m_launcher->prependStep(
+        makeShared<TextPrint>(m_launcher, "Launched instance in " + online_mode + " mode" + licenseNote + "\n", MessageLevel::Launcher));
 
     // Prepend Version
     {

@@ -87,6 +87,10 @@ class MinecraftAccount : public QObject, public Usable {
 
     static MinecraftAccountPtr createOffline(const QString& username);
 
+    //! PixelForge: rename an offline account. The profile UUID is kept so existing world player data stays attached.
+    //! Returns false for non-offline accounts or an empty name.
+    bool renameOffline(const QString& username);
+
     static MinecraftAccountPtr loadFromJsonV3(const QJsonObject& json);
 
     static QUuid uuidFromUsername(QString username);

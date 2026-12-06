@@ -402,10 +402,11 @@ void VersionPage::on_actionChange_version_triggered()
 
 void VersionPage::on_actionDownload_All_triggered()
 {
-    if (!APPLICATION->accounts()->anyAccountIsValid()) {
+    // PixelForge: offline (Demo) accounts may download game files too; the full game still needs a licensed account to launch
+    if (APPLICATION->accounts()->count() == 0) {
         CustomMessageBox::selectable(this, tr("Error"),
                                      tr("Cannot download Minecraft or update instances unless you have at least "
-                                        "one account added.\nPlease add a Microsoft account."),
+                                        "one account added.\nPlease add a Microsoft account or an offline account."),
                                      QMessageBox::Warning)
             ->show();
         return;

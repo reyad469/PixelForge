@@ -41,6 +41,7 @@
 #include <QItemSelectionModel>
 #include <QMenu>
 #include <QPushButton>
+#include <QUuid>
 
 #include <QDebug>
 
@@ -138,28 +139,81 @@ void AccountListPage::on_actionAddMicrosoft_triggered()
     }
 }
 
+// PixelForge: true if another account already uses this name or the offline UUID derived from it.
+// Adding an account with an existing profile ID would silently replace that account.
+static bool offlineNameTaken(const AccountList* accounts, const QString& name, const MinecraftAccount* ignore = nullptr)
+{
+    const QString derivedId = MinecraftAccount::uuidFromUsername(name).toString(QUuid::Id128);
+    for (int i = 0; i < accounts->count(); i++) {
+        const auto account = accounts->at(i);
+        if (account.get() == ignore) {
+            continue;
+        }
+        if (account->profileName().compare(name, Qt::CaseInsensitive) == 0 || account->profileId() == derivedId) {
+            return true;
+        }
+    }
+    return false;
+}
+
 void AccountListPage::on_actionAddOffline_triggered()
 {
-    if (!m_accounts->anyAccountIsValid()) {
-        QMessageBox::warning(this, tr("Error"),
-                             tr("You must add a Microsoft account that owns Minecraft before you can add an offline account."
-                                "<br><br>"
-                                "If you have lost your account you can contact Microsoft for support."));
-        return;
-    }
-
-    ChooseOfflineNameDialog dialog(tr("Please enter your desired username to add your offline account."), this);
+    // PixelForge: offline accounts no longer require a Microsoft account. Without a verified
+    // Minecraft license they launch the official Demo (see LaunchController::decideLaunchMode).
+    ChooseOfflineNameDialog dialog(tr("Enter the display name for your offline account. It is used as your in-game name."), this);
     if (dialog.exec() != QDialog::Accepted) {
         return;
     }
 
-    if (const MinecraftAccountPtr account = MinecraftAccount::createOffline(dialog.getUsername())) {
+    const QString name = dialog.getUsername();
+    if (offlineNameTaken(m_accounts, name)) {
+        QMessageBox::warning(this, tr("Account already exists"), tr("An account named '%1' already exists.").arg(name));
+        return;
+    }
+
+    if (const MinecraftAccountPtr account = MinecraftAccount::createOffline(name)) {
         account->login()->start();  // The task will complete here.
         m_accounts->addAccount(account);
         if (m_accounts->count() == 1) {
             m_accounts->setDefaultAccount(account);
         }
+
+        if (!m_accounts->anyAccountIsValid()) {
+            QMessageBox::information(this, tr("Demo mode"),
+                                     tr("'%1' was added.\n\nNo Microsoft account with a verified Minecraft license is signed in, "
+                                        "so this account plays Minecraft in its official Demo mode.")
+                                         .arg(name));
+        }
     }
+}
+
+void AccountListPage::on_actionRenameOffline_triggered()
+{
+    QModelIndexList selection = ui->listView->selectionModel()->selectedIndexes();
+    if (selection.isEmpty()) {
+        return;
+    }
+    MinecraftAccountPtr account = selection.first().data(AccountList::PointerRole).value<MinecraftAccountPtr>();
+    if (!account || account->accountType() != AccountType::Offline) {
+        return;
+    }
+
+    ChooseOfflineNameDialog dialog(tr("Enter a new display name for this offline account."), this);
+    dialog.setWindowTitle(tr("Rename offline account"));
+    dialog.setUsername(account->profileName());
+    if (dialog.exec() != QDialog::Accepted) {
+        return;
+    }
+
+    const QString name = dialog.getUsername();
+    if (name == account->profileName()) {
+        return;
+    }
+    if (offlineNameTaken(m_accounts, name, account.get())) {
+        QMessageBox::warning(this, tr("Account already exists"), tr("An account named '%1' already exists.").arg(name));
+        return;
+    }
+    account->renameOffline(name);
 }
 
 void AccountListPage::on_actionRemove_triggered()
@@ -209,6 +263,7 @@ void AccountListPage::updateButtonStates()
     bool hasSelection = !selection.empty();
     bool accountIsReady = false;
     bool accountIsOnline = false;
+    bool accountIsOffline = false;
     bool accountCanMoveUp = false;
     bool accountCanMoveDown = false;
     if (hasSelection) {
@@ -216,12 +271,14 @@ void AccountListPage::updateButtonStates()
         MinecraftAccountPtr account = selected.data(AccountList::PointerRole).value<MinecraftAccountPtr>();
         accountIsReady = !account->isActive();
         accountIsOnline = account->accountType() != AccountType::Offline;
+        accountIsOffline = account->accountType() == AccountType::Offline;
 
         accountCanMoveUp = selected.row() > 0;
         int indexOfLast = m_accounts->count() - 1;
         accountCanMoveDown = selected.row() < indexOfLast;
     }
     ui->actionRemove->setEnabled(accountIsReady);
+    ui->actionRenameOffline->setEnabled(accountIsReady && accountIsOffline);
     ui->actionSetDefault->setEnabled(accountIsReady);
     ui->actionManageSkins->setEnabled(accountIsReady && accountIsOnline);
     ui->actionRefresh->setEnabled(accountIsReady && accountIsOnline);

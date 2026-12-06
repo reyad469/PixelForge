@@ -253,6 +253,11 @@ void AccountList::onListChanged()
         // TODO: Alert the user if this fails.
         saveList();
 
+    // PixelForge: the Demo / licensed status of offline accounts depends on the other accounts
+    if (count() > 0) {
+        emit dataChanged(index(0, StatusColumn), index(count() - 1, StatusColumn));
+    }
+
     emit listChanged();
 }
 
@@ -338,10 +343,22 @@ QVariant AccountList::data(const QModelIndex& index, int role) const
                     return tr("Unknown", "Account type");
                 }
                 case StatusColumn:
+                    // PixelForge: offline accounts are licensed only through a verified Microsoft account
+                    if (account->accountType() == AccountType::Offline) {
+                        return anyAccountIsValid() ? tr("Licensed offline", "Account status") : tr("Demo", "Account status");
+                    }
                     return getAccountStatus(account->accountState());
                 default:
                     return QVariant();
             }
+
+        case Qt::ToolTipRole:
+            if (account->accountType() == AccountType::Offline) {
+                return anyAccountIsValid()
+                           ? tr("Offline account. A signed-in Microsoft account with a verified Minecraft license allows the full game.")
+                           : tr("Offline account without a verified Minecraft license. Minecraft starts in its official Demo mode.");
+            }
+            return QVariant();
 
         case PointerRole:
             return QVariant::fromValue(account);
@@ -569,7 +586,7 @@ void AccountList::setListFilePath(QString path, bool autosave)
     m_autosave = autosave;
 }
 
-bool AccountList::anyAccountIsValid()
+bool AccountList::anyAccountIsValid() const
 {
     for (auto account : m_accounts) {
         if (account->ownsMinecraft()) {

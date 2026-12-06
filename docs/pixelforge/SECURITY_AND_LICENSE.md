@@ -25,6 +25,13 @@ Note: anything compiled into the binary (CurseForge key, MSA client ID) is extra
 
 ## 3. Authentication and tokens
 
+### PixelForge account policy (decided 2026-12-06)
+
+- Microsoft sign-in uses PixelForge's own Azure app, client ID `607d8fc4-bf9e-49ee-a101-744dd31c6389` (public client; no client secret anywhere in the app or repo).
+- Microsoft sign-in is **off** by default (`Launcher_ENABLE_MSA=OFF`) until Mojang/Microsoft approve Minecraft API access for that ID. Build with `-D Launcher_ENABLE_MSA=ON` once approved.
+- Offline accounts no longer need a Microsoft account to be created or used. They can be added, renamed (UUID kept), removed and set as default, all locally in `accounts.json`.
+- Licensing is unchanged: an offline account launches the full game only while a signed-in Microsoft account with a verified Minecraft license exists. Otherwise it launches Minecraft's official Demo (`--demo`), labelled "Demo" in the accounts list, the accounts menu, the launch prompt and the game log.
+
 - PixelForge keeps upstream's flow: Microsoft OAuth (device code / browser), Xbox Live, XSTS, Minecraft services, then entitlement check. **Ownership verification must not be removed or bypassed.** Offline profiles remain as upstream implements them.
 - Tokens are stored in `<data>\accounts.json` (plain JSON, protected only by the user's profile ACL). Optional hardening later: encrypt refresh tokens with Windows DPAPI (`CryptProtectData`). Not in scope for the redesign; separate change with migration.
 - Logging: upstream censors tokens in game logs (censor filter in `launch/LaunchTask.cpp`, fed by `minecraft/launch/LauncherPartLaunch.cpp`). New UI code must not log account objects, tokens, or `AuthSession` fields. Review rule for every PR touching `minecraft/auth/` or logs.

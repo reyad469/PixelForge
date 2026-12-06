@@ -145,6 +145,16 @@ QString profileInUseFilter(const QString& profile, bool used)
         return profile;
     }
 }
+
+// PixelForge: label offline accounts that will launch the official Demo (no verified Minecraft license)
+QString accountMenuLabel(const MinecraftAccountPtr& account)
+{
+    QString label = profileInUseFilter(account->displayName(), account->isInUse());
+    if (account->accountType() == AccountType::Offline && !APPLICATION->accounts()->anyAccountIsValid()) {
+        label = QObject::tr("%1 (Demo)").arg(label);
+    }
+    return label;
+}
 }  // namespace
 
 MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), ui(new Ui::MainWindow)
@@ -468,7 +478,7 @@ void MainWindow::retranslateUi()
 
     MinecraftAccountPtr defaultAccount = APPLICATION->accounts()->defaultAccount();
     if (defaultAccount) {
-        auto profileLabel = profileInUseFilter(defaultAccount->displayName(), defaultAccount->isInUse());
+        auto profileLabel = accountMenuLabel(defaultAccount);
         ui->actionAccountsButton->setText(profileLabel);
     }
 
@@ -676,7 +686,7 @@ void MainWindow::repopulateAccountsMenu()
     if (defaultAccount) {
         // this can be called before accountMenuButton exists
         if (ui->actionAccountsButton) {
-            auto profileLabel = profileInUseFilter(defaultAccount->displayName(), defaultAccount->isInUse());
+            auto profileLabel = accountMenuLabel(defaultAccount);
             ui->actionAccountsButton->setText(profileLabel);
         }
     }
@@ -690,7 +700,7 @@ void MainWindow::repopulateAccountsMenu()
         // TODO: Nicer way to iterate?
         for (int i = 0; i < accounts->count(); i++) {
             auto account = accounts->at(i);
-            auto profileLabel = profileInUseFilter(account->displayName(), account->isInUse());
+            auto profileLabel = accountMenuLabel(account);
             auto* action = new QAction(profileLabel, accountsGroup);
             action->setData(i);
             action->setCheckable(true);
@@ -768,7 +778,7 @@ void MainWindow::defaultAccountChanged()
 
     // FIXME: this needs adjustment for MSA
     if (account && account->profileName() != "") {
-        auto profileLabel = profileInUseFilter(account->displayName(), account->isInUse());
+        auto profileLabel = accountMenuLabel(account);
         ui->actionAccountsButton->setText(profileLabel);
         auto face = account->getFace();
         if (face.isNull()) {
