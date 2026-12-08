@@ -24,7 +24,7 @@ Development builds contain debug information and may be unstable.
 ## Accounts
 
 - **Offline accounts** can be created without signing in. Without a verified Minecraft license they play Minecraft's official **Demo** mode.
-- **Microsoft sign-in** uses PixelForge's own Azure application. It is disabled until Minecraft API access for that application is approved.
+- **Microsoft sign-in** uses PixelForge's own Azure application (approved for the Minecraft API). Accounts that own Minecraft: Java Edition play the full game; others play the Demo.
 - A signed-in Microsoft account that owns Minecraft lets offline accounts play the full game ("Licensed offline").
 
 PixelForge does not bypass Microsoft authentication or Minecraft ownership checks.

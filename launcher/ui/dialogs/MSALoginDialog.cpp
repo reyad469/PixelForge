@@ -42,6 +42,7 @@
 
 #include "DesktopServices.h"
 #include "minecraft/auth/AuthFlow.h"
+#include "ui/pixelforge/Tokens.h"
 
 #include <QApplication>
 #include <QClipboard>
@@ -60,7 +61,8 @@ QString formatError(const QString& reason)
     QString formatted;
     for (const auto& line : reason.split('\n')) {
         if (!line.isEmpty()) {
-            formatted += "<font color='red'>" + line + "</font><br />";
+            formatted += "<span style='color:" + PixelForge::Tokens::color(PixelForge::Tokens::Danger).name() + "'>" + line +
+                         "</span><br />";
         } else {
             formatted += "<br />";
         }

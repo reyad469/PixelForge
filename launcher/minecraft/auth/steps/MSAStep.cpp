@@ -69,6 +69,58 @@ bool isSchemeHandlerRegistered()
     return true;
 }
 
+namespace {
+// PixelForge: the page the browser shows after the loopback redirect. With no LOGIN_CALLBACK_URL it is a
+// self-contained page; otherwise it forwards to that URL.
+QString signedInPage()
+{
+    if (!BuildConfig.LOGIN_CALLBACK_URL.isEmpty()) {
+        return QString(R"XXX(
+    <noscript>
+      <meta http-equiv="Refresh" content="0; URL=%1" />
+    </noscript>
+    Login Successful, redirecting...
+    <script>
+      window.location.replace("%1");
+    </script>
+    )XXX")
+            .arg(BuildConfig.LOGIN_CALLBACK_URL);
+    }
+    return QString(R"XXX(<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>%1</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0B0A12;color:#F5F3FF;
+font-family:"Segoe UI",system-ui,sans-serif}
+.card{background:#191725;border:1px solid #302A40;border-radius:12px;padding:32px 40px;max-width:420px;text-align:center}
+.mark{width:44px;height:44px;border-radius:22px;background:#8B5CF6;color:#fff;font-size:24px;line-height:44px;margin:0 auto 16px}
+h1{font-size:20px;margin:0 0 8px}p{color:#9691A8;margin:0;line-height:1.5}
+</style></head>
+<body><div class="card"><div class="mark">&#10003;</div><h1>%2</h1><p>%3</p></div></body></html>)XXX")
+        .arg(BuildConfig.LAUNCHER_DISPLAYNAME.toHtmlEscaped(), QObject::tr("Signed in to Microsoft").toHtmlEscaped(),
+             QObject::tr("You can close this tab and return to %1. It is finishing the Xbox and Minecraft sign-in.")
+                 .arg(BuildConfig.LAUNCHER_DISPLAYNAME)
+                 .toHtmlEscaped());
+}
+
+// PixelForge: readable messages for the OAuth errors users actually hit
+QString describeOAuthError(const QString& error, const QString& description)
+{
+    if (error == "access_denied") {
+        return QObject::tr("Sign-in was cancelled, or permission was not granted to %1.").arg(BuildConfig.LAUNCHER_DISPLAYNAME);
+    }
+    if (error == "invalid_client" || error == "unauthorized_client") {
+        return QObject::tr("Microsoft rejected this application's client ID. Check the Microsoft client ID in Settings > APIs.");
+    }
+    if (error == "invalid_grant") {
+        return QObject::tr("The Microsoft sign-in has expired or was revoked. Please sign in again.");
+    }
+    if (description.isEmpty()) {
+        return QObject::tr("Microsoft sign-in failed (%1).").arg(error);
+    }
+    return description;
+}
+}  // namespace
+
 class CustomOAuthOobReplyHandler : public QOAuthOobReplyHandler {
     Q_OBJECT
 
@@ -118,16 +170,7 @@ MSAStep::MSAStep(AccountData* data, bool silent) : AuthStep(data), m_silent(sile
 
     {
         auto replyHandler = new LoggingOAuthHttpServerReplyHandler(this);
-        replyHandler->setCallbackText(QString(R"XXX(
-    <noscript>
-      <meta http-equiv="Refresh" content="0; URL=%1" />
-    </noscript>
-    Login Successful, redirecting...
-    <script>
-      window.location.replace("%1");
-    </script>
-    )XXX")
-                                          .arg(BuildConfig.LOGIN_CALLBACK_URL));
+        replyHandler->setCallbackText(signedInPage());
         m_oauth2.setReplyHandler(replyHandler);
     } else {
         m_oauth2.setReplyHandler(new CustomOAuthOobReplyHandler(this));
@@ -157,9 +200,12 @@ MSAStep::MSAStep(AccountData* data, bool silent) : AuthStep(data), m_silent(sile
                 state = AccountTaskState::STATE_FAILED_SOFT;
             }
         }
-        auto message = tr("Microsoft user authentication failed.");
+        auto message = err == QAbstractOAuth2::Error::NetworkError
+                           ? tr("Could not reach Microsoft. Check your internet connection and try again.")
+                           : tr("Microsoft user authentication failed.");
         if (silent) {
-            message = tr("Failed to refresh token.");
+            message = err == QAbstractOAuth2::Error::NetworkError ? tr("Could not reach Microsoft to refresh the sign-in.")
+                                                                  : tr("Failed to refresh token.");
         }
         qWarning() << message;
         emit finished(state, message);
@@ -167,7 +213,7 @@ MSAStep::MSAStep(AccountData* data, bool silent) : AuthStep(data), m_silent(sile
     connect(&m_oauth2, &QOAuth2AuthorizationCodeFlow::error, this,
             [this](const QString& error, const QString& errorDescription, const QUrl& uri) {
                 qWarning() << "Failed to login because" << error << errorDescription;
-                emit finished(AccountTaskState::STATE_FAILED_HARD, errorDescription);
+                emit finished(AccountTaskState::STATE_FAILED_HARD, describeOAuthError(error, errorDescription));
             });
 
     connect(&m_oauth2, &QOAuth2AuthorizationCodeFlow::extraTokensChanged, this,

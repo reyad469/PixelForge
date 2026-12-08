@@ -55,7 +55,19 @@ void LauncherLoginStep::onRequestDone(QByteArray* response)
 {
     qCDebug(authCredentials()) << *response;
     if (m_request->error() != QNetworkReply::NoError) {
-        qWarning() << "Reply error:" << m_request->error();
+        qWarning() << "Reply error:" << m_request->error() << "HTTP" << m_request->replyStatusCode();
+        // PixelForge: Minecraft Services answers 403 when the application (client ID) is not allowed to use the API
+        if (m_request->replyStatusCode() == 403) {
+            emit finished(AccountTaskState::STATE_FAILED_SOFT,
+                          tr("Minecraft Services refused this application (HTTP 403). The Microsoft client ID is not "
+                             "approved for the Minecraft API, or the approval is not active yet."));
+            return;
+        }
+        if (m_request->replyStatusCode() == 429) {
+            emit finished(AccountTaskState::STATE_FAILED_SOFT,
+                          tr("Too many sign-in attempts. Wait a few minutes and try again."));
+            return;
+        }
         if (Net::isApplicationError(m_request->error()) && !Net::isServerError(m_request->error())) {
             emit finished(AccountTaskState::STATE_FAILED_SOFT,
                           tr("Failed to get Minecraft access token: %1").arg(m_request->errorString()));

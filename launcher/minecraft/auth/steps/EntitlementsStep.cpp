@@ -49,6 +49,11 @@ void EntitlementsStep::onRequestDone(QByteArray* response)
 {
     qCDebug(authCredentials()) << *response;
 
+    if (m_request->error() != QNetworkReply::NoError) {
+        // PixelForge: without entitlements the account is treated as not owning the game (Demo only)
+        qWarning() << "Getting entitlements failed:" << m_request->error() << "HTTP" << m_request->replyStatusCode();
+    }
+
     // TODO: check presence of same entitlementsRequestId?
     // TODO: validate JWTs?
     Parsers::parseMinecraftEntitlements(*response, m_data->minecraftEntitlement);

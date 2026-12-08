@@ -180,7 +180,8 @@ set(Launcher_NEWS_RSS_URL "" CACHE STRING "URL to fetch Prism Launcher's news RS
 set(Launcher_NEWS_OPEN_URL "" CACHE STRING "URL that gets opened when the user clicks 'More News'")
 set(Launcher_WIKI_URL "https://github.com/reyad469/PixelForge#readme" CACHE STRING "URL that gets opened when the user clicks 'Launcher Help'")
 set(Launcher_HELP_URL "https://github.com/reyad469/PixelForge#%1" CACHE STRING "URL (with arg %1 to be substituted with page-id) that gets opened when the user requests help in a dialog window")
-set(Launcher_LOGIN_CALLBACK_URL "https://prismlauncher.org/successful-login" CACHE STRING "URL that gets opened when the user successfully logins.")
+# PixelForge: empty shows a local "signed in" page instead of redirecting to a website
+set(Launcher_LOGIN_CALLBACK_URL "" CACHE STRING "URL that gets opened when the user successfully logins (empty: local page).")
 set(Launcher_LEGACY_FMLLIBS_BASE_URL "https://files.prismlauncher.org/fmllibs/" CACHE STRING "URL for legacy (<=1.5.2) FML Libraries.")
 
 ######## Set version numbers ########
@@ -275,9 +276,9 @@ endif()
 # A client ID is public information; never add a client secret to the desktop application.
 set(Launcher_MSA_CLIENT_ID "607d8fc4-bf9e-49ee-a101-744dd31c6389" CACHE STRING "Client ID you can get from Microsoft Identity Platform when you register an application")
 
-# PixelForge: Microsoft sign-in stays off until Mojang/Microsoft approve Minecraft API access
-# for the client ID above. Turn on with -D Launcher_ENABLE_MSA=ON once approved.
-option(Launcher_ENABLE_MSA "Enable Microsoft account sign-in" OFF)
+# PixelForge: the client ID above is on the Minecraft API allowlist, so Microsoft sign-in is on by default.
+# Configure with -D Launcher_ENABLE_MSA=OFF to build without it.
+option(Launcher_ENABLE_MSA "Enable Microsoft account sign-in" ON)
 if(Launcher_ENABLE_MSA)
     set(Launcher_MSA_CLIENT_ID_BUILD "${Launcher_MSA_CLIENT_ID}")
 else()

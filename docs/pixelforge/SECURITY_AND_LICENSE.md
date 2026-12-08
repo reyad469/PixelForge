@@ -28,7 +28,7 @@ Note: anything compiled into the binary (CurseForge key, MSA client ID) is extra
 ### PixelForge account policy (decided 2026-12-06)
 
 - Microsoft sign-in uses PixelForge's own Azure app, client ID `607d8fc4-bf9e-49ee-a101-744dd31c6389` (public client; no client secret anywhere in the app or repo).
-- Microsoft sign-in is **off** by default (`Launcher_ENABLE_MSA=OFF`) until Mojang/Microsoft approve Minecraft API access for that ID. Build with `-D Launcher_ENABLE_MSA=ON` once approved.
+- Microsoft sign-in is **on** by default (`Launcher_ENABLE_MSA=ON`): the client ID is on the Minecraft API allowlist. Build with `-D Launcher_ENABLE_MSA=OFF` to leave it out. The Azure app must list the redirect URIs `pixelforge://oauth/microsoft` and `http://localhost` (mobile and desktop platform) and allow public client flows (device code). No client secret is used.
 - Offline accounts no longer need a Microsoft account to be created or used. They can be added, renamed (UUID kept), removed and set as default, all locally in `accounts.json`.
 - Licensing is unchanged: an offline account launches the full game only while a signed-in Microsoft account with a verified Minecraft license exists. Otherwise it launches Minecraft's official Demo (`--demo`), labelled "Demo" in the accounts list, the accounts menu, the launch prompt and the game log.
 

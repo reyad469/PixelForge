@@ -149,6 +149,23 @@ void AccountListPage::on_actionAddMicrosoft_triggered()
         if (m_accounts->count() == 1) {
             m_accounts->setDefaultAccount(account);
         }
+        // PixelForge: say what the sign-in found, so a missing license is not a surprise at launch
+        if (!account->ownsMinecraft()) {
+            CustomMessageBox::selectable(this, tr("Minecraft not found"),
+                                         tr("You are signed in to Microsoft, but this account does not own Minecraft: Java "
+                                            "Edition. It can only play the Minecraft Demo.
+
+If you bought the game with "
+                                            "another Microsoft account, sign in with that account instead."),
+                                         QMessageBox::Information)
+                ->exec();
+        } else if (!account->hasProfile()) {
+            CustomMessageBox::selectable(this, tr("Choose a Minecraft name"),
+                                         tr("This account owns Minecraft: Java Edition but has no Minecraft profile yet. "
+                                            "You will be asked to choose a name the first time you launch the game."),
+                                         QMessageBox::Information)
+                ->exec();
+        }
     }
 }
 
