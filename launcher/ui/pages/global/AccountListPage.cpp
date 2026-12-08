@@ -153,9 +153,7 @@ void AccountListPage::on_actionAddMicrosoft_triggered()
         if (!account->ownsMinecraft()) {
             CustomMessageBox::selectable(this, tr("Minecraft not found"),
                                          tr("You are signed in to Microsoft, but this account does not own Minecraft: Java "
-                                            "Edition. It can only play the Minecraft Demo.
-
-If you bought the game with "
+                                            "Edition. It can only play the Minecraft Demo.\n\nIf you bought the game with "
                                             "another Microsoft account, sign in with that account instead."),
                                          QMessageBox::Information)
                 ->exec();
