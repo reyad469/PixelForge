@@ -126,7 +126,7 @@ void StageRail::paintEvent(QPaintEvent*)
             p.setBrush(primary);
         } else if (active) {
             QColor halo = primary;
-            halo.setAlphaF(0.22);
+            halo.setAlphaF(0.22f);
             p.setPen(Qt::NoPen);
             p.setBrush(halo);
             p.drawEllipse(circle.adjusted(-4, -4, 4, 4));
