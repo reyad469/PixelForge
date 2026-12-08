@@ -42,6 +42,7 @@
 
 #include "DesktopServices.h"
 #include "minecraft/auth/AuthFlow.h"
+#include "ui/pixelforge/StageRail.h"
 #include "ui/pixelforge/Tokens.h"
 
 #include <QApplication>
@@ -53,9 +54,23 @@
 #include <QUrl>
 #include <QtWidgets/QPushButton>
 
+#include <iterator>
+
 #include "qrencode.h"
 
 namespace {
+// The sign-in stages shown on the rail, and the rail stage of each AuthFlow step (in the order AuthFlow runs them:
+// Microsoft OAuth, Xbox user, XSTS, Minecraft Services login, entitlements, profile, skin).
+constexpr int s_stageOfStep[] = { 0, 1, 1, 2, 3, 4, 4 };
+int stageOfStep(int step)
+{
+    if (step < 0) {
+        return 0;
+    }
+    constexpr int count = static_cast<int>(std::size(s_stageOfStep));
+    return step < count ? s_stageOfStep[step] : s_stageOfStep[count - 1];
+}
+
 QString formatError(const QString& reason)
 {
     QString formatted;
@@ -95,10 +110,55 @@ MSALoginDialog::MSALoginDialog(QWidget* parent) : QDialog(parent), ui(new Ui::MS
     });
 
     ui->buttonBox->button(QDialogButtonBox::Cancel)->setText(tr("Cancel"));
+
+    // PixelForge: stage rail under the heading, primary sign-in button, retry after a failure
+    setWindowTitle(tr("Sign in with Microsoft"));
+    m_stageRail = new PixelForge::StageRail({ tr("Microsoft"), tr("Xbox Live"), tr("Minecraft"), tr("Ownership"), tr("Profile") }, this);
+    ui->verticalLayout_6->insertWidget(2, m_stageRail);
+    ui->verticalLayout_6->insertSpacing(3, 4);
+    ui->loginButton->setProperty("pfRole", "primary");
+    ui->code->setObjectName("pfDeviceCode");
+    ui->qr->setObjectName("pfDeviceQr");
+
+    m_retryButton = ui->buttonBox->addButton(tr("Try again"), QDialogButtonBox::ActionRole);
+    m_retryButton->setVisible(false);
+    connect(m_retryButton, &QPushButton::clicked, this, &MSALoginDialog::startLogin);
 }
 
 int MSALoginDialog::exec()
 {
+    QMetaObject::invokeMethod(this, &MSALoginDialog::startLogin, Qt::QueuedConnection);
+    return QDialog::exec();
+}
+
+void MSALoginDialog::startLogin()
+{
+    auto cancel = ui->buttonBox->button(QDialogButtonBox::Cancel);
+    // drop the connections of a previous attempt
+    for (const auto& task : { m_authflow_task, m_devicecode_task }) {
+        if (task) {
+            task->disconnect(this);
+            disconnect(cancel, nullptr, task.get(), nullptr);
+            if (task->isRunning()) {
+                task->abort();
+            }
+        }
+    }
+    disconnect(cancel, &QPushButton::clicked, this, &MSALoginDialog::reject);
+    cancel->setText(tr("Cancel"));
+
+    m_activeFlow = nullptr;
+    m_retryButton->setVisible(false);
+    m_stageRail->setCurrent(0);
+    ui->browserCard->setVisible(true);
+    ui->deviceCard->setVisible(true);
+    ui->stackedWidget->setCurrentIndex(0);
+    ui->stackedWidget2->setCurrentIndex(0);
+    ui->loadingLabel->setText(tr("Please wait..."));
+    ui->loadingLabel2->setText(tr("Please wait..."));
+    ui->status->clear();
+    ui->status2->clear();
+
     // Setup the login task and start it
     m_account = MinecraftAccount::createBlankMSA();
     m_authflow_task.reset(new AuthFlow(m_account->accountData(), AuthFlow::Action::Login));
@@ -108,7 +168,9 @@ int MSALoginDialog::exec()
     connect(m_authflow_task.get(), &Task::status, this, &MSALoginDialog::onAuthFlowStatus);
     connect(m_authflow_task.get(), &AuthFlow::authorizeWithBrowser, this, &MSALoginDialog::authorizeWithBrowser);
     connect(m_authflow_task.get(), &AuthFlow::authorizeWithBrowserWithExtra, this, &MSALoginDialog::authorizeWithBrowserWithExtra);
-    connect(ui->buttonBox->button(QDialogButtonBox::Cancel), &QPushButton::clicked, m_authflow_task.get(), &Task::abort);
+    connect(m_authflow_task.get(), &AuthFlow::stepStarted, this,
+            [this](int step) { onStepStarted(m_authflow_task.get(), step); });
+    connect(cancel, &QPushButton::clicked, m_authflow_task.get(), &Task::abort);
 
     m_devicecode_task.reset(new AuthFlow(m_account->accountData(), AuthFlow::Action::DeviceCode));
     connect(m_devicecode_task.get(), &Task::failed, this, &MSALoginDialog::onDeviceCodeTaskFailed);
@@ -117,11 +179,50 @@ int MSALoginDialog::exec()
     connect(m_devicecode_task.get(), &Task::status, this, &MSALoginDialog::onDeviceFlowStatus);
     connect(m_devicecode_task.get(), &AuthFlow::authorizeWithBrowser, this, &MSALoginDialog::authorizeWithBrowser);
     connect(m_devicecode_task.get(), &AuthFlow::authorizeWithBrowserWithExtra, this, &MSALoginDialog::authorizeWithBrowserWithExtra);
-    connect(ui->buttonBox->button(QDialogButtonBox::Cancel), &QPushButton::clicked, m_devicecode_task.get(), &Task::abort);
+    connect(m_devicecode_task.get(), &AuthFlow::stepStarted, this,
+            [this](int step) { onStepStarted(m_devicecode_task.get(), step); });
+    connect(cancel, &QPushButton::clicked, m_devicecode_task.get(), &Task::abort);
+
     QMetaObject::invokeMethod(m_authflow_task.get(), &Task::start, Qt::QueuedConnection);
     QMetaObject::invokeMethod(m_devicecode_task.get(), &Task::start, Qt::QueuedConnection);
+}
 
-    return QDialog::exec();
+void MSALoginDialog::onStepStarted(AuthFlow* flow, int step)
+{
+    // Step 0 is the Microsoft sign-in itself; both methods wait there. The first one past it is the one the user used.
+    if (step >= 1 && !m_activeFlow) {
+        focusOn(flow);
+    }
+    if (flow == m_activeFlow) {
+        m_stageRail->setCurrent(stageOfStep(step));
+    }
+}
+
+void MSALoginDialog::focusOn(AuthFlow* flow)
+{
+    m_activeFlow = flow;
+    // The other method is no longer needed: hide its card and stop listening to it. It is aborted when the dialog closes.
+    AuthFlow* other = flow == m_authflow_task.get() ? m_devicecode_task.get() : m_authflow_task.get();
+    other->disconnect(this);
+    if (other == m_devicecode_task.get()) {
+        ui->deviceCard->setVisible(false);
+    } else {
+        ui->browserCard->setVisible(false);
+    }
+}
+
+void MSALoginDialog::updateFailureState()
+{
+    const bool browserFailed = m_authflow_task->getState() == Task::State::Failed;
+    const bool deviceFailed = m_devicecode_task->getState() == Task::State::Failed;
+    const bool activeFailed = m_activeFlow && m_activeFlow->getState() == Task::State::Failed;
+    if (activeFailed || (browserFailed && deviceFailed)) {
+        m_stageRail->setFailed(true);
+        m_retryButton->setVisible(true);
+        auto cancel = ui->buttonBox->button(QDialogButtonBox::Cancel);
+        cancel->setText(tr("Close"));
+        connect(cancel, &QPushButton::clicked, this, &MSALoginDialog::reject, Qt::UniqueConnection);
+    }
 }
 
 MSALoginDialog::~MSALoginDialog()
@@ -132,31 +233,21 @@ MSALoginDialog::~MSALoginDialog()
 void MSALoginDialog::onAuthFlowTaskFailed(QString reason)
 {
     // Set message
-    m_authflow_task->disconnect();
+    m_authflow_task->disconnect(this);
     ui->stackedWidget2->setCurrentIndex(0);
     ui->status2->setText(formatError(reason));
     ui->loadingLabel2->setText(m_authflow_task->getStatus());
-    disconnect(ui->buttonBox->button(QDialogButtonBox::Cancel), &QPushButton::clicked, m_authflow_task.get(), &Task::abort);
-    if (m_devicecode_task->getState() == Task::State::Failed) {
-        disconnect(ui->buttonBox->button(QDialogButtonBox::Cancel), &QPushButton::clicked, m_devicecode_task.get(), &Task::abort);
-        connect(ui->buttonBox->button(QDialogButtonBox::Cancel), &QPushButton::clicked, this, &MSALoginDialog::reject,
-                Qt::UniqueConnection);
-    }
+    updateFailureState();
 }
 
 void MSALoginDialog::onDeviceCodeTaskFailed(QString reason)
 {
     // Set message
-    m_devicecode_task->disconnect();
+    m_devicecode_task->disconnect(this);
     ui->stackedWidget->setCurrentIndex(0);
     ui->status->setText(formatError(reason));
     ui->loadingLabel->setText(m_devicecode_task->getStatus());
-    disconnect(ui->buttonBox->button(QDialogButtonBox::Cancel), &QPushButton::clicked, m_devicecode_task.get(), &Task::abort);
-    if (m_authflow_task->getState() == Task::State::Failed) {
-        disconnect(ui->buttonBox->button(QDialogButtonBox::Cancel), &QPushButton::clicked, m_authflow_task.get(), &Task::abort);
-        connect(ui->buttonBox->button(QDialogButtonBox::Cancel), &QPushButton::clicked, this, &MSALoginDialog::reject,
-                Qt::UniqueConnection);
-    }
+    updateFailureState();
 }
 
 void MSALoginDialog::authorizeWithBrowser(const QUrl& url)

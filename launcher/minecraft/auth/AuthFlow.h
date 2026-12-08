@@ -28,6 +28,8 @@ class AuthFlow : public Task {
    signals:
     void authorizeWithBrowser(const QUrl& url);
     void authorizeWithBrowserWithExtra(QString url, QString code, int expiresIn);
+    //! PixelForge: emitted when step \p index (0-based, in the order the flow runs them) starts
+    void stepStarted(int index);
 
    protected:
     void succeed();
@@ -43,4 +45,5 @@ class AuthFlow : public Task {
     QList<AuthStep::Ptr> m_steps;
     AuthStep::Ptr m_currentStep;
     AccountData* m_data = nullptr;
+    int m_stepIndex = -1;
 };

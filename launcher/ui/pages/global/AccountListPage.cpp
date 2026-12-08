@@ -56,8 +56,9 @@ AccountListPage::AccountListPage(QWidget* parent) : QMainWindow(parent), ui(new 
 {
     ui->setupUi(this);
     ui->listView->setEmptyString(
-        tr("Welcome!\n"
-           "If you're new here, you can select the \"Add Microsoft\" button to link your Microsoft account."));
+        tr("No accounts yet\n\n"
+           "Select \"Sign in with Microsoft\" to play the full game with the account that owns Minecraft.\n"
+           "An offline account plays the Minecraft Demo."));
     ui->listView->setEmptyMode(VersionListView::String);
     ui->listView->setContextMenuPolicy(Qt::CustomContextMenu);
 
@@ -101,6 +102,10 @@ AccountListPage::AccountListPage(QWidget* parent) : QMainWindow(parent), ui(new 
     if (~APPLICATION->capabilities() & Application::SupportsMSA) {
         ui->actionAddMicrosoft->setVisible(false);
         ui->actionAddMicrosoft->setToolTip(tr("No Microsoft Authentication client ID was set."));
+    } else if (auto button = ui->toolBar->widgetForAction(ui->actionAddMicrosoft)) {
+        // PixelForge: Microsoft sign-in is the main action on this page
+        ui->actionAddMicrosoft->setToolTip(tr("Sign in with the Microsoft account that owns Minecraft: Java Edition"));
+        button->setProperty("pfRole", QStringLiteral("primary"));
     }
 }
 

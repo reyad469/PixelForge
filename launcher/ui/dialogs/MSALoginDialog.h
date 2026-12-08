@@ -24,6 +24,10 @@
 namespace Ui {
 class MSALoginDialog;
 }
+namespace PixelForge {
+class StageRail;
+}
+class QPushButton;
 
 class MSALoginDialog : public QDialog {
     Q_OBJECT
@@ -46,10 +50,21 @@ class MSALoginDialog : public QDialog {
     void authorizeWithBrowserWithExtra(QString url, QString code, int expiresIn);
 
    private:
+    // PixelForge: progress rail, single-method focus and retry
+    void startLogin();
+    void onStepStarted(AuthFlow* flow, int step);
+    void focusOn(AuthFlow* flow);
+    void updateFailureState();
+
+   private:
     Ui::MSALoginDialog* ui;
     MinecraftAccountPtr m_account;
     shared_qobject_ptr<AuthFlow> m_devicecode_task;
     shared_qobject_ptr<AuthFlow> m_authflow_task;
 
     QUrl m_url;
+
+    PixelForge::StageRail* m_stageRail = nullptr;
+    QPushButton* m_retryButton = nullptr;
+    AuthFlow* m_activeFlow = nullptr;  // the flow the user completed the Microsoft step with, if any
 };

@@ -68,6 +68,7 @@ void AuthFlow::nextStep()
     setStatus(m_currentStep->describe());
     m_steps.pop_front();
     connect(m_currentStep.get(), &AuthStep::finished, this, &AuthFlow::stepFinished);
+    emit stepStarted(++m_stepIndex);
 
     m_currentStep->perform();
 }

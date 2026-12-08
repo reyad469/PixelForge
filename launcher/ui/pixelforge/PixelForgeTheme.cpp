@@ -502,6 +502,17 @@ WideBar QToolButton::menu-button {
     border: none;
     width: 16px;
 }
+WideBar QToolButton[pfRole="primary"] {
+    background: @primary@;
+    color: #FFFFFF;
+    font-weight: 600;
+}
+WideBar QToolButton[pfRole="primary"]:hover {
+    background: @primaryHover@;
+}
+WideBar QToolButton[pfRole="primary"]:pressed {
+    background: @primaryPressed@;
+}
 
 /* ---------- Dialogs and message boxes ---------- */
 QDialogButtonBox QPushButton {
@@ -787,6 +798,20 @@ QTreeView[pfRole="accountList"]::item, QTreeView[pfRole="accountList"]::item:hov
     background: transparent;
     border: none;
     padding: 0;
+}
+
+/* ---------- Microsoft sign-in ---------- */
+QLabel#pfDeviceCode {
+    background: @input@;
+    border: 1px solid @borderStrong@;
+    border-radius: 8px;
+    padding: 6px 14px;
+    color: @text@;
+}
+QLabel#pfDeviceQr {
+    background: #FFFFFF;
+    border: 1px solid @border@;
+    border-radius: 8px;
 }
 
 /* ---------- Setup wizard ---------- */

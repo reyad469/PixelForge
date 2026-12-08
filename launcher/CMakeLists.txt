@@ -883,6 +883,8 @@ SET(LAUNCHER_SOURCES
     ui/pixelforge/Polish.h
     ui/pixelforge/AccountCardDelegate.cpp
     ui/pixelforge/AccountCardDelegate.h
+    ui/pixelforge/StageRail.cpp
+    ui/pixelforge/StageRail.h
 
     # Processes
     LaunchMode.h
